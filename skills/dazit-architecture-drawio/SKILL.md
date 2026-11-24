@@ -10,6 +10,13 @@ embedded there via the `drawio` macro. The numbered yellow markers in the
 diagram are the anchor for the `# | Component | FF? | Description` table produced by the
 `dazit-feature-architecture-html` skill — both must always be kept in sync.
 
+For `feature-architecture-workflow`, use its approved draft directory
+`feature-work/<KEY>/v<N>/` for the source and preview. Do not generate a numbered
+version before approval or replace a ready version. Reuse the previous
+version's change IDs where the logical change is unchanged. The description
+style reference is DFEA-4758; the bundled DFEA-3319 image remains the visual
+reference, without importing either example's business scope.
+
 Use the feature's actual systems, requirements and dependencies. Examples
 illustrate documentation conventions, not a prescribed application, service
 topology, integration pattern or release strategy.
@@ -54,8 +61,9 @@ topology, integration pattern or release strategy.
 - Backend boxes have the small outlined database glyph only when the backend
   owns persistent storage. UI boxes have the outlined person glyph. Put these
   at the upper-left and the yellow change identifier at the upper-right.
-- Use matching backend/UI table IDs: normally `1a` on the backend and `1b`
-  on its UI. Reuse IDs on related interfaces/events as appropriate; do not
+- Use matching backend/UI table IDs: simple separate numbers or `1a` on the
+  backend and `1b` on its UI. Preserve existing IDs across versions and reuse
+  IDs on related interfaces/events as appropriate; do not
   put unrelated backend and UI markers on a single combined rectangle.
 - Show only principal integrations. Put event hexagons near their producer,
   inside its SCS boundary where practical, and circles on providing backends

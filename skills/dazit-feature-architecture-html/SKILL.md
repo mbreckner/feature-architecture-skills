@@ -14,6 +14,12 @@ Always produced together with the diagram from the
 `dazit-architecture-drawio` skill — the yellow markers in the diagram and the
 `#` column of the change table must match exactly.
 
+For `feature-architecture-workflow`, generate only after its recorded review
+approval, in the supplied `feature-work/<KEY>/v<N>/` draft directory. Never
+replace a ready version or create a separate feature folder under development.
+Read the previous local version as well as published content; do not lose
+agreed local changes that have not yet been pasted into Confluence.
+
 Use the feature's actual systems, requirements and dependencies. Examples
 illustrate documentation conventions, not assumed business functionality or
 required platform integrations.
@@ -24,8 +30,11 @@ required platform integrations.
   in **English** by default, even when the feature definition is German.
   Preserve actual identifiers, role names, topic names and quoted UI labels.
 - Use the component-based format:
-  **`# | Component | FF? | Description`**. The companion diagram skill bundles
-  the DFEA-3319 example image below; no reference-page download is needed.
+  **`# | Component | FF? | Description`**. Use
+  [DFEA-4758](https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758)
+  for description structure and level of detail; ignore its open points and
+  feature-specific scope. See `references/description-style.md`. The companion
+  diagram skill's DFEA-3319 image remains the visual layout reference.
 - Keep this an architecture/scope description, not detailed use-case
   specifications. Link existing detail pages instead of copying their content.
 - Read an existing published architecture cell before replacing it; preserve
@@ -38,8 +47,8 @@ feature-page fragment in place of that feature's own diagram.
 
 ## Output contract
 
-- One `.html` file per feature, named `<JIRA-KEY>-architecture.html`,
-  stored next to the `.drawio` file.
+- One `.html` file per feature version, named `<JIRA-KEY>-architecture.html`,
+  stored next to the `.drawio` and `.png` in the coordinator's draft directory.
 - The file is a **fragment**, not a document: a single
   `<div class="content-wrapper"> … </div>`. No `<html>`, `<head>` or `<body>`.
 - Confluence storage format (XHTML): every tag closed, attributes quoted,
@@ -93,11 +102,10 @@ feature-page fragment in place of that feature's own diagram.
 
 ## Components and use-case scope
 
-- Group related rows by SCS. Normally use `1a` for its backend/domain/use cases
-  and `1b` for its UI, then `2a`/`2b` for the next SCS. Use additional letters
-  only when separate domain/lifecycle/query/view rows materially improve
-  readability. Backend-only components can have a simple number.
-- Put the actual SCS/backend/UI identifier in **Component**, optionally followed
+- Group related rows by SCS, with separate backend and UI rows. Simple numbers
+  as in DFEA-4758 or `1a`/`1b` are both valid; preserve existing IDs when updating
+  a version instead of renumbering for cosmetic grouping.
+- Put the actual backend `-service` or `-ui` identifier in **Component**, optionally followed
   by a short scope label such as `Domain / use cases` or `Document use cases`.
   The diagram has separate backend and UI boxes inside that SCS boundary;
   these rows and their yellow markers must correspond.
@@ -106,15 +114,21 @@ feature-page fragment in place of that feature's own diagram.
   flag, the UI row is `Yes` and background/backend rows are `No`; do not imply
   that the whole SCS is gated. Explain partial coverage in Description.
   Use `TBD` only for an explicitly unresolved release decision.
-- Start Description with a bold one-line title. For a larger backend row,
-  organize short paragraphs as **A) Modify …**, **B) Modify …** and
-  **C) New functionality**, each followed by a short list of scope facts.
+- Start Description with a bold one-line title or its first bold lettered
+  section. Divide larger rows by domain model, actual use case, endpoint or
+  integration: **A) Extend domain model**, **B) Modify <use case>**,
+  **C) Extend <endpoint>**, etc., each followed by concise scope facts.
 - **Changed existing use cases:** name the actual use case(s) in `<code>` and
-  briefly describe what changes. Group cases sharing a policy or lifecycle
-  change. Include the relevant integration trigger or guard, not a complete
-  flow, endpoint catalogue or implementation design.
-- **New functionality:** write **"Use cases need to be defined"** and a short
-  note about what the service needs to do. Do not invent use-case names,
+  link their Confluence flow/input pages. Describe the changed rule, input,
+  config, trigger or guard; group cases sharing a policy or lifecycle change.
+  Mention agreed endpoint request/response changes under their own section
+  where useful, without duplicating the complete OpenAPI specification.
+- **Domain model:** link its Confluence page and state agreed fields/types,
+  enum/relationship changes and migration/default implications. Explicitly
+  identify documentation changes for manual updates; do not update the pages.
+- **New functionality not yet specified:** write **"Use cases need to be defined"**
+  and a short note about what the service needs to do. Once names/scope are
+  documented or explicitly agreed, use them normally. Do not invent use-case names,
   detailed steps, endpoint URIs, DTO fields or schema versions that have not
   been decided. For example:
 
@@ -132,7 +146,8 @@ feature-page fragment in place of that feature's own diagram.
 - **UI rows:** briefly name the affected overview/detail/form/modal surfaces
   and the required changes. Keep business rules in the backend row rather
   than duplicating them in every view.
-- Give shared types/authorization/configuration and **Release** their own rows
+- Give shared types, Kafka events/contracts, PAMS/authorization/configuration
+  and **Release** their own rows
   when relevant. Keep detailed authorization matrices, dependencies and open
   decisions below the main table.
 - Distinguish existing code, changes supplied by prerequisite features and
@@ -274,13 +289,13 @@ python3 ../dazit-architecture-drawio/scripts/check_markers.py \
 
 - [ ] Single `div.content-wrapper` fragment, valid XHTML.
 - [ ] Draw.io macro inside the `content-wrapper`, correct `diagramName` and
-      bumped `revision`.
+      actual published attachment `revision`, independent of the local version.
 - [ ] English headings, descriptions, release notes and open questions.
 - [ ] `wrapped` `# | Component | FF? | Description` table follows the diagram.
 - [ ] Separate backend/UI rows grouped by SCS, matching the diagram structure.
 - [ ] Each distinct yellow identifier has exactly one matching row.
-- [ ] Existing use-case changes have brief scope notes; new functionality says
-      "Use cases need to be defined", without invented use-case specifications.
+- [ ] DFEA-4758-style domain/use-case/endpoint sections identify concrete changes
+      and linked pages to update manually; unspecified new use cases are explicit.
 - [ ] `FF?` uses Yes/No/TBD and accurately describes component-level coverage.
 - [ ] Sub-steps use `4a` / `5a` style identifiers.
 - [ ] Identifiers in `<code>`, jEAP/DaziT docs linked on the right component.
