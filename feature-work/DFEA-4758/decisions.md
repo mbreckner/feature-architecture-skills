@@ -15,9 +15,9 @@
 | D11 | Architecture | AK2.10 | Agreement application fees | Recorded baseline: configure CHF 2,000 for certified material, CHF 250 for domicile hallmarking and CHF 500 for preinspection, using HALLMARKING and a 30-day deadline. Consume the new accepted-event version. | Row 7 supplies concrete fee configuration. The overlapping DFEA-4916 architecture instead describes an unresolved payment path/no automatic agreement invoice; that is a recorded cross-feature inconsistency, not an approved change to this feature. | Published page revision 349, row 7; review confirmation pending. |
 | D12 | Architecture | AK1.5, AK2.5 | Resolve an audit deeplink by application identity | Recorded baseline: Application UI links to Audit UI with `applicationId`; Audit UI resolves the audit-case identity and shows an explicit not-yet-created message if necessary. Do not introduce an audit-created event or application-side audit-ID projection for this link. | Rows 3 and 6 deliberately use application identity across the asynchronous creation boundary. Broader lookup authorization and audit timing remain dependency work, not new decisions here. | Published page revision 349, rows 3 and 6; review confirmation pending. |
 | D13 | Architecture | AK1.1.A, AK1.1, AK3.3 | PAMS profiles express agreement and contract access | Recorded baseline: remove application roles from the basis profile; scope the expert agreement-application role to BAZG and add agreement-registration/contract roles; add unrestricted agreement-registration/contract roles for Fachadmin; add NE-scoped agreement roles for NE admin. | Row 14 expresses authorization through existing PAMS profiles and tenant grants, independently of release flags. Preserve the published identifiers; the NE agreement-registration spelling still requires confirmation. | Published page revision 349, row 14; review confirmation pending. |
-| D14 | Architecture | AK1.0, AK2.5, AK3.1, AK4.8 | Release flag identity and interpreting components | Open: source row 3 gates only C/D in Application UI; source row 11 gates contract-source switching and the certificate rule in Order backend. DFEA-4916 names `DFEA_4758_AGREEMENTS` but describes materially broader UI-only coverage. Recommendation: preserve this feature's precise coverage; confirm the name rather than import the other page's policy. | The interpreting component determines marker placement. There is no basis to put flags on Input UI, Audit UI or every backend in this feature. A numbered Release row must explain the partial coverage. | Awaiting explicit user choice. |
+| D14 | Architecture | AK1.0, AK2.5, AK3.1, AK4.8 | Release flag identity and interpreting components | Agreed: use `DFEA_4758_AGREEMENTS`; preserve Application UI C/D and Order backend's contract-source/certificate coverage. Add Release as change 16. Do not import DFEA-4916's broader UI-only policy. | The interpreting component determines marker placement. There is no basis to put flags on Input UI, Audit UI or every backend in this feature. The Release row must explain partial coverage. | 2026-11-25: user selected `preserve-4758-confirm-name`. This is not overall assessment/version approval. |
 | D15 | Architecture | All; AK2.6, AK2.10, AK4.8 | Authoritative scope and overlapping dependency documentation | Open recommendation: use DFEA-4758 revision 349 as authoritative for this diagram. Treat DFEA-4916 as dependency evidence, not as a replacement architecture. Record conflicting payment, event payload, certificate-check, release and migration statements without choosing new business rules. | The user requested the diagram for the existing architecture, not a merged redesign. Source pages describe incompatible scopes and may not both represent implemented work. | Awaiting explicit user choice. |
-| D16 | Architecture | AK1.1, AK2.6.B, AK3.6 | Registration UI caller changes for the merged details API | Open: either include only the required Register UI caller adaptation as an additional changed component, or explicitly assign it to DFEA-4916 and leave it outside this feature's diagram. Recommendation: include the minimal caller adaptation, without importing DFEA-4916's wider agreement UI scope. | Removing/replacing existing UI API endpoints has a caller impact. The current component table contains no Register UI row. Existing row IDs 1-14 must not be renumbered to conceal this gap. | Awaiting explicit user choice. |
+| D16 | Architecture | AK1.1, AK2.6.B, AK3.6 | Registration UI caller changes for the merged details API | Agreed: include only the required Register UI caller adaptation as change 15. Do not import DFEA-4916's wider agreement UI scope. Existing row IDs 1-14 remain unchanged; Release is 16. | Removing/replacing existing UI API endpoints has a caller impact. The published component table contains no Register UI row; the added row makes this necessary compatibility work explicit. | 2026-11-25: user selected `minimal-caller-adaptation`. This is not overall assessment/version approval. |
 
 ## Evidence and interpretation
 
@@ -29,8 +29,8 @@ Where no historical rationale was documented, the ledger says so or records
 only the observable consequence; rejected alternatives are not fabricated.
 
 The user explicitly requested this decision record on 2026-11-25. Decisions
-D1-D13 extract the existing design. D14-D16 require clarification only because
-the diagram and synchronized component table need an unambiguous scope.
+D1-D13 extract the existing design. D14 and D16 were confirmed in the first
+review interaction. D15 and overall assessment approval remain open.
 
 ### D7 - Contract versions and deployment consequences
 
@@ -64,4 +64,8 @@ the diagram and synchronized component table need an unambiguous scope.
 
 ## Amendments
 
-None. No previous workflow decisions or numbered versions exist.
+2026-11-25, first review interaction: the user confirmed D14 and D16, asked
+"What is documented deferral of B1-B6?", and selected `discuss-first`.
+This is not acceptance of any business-question deferral and not approval to
+generate a numbered version. B1-B6 remain open with the proposed owners and
+impacts above. No previous choices were superseded and no version was created.

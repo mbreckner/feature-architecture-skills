@@ -26,6 +26,8 @@ but preserve the current table's identifiers.
 | 12 - autorisaziun-permit-service | Remain compatible with the extended registration information. | AK1.0, AK4.8; integration consequence |
 | 13 - Kafka events | Carry the agreed office, agreement-type and editable-document information between existing services. | Supports AK1.0, AK2.2, AK3.3, AK4.8 |
 | 14 - PAMS profiles | Assign agreement and contract access according to employee responsibility. | AK1.1.A, AK1.1, AK3.3 |
+| 15 - prezius-register-ui (confirmed addition) | Keep existing registration detail views compatible with the unified registration detail read. | AK1.1, AK3.6; required caller compatibility |
+| 16 - Release (confirmed addition) | Release only the agreed Application display and Order eligibility changes through the feature flag. | AK2.5, AK3.1, AK4.8 |
 
 ## Architecture decisions
 
@@ -54,10 +56,12 @@ approval is still required. No final diagram or numbered version exists.
 | B - Adopt DFEA-4916's broader user-facing flag coverage instead. | Could align the two pages if that is the intended design. | Changes the supplied architecture and moves release markers to other components; cannot be assumed in a diagram-only task. |
 
 **Recommendation:** A. Add one explicit Release row without renumbering 1-14.
-The technical flag name is a candidate from the linked page, not yet confirmed
-for this feature.
+The technical flag name originated on the linked page and was subsequently
+confirmed by the user for this feature.
 
-**Decision/status:** Open; see D14 in the ledger.
+**Decision/status:** Option A agreed on 2026-11-25. The user confirmed
+`DFEA_4758_AGREEMENTS` and the existing coverage. Release is reserved as
+change 16. Overall assessment/version approval is still pending.
 
 ### D15 - Source priority and overlapping feature scope
 
@@ -82,7 +86,9 @@ additional projections or event policy into this diagram.
 detail read. Any wider overview, action or renewal UI work stays in its
 agreed feature.
 
-**Decision/status:** Open; no new marker has been allocated yet.
+**Decision/status:** Option A agreed on 2026-11-25. Reserve 15 for the minimal
+Register UI caller adaptation and 16 for Release. This does not approve any
+wider UI work or authorize generation before overall assessment approval.
 
 ## Diagram and delivery treatment
 
@@ -116,8 +122,10 @@ agreed feature.
 
 These are not silently resolved by generating a diagram. Proposed deferrals
 require user acceptance, the owners above, and visible treatment in the
-architecture cell/documentation updates. D14-D16 require an explicit choice
-before a numbered version can be generated.
+architecture cell/documentation updates. In the first review interaction the
+user asked what deferral means and selected `discuss-first`; therefore none
+of B1-B6 has been deferred or resolved. D15 and overall assessment/version
+approval remain open. No numbered version may be generated yet.
 
 ## Evidence and baseline limitations
 
