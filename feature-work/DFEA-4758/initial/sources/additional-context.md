@@ -53,3 +53,14 @@ as excluded history, but ignore that feature for this architecture.
 B3 is a code-usage question, investigated in
 `agreement-type-code-usage.md`. B5 requests an explanation, not acceptance of
 a deferral or a new requirement. Neither statement approves version generation.
+
+## Follow-up approval prompt - 2026-11-25
+
+The coordinator reported the test-only local usage of
+`AgreementType.getByCode()` and explained that B5 referred to the existing
+AK2.1.A tile/dialog-text and AK2.5 invoice-link checklist comments, not a new
+architecture requirement.
+
+The user selected `discuss-before-generation`. No further correction or
+approval was supplied. Keep diagram generation paused; do not treat that
+selection as acceptance of a deferral or approval of the refreshed assessment.

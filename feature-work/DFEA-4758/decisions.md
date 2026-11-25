@@ -80,3 +80,8 @@ Revision 352 contains the reported source corrections. B3 was investigated
 and B5 narrowed as above. D15 supersedes the earlier proposal to retain
 DFEA-4916 as a dependency/reconciliation question. No deferral or overall
 assessment/version approval was inferred.
+
+2026-11-25, follow-up approval prompt: after receiving the B3 usage result and
+the explanation of B5, the user selected `discuss-before-generation`.
+Generation remains paused. No new correction, deferral or version approval
+was supplied in that response.
