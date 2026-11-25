@@ -2,9 +2,25 @@
   "schema_version": 1,
   "feature_key": "DFEA-4758",
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen",
-  "phase": "initial",
-  "latest_version": 0,
+  "phase": "ready",
+  "latest_version": 1,
   "review_dir": "initial",
-  "approval": null,
-  "versions": []
+  "approval": {
+    "note": "2026-11-25: user explicitly selected approve-and-generate-v1: Approve the completed assessment and decisions; generate v1 draw.io, rendered PNG and matching documentation. Approval covers D1-D16, source revision 352, confirmed markers 15/16, B1/B2/B4/B6 resolved and B3/B5 explicitly ignored; DFEA-4916 excluded.",
+    "recorded_at": "2026-11-25T16:00:26+01:00",
+    "input_sha256": "3f5a176bf8ff3e17ac5580e49cbc5a66bfb823c515052a636d737317b9c1d88d"
+  },
+  "versions": [
+    {
+      "number": 1,
+      "created_at": "2026-11-25T16:00:26+01:00",
+      "changes": "Initial diagram and decision documentation for the approved published architecture at revision 352; preserve markers 1-14, add minimal Register UI caller adaptation 15 and Release 16; incorporate confirmed B1/B2/B6 corrections and exclude DFEA-4916 and ignored B3/B5 review concerns.",
+      "input_sha256": "3f5a176bf8ff3e17ac5580e49cbc5a66bfb823c515052a636d737317b9c1d88d",
+      "approval": "2026-11-25: user explicitly selected approve-and-generate-v1: Approve the completed assessment and decisions; generate v1 draw.io, rendered PNG and matching documentation. Approval covers D1-D16, source revision 352, confirmed markers 15/16, B1/B2/B4/B6 resolved and B3/B5 explicitly ignored; DFEA-4916 excluded.",
+      "status": "Ready",
+      "snapshot_sha256": "0ba79181b3a17b499d07497418d3508afdb5a605c82724e2085764a9605e221f",
+      "renderer": "Local Google Chrome 156.0.8078.47 with mxGraph 4.2.2, official draw.io Shapes.js/mxArrows.js and flowchart database stencils; source/render hashes and readiness checks in rendering.json.",
+      "visual_review": "Viewed the final freshly rendered 2021x1671 PNG beside the bundled DFEA-3319 reference. Checked the neutral Prezius canvas, separate external Autorisaziun container, eight dashed service boundaries, compact separate backend/UI components, regular readable labels, outlined person/database glyphs, providing-side API circles, filled orthogonal arrows and correct producer/event/consumer directions. Existing changed elements are orange; the new merged Register UI interface is blue. All 16 table IDs match the 22 yellow markers. Release arrows occur only on Application UI and Order backend, per the approved partial coverage. Removed editor folding controls and kept service-header labels clear; automated routing/overlap checks have no warnings. Every required shape and the actual database stencil were registered, with no missing rendered cells or unknown-shape fallback. The PNG source hash matches the latest XML. HTML bounds are the actual mxGraph 1981x1631, not screenshot padding; existing diagram identity/revision 2 and original descriptions/code/status notes are preserved. No Confluence publication or application-code changes."
+    }
+  ]
 }

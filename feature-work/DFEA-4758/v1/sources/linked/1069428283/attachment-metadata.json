@@ -1,0 +1,11 @@
+{
+  "results": [],
+  "start": 0,
+  "limit": 100,
+  "size": 0,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/1069428283/child/attachment?expand=version",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

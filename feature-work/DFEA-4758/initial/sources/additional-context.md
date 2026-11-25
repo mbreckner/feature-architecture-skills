@@ -77,3 +77,17 @@ review. Preserve the code-usage evidence and original Confluence comments as
 history, but introduce no requirement, open question or blocker from either
 point. These dispositions do not establish that the source copy work is
 complete, modify shared code, or by themselves approve a numbered version.
+
+## Explicit assessment and generation approval - 2026-11-25
+
+In the final approval form, the user selected:
+
+> approve-and-generate-v1
+> Approve the completed assessment and decisions; generate v1 draw.io, rendered PNG and matching documentation
+
+The approved scope preserves the published architecture and markers 1-14,
+adds only the confirmed Register UI caller adaptation as 15 and Release as
+16, uses the confirmed partial feature-flag coverage, and ignores DFEA-4916.
+All B1-B6 dispositions and D1-D16 are part of the approved assessment.
+This is actual approval to generate v1, not an inference from "continue" or
+from the earlier individual review-point confirmations.

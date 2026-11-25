@@ -1,0 +1,124 @@
+<mxfile host="confluence.bit.admin.ch">
+  <diagram id="t0h7HbtFHnj8nNzq6VW5" name="Seite-1">
+    <mxGraphModel dx="467" dy="799" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=17;verticalAlign=top;align=left;" value="Prezius" vertex="1">
+          <mxGeometry height="430" width="1210" x="1050" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Mitarbeitende EMK&lt;br&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;- Kontrollamt&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;- Kantonalamt&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;- Zentralamt&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="30" x="1466" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-4" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Geschäftspartner" vertex="1">
+          <mxGeometry height="60" width="30" x="1470" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontStyle=1;dashed=1;" value="Gesuch-Service (application-scs)" vertex="1">
+          <mxGeometry height="340" width="230" x="1090" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-6" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#CCCCCC;" target="cIpFdYwpIf4HfBix_Z4T-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Gesuch für neue Vereinbarung einreichen" vertex="1">
+          <mxGeometry height="80" width="120" x="1120" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-8" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cIpFdYwpIf4HfBix_Z4T-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="800" />
+              <mxPoint x="1360" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Gesuch bearbeiten" vertex="1">
+          <mxGeometry height="80" width="120" x="1120" y="1202" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontStyle=1;dashed=1;strokeColor=default;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=default;" value="Prezius Info (register-scs)" vertex="1">
+          <mxGeometry height="340" width="370" x="1370" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-11" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="cIpFdYwpIf4HfBix_Z4T-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Vereinbarung(en) einsehen" vertex="1">
+          <mxGeometry height="80" width="120" x="1383" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Vereinbarung&lt;div&gt;&amp;nbsp;löschen&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="1380" y="1202" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-14" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cIpFdYwpIf4HfBix_Z4T-13">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1441" y="1440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontStyle=1;dashed=1;strokeColor=default;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=default;" value="Audit-Service (register-scs)" vertex="1">
+          <mxGeometry height="340" width="250" x="1780" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-16" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#f5f5f5;strokeColor=#CCCCCC;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="cIpFdYwpIf4HfBix_Z4T-19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="1190" />
+              <mxPoint x="1850" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-17" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Audit anlegen" vertex="1">
+          <mxGeometry height="80" width="120" x="1794" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-18" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="cIpFdYwpIf4HfBix_Z4T-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Audit abwickeln (Terminvereinbarung und Dokumentenaustausch)" vertex="1">
+          <mxGeometry height="80" width="160" x="1860" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-20" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cIpFdYwpIf4HfBix_Z4T-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-21" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Begleitdokumente hochladen (Life Cycle)" vertex="1">
+          <mxGeometry height="80" width="120" x="1510" y="1202" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-22" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Erneuerung beantragen" vertex="1">
+          <mxGeometry height="80" width="120" x="1510" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-23" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="cIpFdYwpIf4HfBix_Z4T-12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-24" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cIpFdYwpIf4HfBix_Z4T-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-25" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#666666;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#333333;fillColor=#f5f5f5;" value="Use Case out of Scope" vertex="1">
+          <mxGeometry height="80" width="120" x="1070" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-26" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=default;fontColor=default;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;" value="UseCase mit Umsetzung in diesem Feature" vertex="1">
+          <mxGeometry height="80" width="120" x="1210" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-27" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Löschung&amp;nbsp;&lt;div&gt;beantragen&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="1610" y="1095" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontStyle=1;dashed=1;strokeColor=default;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=default;" value="Billing-Service (billing-scs)" vertex="1">
+          <mxGeometry height="340" width="180" x="2050" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-29" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;" value="Rechnungsentwurf einsehen und ergänzen" vertex="1">
+          <mxGeometry height="80" width="120" x="2080" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-30" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="cIpFdYwpIf4HfBix_Z4T-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-31" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="cIpFdYwpIf4HfBix_Z4T-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-32" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="cIpFdYwpIf4HfBix_Z4T-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cIpFdYwpIf4HfBix_Z4T-3" edge="1" parent="1" source="cIpFdYwpIf4HfBix_Z4T-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="cIpFdYwpIf4HfBix_Z4T-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

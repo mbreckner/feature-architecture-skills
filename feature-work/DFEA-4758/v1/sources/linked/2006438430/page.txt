@@ -1,0 +1,4 @@
+Input
+| Field | Type | Required
+| registrationId | UUID | yes
+11-prezius-application-usecase-synchronize-single-registration.drawioprezius-application-usecase-synchronize-single-registration9348822

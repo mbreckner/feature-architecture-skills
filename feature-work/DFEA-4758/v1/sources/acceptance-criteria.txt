@@ -1,0 +1,967 @@
+## AK1.0
+
+(Vereinbarungstypen)
+Es existieren folgende Typen von Vereinbarungen:
+Bezeichnung | Mapping |
+Relevanz prezius-order
+Zertifikatsprüfung
+|
+prezius-billings-scs
+Preistabelle
+|
+Vereinbarung über die Vorprüfung des Materials
+|
+neu
+| nein |
+Konformitätsbewertung reduziert
+(Sehe SR 941.319, Anhang Ziffer 1.1)
+https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_1
+<< Objet OLE: Picture (Device Independent Bitmap) >>
+|
+Vereinbarung über die Verwendung von zertifiziertem Material
+| bisher Typ I | ja |
+Konformitätsbewertung reduziert
+(Sehe SR 941.319, Anhang Ziffer 1.1)
+https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_1
+<< Objet OLE: Picture (Device Independent Bitmap) >>
+|
+Vereinbarung über die amtliche Punzierung am Domizil
+| bisher Typ II | nein |
+Anbringen Stempel reduziert
+(Sehe SR 941.319, Anhang Ziffer 2.2)
+https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_2
+<< Objet OLE: Picture (Device Independent Bitmap) >>
+|
+-------
+Einfluss der Auswahl des Vereinbarungstyp auf Bearbeitung eines Punzierungsauftrag im prezius-order-scs
+Vertrag "Vorprüfung"
+vorhanden |
+Vertrag "Zert. Material"
+vorhanden |
+Option JA "Zert. Material"
+verfügbar und als Standard-
+wahl bestimmt
+|
+Option NEIN "Zert. Material"
+verfügbar |
+Zertifikatprüfung
+aufrufen |
+Nein | Nein |
+| X = Standard | Nein |
+Ja | Nein | X | X | Nein |
+Nein | Ja | X | X | Ja |
+Ja | Ja | X | X | Ja |
+-------
+→ Auswahl des Typ erfolgt gemäss AK2.2 im Dialog.
+→ Auswirkung auf Ablösung config-file AK4.8
+|
+
+Zertifikatsprüfung
+DFEA-3389 EMK - Amtliche Punzierung, Zertifikate-Prüfung Management implementieren - VS E - Service Edelmetallkontrolle - Confluence
+--------------
+Die Bezeichnung bezüglich Konformität des Materials beim Punzierungsauftrag wird noch zum gegebenen Zeitpunkt durch Fach über Weblate implementiert bzw. angepasst
+|
+
+## AK1.1.A
+
+(Zuordnung Rollen und EMK Group)
+Kontrollamt | EMK Group | Rolle |
+Zentralamt | BAZG | dbgr_emk_fachadmin |
+Biel
+Le Noirmont
+Villars-sur-Glâne
+Chiasso
+Genf
+Zürich
+| BAZG | dbgr_emk_experte |
+La Chaux-de-Fonds
+| NE | NE_emk_admin |
+Darüberhinaus existiert die EMK Group BOTH. BOTH Umfasst BAZG und NE
+|
+
+## AK1.1
+
+(Rollen, Zuständigkeiten und Sichtbarkeit in Prezius Info)
+Bestehende Services werden so erweitert, dass folgendes Rollenkonzept umgesetzt werden kann:
+service
+|
+Prozessschritt
+|
+BAZG EMKA
+dbgr_emk_experte
+EMK Group BAZG
+|
+Kant. EMKA NE
+NE_emk_admin
+EMK Group NE
+|
+BAZG ZEMK
+dbgr_emk_fachadmin
+|
+prezius-application-scs
+|
+Gesuch einsehen
+|
+BAZG
+nur Vereinbarungsgesuch
+|
+NE
+nur Vereinbarungsgesuch
+|
+BOTH
+alle Gesuche
+|
+Gesuch bearbeiten
+|
+BAZG
+nur Vereinbarungsgesuch
+|
+NE
+nur Vereinbarungsgesuch
+|
+BAZG
+alle Gesuche
+|
+prezius-audit-scs
+|
+Audit einsehen
+|
+BAZG
+nur Audits für Vereinbarungen
+|
+NE
+nur Audits für Vereinbarungen
+|
+BOTH
+alle Audits
+|
+Audit bearbeiten
+|
+BAZG
+nur Audits für Vereinbarungen
+|
+NE
+nur Audits für Vereinbarungen
+|
+BAZG
+alle Audits
+|
+prezius-billing-scs
+|
+Rechnungsentwurf einsehen, ergänzen und freigeben
+(Vereinbarungsgesuche, manuelle Audits)
+|
+BAZG
+nur Audits für Vereinbarungen
+|
+NE (!)
+nur Audits für Vereinbarungen
+|
+BOTH
+einsehen: alle Rechnungen für Gesuche und Audits
+BAZG
+bearbeiten: alle Rechnungen für Gesuche und Audits
+|
+prezius-register-scs
+|
+Vereinbarungen einsehen
+|
+BOTH
+alle Vereinbarungen
+|
+BOTH
+alle Vereinbarungen
+|
+BOTH
+alle Vereinbarungen
+|
+Vereinbarungen deaktivieren
+|
+BAZG
+nur Vereinbarungen der Gruppe BAZG
+|
+NE
+nur Vereinbarungen der Gruppe NE
+|
+BAZG und NE
+alle Vereinbarungen
+|
+prezius-input-scs
+|
+Dokumente zu Vereinbarungen einsehen
+Context application (gesusch)
+Context audit
+|
+BAZG
+nur Vereinbarungen der Gruppe BAZG
+|
+NE
+nur Vereinbarungen der Gruppe NE
+|
+BOTH
+alle Vereinbarungen
+|
+Dokumente zu Vereinbarungen einsehen
+Context register
+|
+BOTH
+alle Vereinbarungen
+|
+BOTH
+alle Vereinbarungen
+|
+BOTH
+alle Vereinbarungen
+|
+Dokumente zu Vereinbarungen bearbeiten
+|
+BAZG
+nur Vereinbarungen der Gruppe BAZG
+|
+NE
+nur Vereinbarungen der Gruppe NE
+|
+BOTH
+alle Vereinbarungen
+|
+---
+zuständiges Kontrollamt gemäss AK2.2 und AK4.8.A
+|
+
+(Bemerkung oder Link zu Story) |
+
+## AK1.2
+
+(Handhabung Gültigkeit)
+Eine Vereinbarung hat eine Gültigkeit von 3 Jahren
+Vereinbarungen laufen nach 3 Jahren automatisch ab
+Wenn Erneuerungsgesuch für eine Vereinbarung vorliegt
+dann kann die Vereinbarung parallel zum Gesuch ablaufen, wird jedoch erneuert, wenn das Gesuch nach Ablauf des ursprünglichen Gültigkeit abgeschlossen
+----
+Beginn der neuen Gültigkeit bei Erneuerung = Ablaufdatum der bisherigen Vereinbarung
+|
+
+## AK1.3
+
+(Reminder Erneuerung an den Geschätspartner)
+Angenommen die Gültigkeit einer Vereinbarung läuft in 3 Monaten ab,
+dann erhält der Geschäftspartner eine Benachrichtigung.
+Die Benachrichtigung Ablaufwarnung Registrierung wird angepasst zu:
+DE
+[AKTION] Erneuerung beantragen
+|
+FR
+[ACTION] Demander un renouvellement
+|
+IT
+[AZIONE] Richiedere un rinnovo
+|
+EN
+[ACTION] Request renewal
+|
+Guten Tag
+Ihre {type} {businessId} läuft am {date} ab.
+Wenn Sie eine Erneuerung beantragen möchten, folgen Sie bitte den Anweisungen im System: [Link Registrierung]
+*Hinweis: eine abgelaufene Vereinbarung führt zu Beeinträchtigungen im Tagesgeschäft.
+Edelmetallkontrolle
+|
+Bonjour,
+Votre {type} {businessId} expire le {date}.
+Si vous souhaitez demander un renouvellement, veuillez suivre les instructions dans le système : [Link Registrierung]
+*Remarque : une convention arrivée à échéance peut entraîner des perturbations dans les activités quotidiennes.
+Contrôle des métaux précieux
+|
+Buongiorno,
+Il suo {type} {businessId} scade il {date}.
+Se desidera richiedere un rinnovo, segua le istruzioni nel sistema: [Link Registrierung]
+*Nota: un accord arrivé à échéance può comportare delle limitazioni nelle attività quotidiane.
+Controllo dei metalli preziosi
+|
+Good day,
+Your {type} {businessId} expires on {date}.
+If you would like to request a renewal, please follow the instructions in the system: [Link Registrierung]
+*Note: an expired agreement may lead to disruptions in day-to-day operations.
+Precious metals control
+|
+*Hinweis nur bei Vereinbarungen anzeigen
+|
+
+## AK1.4
+
+(Vorhandensein Vereinbarungen)
+Jeder GP kann nur jeweils eine Vereinbarung eines bestimmten Typs besitzen.
+Das Einreichen eines neuen Gesuchs für einen bereits vorliegenden Vereinbarungstypen ist nicht möglich.
+Es darf keine Erneuerung eingereicht werden, wenn bereits ein offenes Erneuerungsgesuch vorliegt
+|
+
+## AK1.5
+
+(Deeplink Audit↔ Gesuch)
+Wenn ein Audit über ein zugehöriges Gesuch verfügt
+dann wird der Deeplink zum Audit im Gesuch im Bereich "Gesuchdetails" angezeigt
+Vorschau
+----
+Der Deeplink wird für alle Gesuche ergänzt, die ein zugehöriges Audit haben.
+Analog wird in den Gesuchdetails der Deeplink zur zugehörigen Rechnung angezeigt
+|
+
+## AK1.6
+
+(Eindeutigkeit eines Gesuchs)
+Angenommen ein Geschäftspartner hat für einen Vereinbarungstyp bereits ein Gesuch in einem offenen Status,
+dann kann er für diesen Typ kein weiteres Gesuch (Neuregistrierung oder Erneuerung, Löschen) erstellen
+---
+Umsetzung soll für alle Gesuchtypen und Registrierungen adaptiert werden.
+In der Gesamtbetrachtung aller möglichen Gesuche ergibt sich folgendes Bild.:
+| Anzahl mögliche parallele Gesuche des GPs je Typ |
+Typ | Registrierung | Erneuerung | Löschung |
+Verantwortlichkeitsmarke | 1 ... n | 1 | 1 |
+Kollektiv-Verantwortlichkeitsmarke | 1 ... n | 1 | 1 |
+Individuelle Schmelzbewilligung | 1 | 1 | 1 |
+Individuelles Schmelzerzeichen
+|
+1 ... n
+|
+-
+|
+n-1*
+|
+Schmelzbewilligung | 1 | 1 | 1 |
+Schmelzerzeichen
+|
+1 ... n
+|
+-
+|
+n-1*
+|
+Handelsprüferbewilligung | 1 | - | 1 |
+Prüferzeichen
+|
+1 ... n
+|
+-
+|
+n-1*
+|
+Ankaufbewilligung - Bewilligung | 1 | 1 | 1 |
+Ankaufbewilligung - Registrierung | 1 | - | 1 |
+Bewilligung für den Handel mit Bankedelmetallen | 1 | - | 1 |
+Vereinbarung über die Vorprüfung des Materials
+|
+1
+|
+1
+|
+1
+|
+Vereinbarung über die Verwendung von zertifiziertem Material
+|
+1
+|
+1
+|
+1
+|
+Vereinbarung über die amtliche Punzierung am Domizil
+|
+1
+|
+1
+|
+1
+|
+* der Geschäftspartner kann für eine Zeichen eine Löschung beantragen, solange noch mindestens ein Zeichen vorhanden ist. Sobald das letzte Zeichen gelöscht werden soll, wird die Löschung der gesamten Bewilligung notwendig.
+|
+
+## AK2.1
+
+(Kachel aktiveren)
+Angenommen ein Geschäftspartner möchte eine neue Vereinbarung abschliessen,
+dann kann er via "Gesuch erstellen" in der jeweiligen Kachel einer Vereinbarung ein Gesuch für eine Vereinbarung einreichen.
+----
+→ Kacheln für "Vereinbarungen" neu unter "Weitere Dienstleistungen"
+|
+
+(Bemerkung oder Link zu Story) |
+
+## AK2.1.A
+
+(Infotexte Kacheln neu)
+Angenommen der Geschäftspartner klickt in einer Kachel "Vereinbarungen" auf "Weitere Informationen"
+dann wird folgender Dialog angezeigt
+Vereinbarung abschliessen
+Sie können mit Ihrem zuständigen Kontrollamt Vereinbarungen für erweiterte Dienstleistungen abschliessen.
+Detaillierte Informationen erhalten Sie auf der offiziellen Webseite des BAZG sowie der zugehörigen Richtlinie.
+Für den Abschluss einer Vereinbarung werden Gebühren gemäss GebV-EMK erhoben.
+-----
+Ziel URL Webseite EMK
+DE:
+Amtliche Prüfung und Stempelung
+|
+FR:
+Contrôle et poinçonnement officiel
+|
+IT:
+Controllo e marchiatura ufficiale
+|
+EN:
+Official controlling and hallmarking
+|
+Zusätzlicher Link URL (Richtlinie)
+DE:
+R-248 Richtlinie über die Rahmenbedingungen der Vereinbarungen über die amtliche Prüfung und Stempelung
+|
+FR:
+R-248 Règlement sur les conditions-cadres des contrats portant sur le contrôle et le poinçonnement officiel
+|
+IT:
+R-248 Regolamento sulle condizioni quadro dei contratti relativi al controllo e alla marchiatura ufficiale
+|
+EN:
+R-248 Regulation on the framework conditions for contracts for official testing and hallmarking
+|
+|
+
+## AK2.2
+
+(Gesuchangaben machen)
+Angenommen ein Geschäftspartner wählt in der Kachel Vereinbarungen die Option "Gesuch einreichen",
+dann kann der Geschäftspartner im sich öffnen Dialog:
+Infobanner gelb:
+"Kontrollamt wählen"
+Bitte wählen Sie ihr zuständiges Kontrollamt
+Zuständiges Kontrollamt gemäss Liste* auswählen (Dropdown)
+Liste Ämter siehe unten
+Buttons "Abbrechen" und "Gesuch erstellen"
+------
+*Liste Ämter
+Chiasso
+Zürich
+Genf
+Basel
+Biel
+Le Noirmont
+Villars-sur-Glâne
+La Chaux-de-Fonds
+Vorschau
+---
+Berücksichtigung des Attribut EMK-Group [BAZG, NE, BOTH]
+|
+
+## AK2.3
+
+(Gesuch ID)
+Angenommen ein neues Gesuch wird angelegt,
+dann wird dem Gesuch eine ID zugeordnet gemäss EMK-OrderID - BAZG Architektur - Confluence
+---
+Beispiel: 270115-PMAP-03-546879
+|
+
+gemäss EMK-OrderID - BAZG Architektur - Confluence |
+
+## AK2.5
+
+(Detailseite Gesuch Vereinbarung GP)
+Angenommen ein Geschäftspartner erstellt ein Gesuch für eine Vereinbarung,
+dann wird eine Detailseite mit folgendem Aufbau angezeigt:
+Header gemäss normalen Aufbau einer Gesuch-Detailansicht
+Infobanner (AK2.8)
+Gesuchdetails (horizontal angeordnet.)
+Kachel GP Info
+Zuständiges Kontrollamt
+Vorschau
+---
+sobald die Daten vorliegen, werden die Gesuchdetails ergänzt um:
+Deeplink Audit (AK1.5, ab Status AWAITING PAYMENT)
+Deeplink Rechnung (DFEA-4916), ab Status AWAITING PAYMENT)
+|
+
+## AK2.6
+
+(Prozessablauf)
+Die Abwicklung eines Gesuchs zur Registrierung und Erneuerung einer neuen Vereinbarung wird gemäss folgendem Prozess umgesetzt.
+Wird ein zugehöriges Audit abgebrochen, wird auch das zugrundeliegende Gesuch in den Status "CANCELLED" versetzt.
+trueEMK-Statusnetzwerk Vereinbarungfalse600autotoptrue126734520
+Gegenüber dem Standardprozess ergeben sich folgende Änderungen
+Von | Ereignis / Aktion | Nach | Auswirkung |
+SUBMITTED | EMK nimmt an | AWAITING PAYMENT |
+löst Rechnung aus (DFEA-4916)
+und Audit (DFEA-4916)
+|
+AWAITING PAYMENT | zugehörige Zahlung eingegangen | READY FOR APPROVAL | Audit-Flag zeigt Audit offen/abgeschlossen |
+READY FOR APPROVAL | Vertrag hochgeladen, Audit abgeschlossen, EMK genehmigt | APPROVED | Vereinbarung wird erstellt/erneuert (AK3.6) |
+|
+
+## AK2.6.A
+
+(Ablauf Löschungen)
+Die Abwicklung eines Gesuches zur Löschung einer Vereinbarung folgt dem DELETION - Transition Diagram
+|
+
+## AK2.6.B(ehemals 4.9 DFEA-4916)
+
+(GP Aktion Erneuerung beantragen)Vorauswahl des zuständigen Kontrollamts der Vereinbarung)
+Abbrechen → zurück zur Vereinbarung in
+Angenommen ein GP betrachtet eine seiner eigenen Vereinbarungen und er wählt die Aktion "Erneuerung beantragen"
+dann öffnet sich ein Dialog
+"Erneuerung beantragen"
+Zuständiges Kontrollamt wählbar (jeweils innerhalb BAZG / NE)*
+Prezius Info
+Wenn "Gesuch erstellen" geklickt wird,
+dann wird ein Erneuerungsgesuch im Status DRAFT erstellt mit folgendem Aufbau eines Erneuerungsgesuch adaptiert für Vereinbarungen orientiert am AK2.5
+Titel "Erneuerung Vereinbarung ABC"
+Statusnetzwerk gemäss AK2.6 DFEA-4758
+Infobanner gemäss AK2.8 DFEA-4758
+Fortschritttabelle gemäss AK2.9 DFEA-4758
+Vorschau
+---
+Aktion ausgegraut, wenn bereits ein offenes Erneuerungsgesuch besteht (DFEA-4758 AK1.6)
+*Für eine Erneuerung darf sich das Kontrollamt nicht von einem aus der Gruppe BAZG zu NE oder andersherum verändern.
+|
+
+## AK2.8
+
+(Infobanner Geschäftspartner für Gesuch zum Abschluss einer Vereinbarung)
+Status | Titel | Infobanner (GP Sicht) | Farbe | Bedingung |
+| Titel | Infobanner (GP Sicht) | Farbe | Bedingung |
+DRAFT |
+Nachweise benötigt
+|
+Willkommen in Ihrem Gesuch! Für die weitere Bearbeitung werden Nachweise benötigt. Bitte wechseln für alle weiteren Informationen in den Dokumentenbereich
+| Gelb |
+Dokument-Upload offen/ ausstehend
+| | Gesuch einreichen! | Ihr Gesuch ist bereit zum Übermitteln. | Gelb |
+Es wurden Dokumente hochgeladen
+|
+SUBMITTED | Gesuch eingereicht! | Vielen Dank für das Einreichen Ihres Gesuchs. Ihre Unterlagen werden nun geprüft. | Blau |
+keine
+|
+|
+|
+|
+|
+|
+CUSTOMER REVIEW REQUESTED
+| Aktion notwendig! |
+Eine Aktion ist erforderlich! Sie haben folgende Rückmeldung der EMK erhalten:
+--- Rückmeldung EMK aus Arbeitsschritt "Entscheid verfügen" ---
+Die folgenden Dokumente sind betroffen:
+Dokumente mit Flag aus
+| Gelb |
+Dokument-Upload offen/ ausstehend
+| | Gesuch einreichen! | Ihr Gesuch ist bereit zum erneuten Übermitteln | Gelb |
+Es wurden Dokumente hochgeladen
+|
+AWAITING PAYMENT
+| Rechnungstellung |
+Guten Tag
+Ihr Gesuch wurde angenommen. Sie erhalten im demnächst eine Rechnung für dieses und ggf. andere parallel bearbeitete Gesuche. Nach Zahlungseingang kann mit der Durchführung des Audits begonnen werden.
+| Gelb |
+| | |
+| | |
+READY FOR APPROVAL | Audit im Gange |
+Für das vorliegende Gesuch wird ein Audit durchgeführt. Ihr Audit: [ Link zum Audit ]
+| Gelb |
+Zugehöriges Audit offen
+| | Vertragsunterlagen werden ausgearbeitet | Die finalen Unterlagen für Ihren Vertrag mit der Edelmetallkontrolle werden ausgearbeitet. | Blau |
+Zugehöriges Audit abgeschlossen
+|
+APPROVED | Gesuch genehmigt! | Dieses Gesuch wurde abgeschlossen | Grün | keine | | | | | |
+CANCELED | Gesuch abgelehnt |
+Ihr Gesuch wurde abgelehnt. Entscheid:
+--- Rückmeldung EMK aus Arbeitsschritt "Entscheid verfügen" ---
+Bitte wenn Sie sich an ihr zuständiges Kontrollamt der Edelmetallkontrolle für weitere Informationen.
+| Rot | keine | | | | |
+|
+CANCELED | Gesuch storniert |
+Ihr Gesuch wurde storniert, da die Rechnung nicht innerhalb der Zahlungsfrist beglichen wurde. Für weitere Informationen wenden Sie sich bitte an Ihr zuständiges Kontrollamt.
+| Rot | Rechnung storniert (Fristablauf) | | | | |
+|
+|
+
+(Bemerkung oder Link zu Story) |
+
+270115-PMAP-00-546879 |
+
+## AK2.9
+
+(Fortschritttabelle für Gesuch zur Registrierung einer Vereinbarung Sicht GP)
+Aktion | Details |
+Gesuch anlegen | Das Gesuch wurde als Entwurf erstellt. |
+Dokumente einreichen |
+Für den Abschluss der Vereinbarung werden Nachweisdokumente benötigt.
+|
+Erste Prüfung |
+Nachdem Sie Ihre Unterlagen an die Edelmetallkontrolle übermittelt haben, wird das Gesuch geprüft.
+|
+Audit | Für Ihr Gesuch wird ein Audit durchgeführt. |
+Bezahlung Rechnung |
+Für die Aufwände der Gesuchbearbeitung und Durchführung der Audit-Tätigkeiten wird eine Rechnung gestellt.
+|
+Vertragsunterlagen
+|
+Die notwendigen Vertragsunterlagen werden ausgearbeitet.
+|
+Abschluss
+|
+Dieses Gesuch wurde offiziell abgeschlossen.
+|
+|
+
+## AK2.10
+
+(Fakturierung Gesuch)
+Im Registrierungsprozess werden dem Geschäftspartner die folgenden Beträge in Rechnung gestellt.
+Typ | Betrag |
+Artikel SAP-P01
+|
+Zahlungsfrist
+|
+Registrierung/Erneuerung Vereinbarung zertifiziertes Material
+| CHF 2'000 | 531000409 | 30 Tage |
+Registrierung/Erneuerung Vereinbarung amtliche Punzierung am Domizil
+|
+CHF 250
+| 531000409 | 30 Tage |
+Registrierung/Erneuerung Vereinbarung Vorprüfung des Materials
+|
+CHF 500
+| 531000409 | 30 Tage |
+|
+
+gemäss Verrechnungsprinzipien (Automatische Rechnungen) - System Prezius - Confluence |
+
+## AK2.11
+
+(GP Sicht - Aufbau Input Aktion Dokumente verwalten)
+Angenommen ein Geschäftspartner wählt in seinem Gesuch die Aktion "Dokumente verwalten"
+dann wird der input-scs mit folgenden Inhalten angezeigt
+Guten Tag
+Für den Abschluss Ihrer neuen Vereinbarung werden Nachweise benötigt. Die notwendigen Informationen zu den benötigten Unterlagen finden Sie im Formular.
+Formular herunterladen: Gesuchformular Verbeinbarung herunterladen
+Weiteres Vorgehen:
+Bitte laden Sie zunächst das Formular herunter.
+Stellen Sie dann bitte alle notwendigen Unterlagen zusammen.
+Hinweis: Bitte orientieren Sie sich für die Benennung der Dateinamen an den Angaben aus dem obigen Formular.
+Laden Sie bitte alle Nachweise auf dieser Seite hoch.
+Kehren Sie anschliessend bitte zurück zur Hauptseite, um die Dokumente zur Prüfung an die Edelmetallkontrolle zuübermitteln.
+File-collector mit Kategorien:
+"Original Gesuchformular" + Option Hinzufügen
+"Nachweisdokumente Audit" + Option "Hinzufügen"
+GP kann Dokumente "Hinzufügen", wenn Status DRAFT oder CUSTOMER REVIEW REQUESTED
+GP kann Dokumente herunterladen, immer
+GP kann Dokumente löschen wenn Status DRAFT
+Vorschau
+---
+URL für Gesuchformular
+DE:
+https://www.bazg.admin.ch/dam/de/sd-web/dcffiqmTa7vC/gesuch_vereinbarungen.docx
+|
+FR:
+https://www.bazg.admin.ch/dam/fr/sd-web/dcffiqmTa7vC/demande_contrats.docx
+|
+IT:
+https://www.bazg.admin.ch/dam/it/sd-web/dcffiqmTa7vC/domanda_contratto.docx
+|
+EN:
+https://www.bazg.admin.ch/dam/de/sd-web/2yIfdR9iEa-K/application_contracts.docx
+|
+|
+
+DocType für Nachweise? |
+
+## AK2.13
+
+(GP löscht Gesuch im Entwurf)
+Angenommen ein Gesuch für eine Vereinbarung befindet sich im Status DRAFT,
+wenn der GP die Aktion „Gesuch löschen“ wählt und im Dialog bestätigt,
+dann wird das Gesuch gelöscht. Hochgeladene Dokumente werden mitgelöscht.
+|
+
+## AK2.14
+
+(Stornierung bei Nichtzahlung)
+Angenommen ein Gesuch befindet sich im Status AWAITING PAYMENT
+und die zugehörige Rechnung wird wegen Ablauf der Zahlungsfrist storniert (DFEA-4916),
+dann wechselt das Gesuch in den Status CANCELLED, das zugehörige Audit wird storniert (DFEA-3319) und das Infobanner „Gesuch storniert“ (AK2.8) wird angezeigt.
+|
+
+## AK3.1
+
+(Übersicht Gesuche)
+Gesuche für "Neuregistrierung“ und „Erneuerung“ "Löschung" einer Vereinbarung erscheinen in der Gesuchübersicht.
+Anpassungen
+Spalte "Typ" ausgewiesen mit Typ gemäss AK1.0
+Neue Spalte: Zuständiges Kontrollamt* (gemäss AK2.2)
+Neuer Filter: Zuständiges Kontrollamt (Mehrfachauswahl)
+----
+*Gesuche für betreffend Marken und Bewilligung haben immer Zuständiges Kontrollamt "Zentralamt"
+Sichtbarkeit der Zeilen gemäss AK1.1 (EMKA sieht nur Vereinbarungsgesuche der eigenen EMK Group).
+|
+
+## AK3.2
+
+(Infobanner EMK für Gesuch zum Abschluss einer Vereinbarung)
+Status | Titel | Infobanner (GP Sicht) | Farbe | Bedingung | Titel | Infobanner (GP Sicht) | Farbe | Bedingung |
+DRAFT |
+Neues Gesuch!
+|
+Dieses Gesuch ist im Entwurfsstadium
+| Blau | Dokument-Upload offen/ ausstehend |
+|
+|
+|
+|
+SUBMITTED | Neues Gesuch! | Das Gesuch muss geprüft und ein Entscheid verfügt werden! | Gelb |
+keine
+|
+|
+|
+|
+|
+CUSTOMER REVIEW REQUESTED
+| Kundenaktion im Gange! | Die Beanstandung wird durch den Geschäftspartner bearbeitet | Blau |
+|
+|
+|
+|
+|
+AWAITING PAYMENT
+| Rechnung vervollständigen |
+Für dieses Gesuch liegt ein Rechnungsentwurf vor: [Link Rechnung]. Ergänzen Sie nach Abschluss des Audits die Auditkosten und geben Sie die Rechnung frei
+| Gelb |
+Vereinbarungsgesuch
+| |
+|
+|
+|
+AWAITING PAYMENT
+| Zahlung ausstehend | Die Rechnung wurde versendet. Das Gesuch wechselt nach Zahlungseingang automatisch in den nächsten Status. | Gelb |
+Rechnung versendet
+| |
+|
+|
+|
+READY FOR APPROVAL | Ausarbeitung Vertrag |
+*Info: Für das vorliegende Gesuch wird ein Audit durchgeführt
+**Info: Das zugehörige Audit wurde beendet.
+| Gelb |
+*Audit im Gange
+** Audit abeschlossen
+| Gesuch abschliessen! | Das vorliegende Gesuch ist bereit für den Abschluss | Gelb |
+Vertrag hochgeladen
+Zugehöriges Audit abgeschlossen
+|
+APPROVED | Gesuch abgeschlossen! | Das Gesuch wurde abgeschlossen. | Grün | keine | | | | |
+CANCELED | Gesuch abgelehnt! |
+Das vorliegende Gesuch wurde abgelehtn Entscheid:
+--- Rückmeldung EMK aus Arbeitsschritt "Entscheid verfügen" ---
+bzw. „Rechnung nicht fristgerecht bezahlt“
+| Rot | keine | | | | |
+|
+
+(Bemerkung oder Link zu Story) |
+
+## AK3.3
+
+(Aufbau Input Aktion Dokumente verwalten EMK Sicht)
+Angenommen ein Mitarbeiter EMK wählt in seinem Gesuch die Aktion "Dokumente verwalten"
+dann wird der input-scs mit folgenden Inhalten angezeigt
+File-collector mit Kategorien:
+"Vertragsunterlagen" + Option Hinzufügen
+EMK kann Vertrag hochladen, wenn im Status "READY FOR APPROVAL"
+Originalformular
+EMK Kann Dokumente herunterladen
+"Nachweisdokumente Audit"
+EMK kann Dokumente herunterladen
+Vorschau
+|
+
+## AK3.4
+
+(Abschluss Gesuch)
+Angenommen Mitarbeitende EMK haben im Dokumenten-Input - im Status READY FOR APPROVAL - den finalen Vertrag hochgeladen UND das Audit abgeschlossen wurde
+dann können sie - in der Detailansicht des Gesuchs - das Gesuch abschliessen via "Entscheid verfügen"
+|
+
+BBL-Template?
+DocType Vereinbarungen?
+|
+
+## AK3.5
+
+(Fortschritttabelle für Gesuch zur Registrierung einer Vereinbarung Sicht EMK)
+Aktion | Details |
+Gesuch anlegen | Das Gesuch wurde als Entwurf erstellt. |
+Dokumente einreichen |
+Der GP reicht Nachweise ein.
+|
+Erste Prüfung |
+Das Gesuch muss geprüft werden.
+|
+Audit | Für das Gesuch wird ein Audit durchgeführt. |
+Bezahlung Rechnung |
+Für die Aufwände der Gesuchbearbeitung und Durchführung der Audit-Tätigkeiten erstellt Prezius eine Rechnung bzw. einen Rechnungsentwurf, der nach dem Audit vervollständigt und freigegeben wird.
+|
+Vertragsunterlagen
+|
+Die notwendigen Vertragsunterlagen werden ausgearbeitet und im Gesuch hochgeladen.
+|
+Abschluss
+|
+Dieses Gesuch wurde offiziell abgeschlossen.
+|
+|
+
+## AK3.6
+
+(Freigabe Vereinbarung)
+Angenommen Mitarbeitende EMK geben das Gesuch für die Vereinbarung final frei (READY FOR APPROVAL –> APPROVED)
+dann wird die Vereinbarung in Prezius Info erstellt / erneuert
+Der GP erhält die Benachrichtigung:
+Fall Erstregistrierung (Anpassung Registrierung erstellt)
+DE
+Neue { type }
+|
+FR
+Nouveau {type}
+|
+IT
+Nuovo {type}
+|
+EN
+New {type}
+|
+Guten Tag
+Wir freuen uns, Ihnen mitteilen zu können, dass Ihr Gesuch abgeschlossen und ihre { type } nun eingetragen wurde.
+Ihre Eintragung können Sie hier abrufen: { link }
+Edelmetallkontrolle
+|
+Bonjour,
+Nous avons le plaisir de vous informer que votre demande a été traitée et que votre {type} a désormais été enregistrée.
+Vous pouvez consulter votre inscription ici : {link}
+Contrôle des métaux précieux
+|
+Buongiorno,
+Siamo lieti di informarla che la sua richiesta è stata completata e che la sua {type} è ora registrata.
+Può consultare la sua registrazione qui: {link}
+Controllo dei metalli preziosi
+|
+Good day,
+We are pleased to inform you that your application has been completed and your {type} has now been registered.
+You can access your registration here: {link}
+Precious metals control
+|
+Fall Erneuerung (Anpassung Registrierung erneuert)
+DE
+{ type } erneuert
+|
+FR
+{type} renouvelé
+|
+IT
+{type} rinnovato
+|
+EN
+{type} renewed
+|
+Guten Tag
+Wir freuen uns, Ihnen mitteilen zu können, dass Ihr Gesuch abgeschlossen und ihre { type } erneuert wurde.
+Ihre Eintragung können Sie hier abrufen: { link }
+Edelmetallkontrolle
+|
+Bonjour,
+Nous avons le plaisir de vous informer que votre demande a été traitée et que votre {type} a désormais été renouvelé.
+Vous pouvez consulter votre inscription ici : {link}
+Contrôle des métaux précieux
+|
+Buongiorno,
+Siamo lieti di informarla che la sua richiesta è stata completata e che il suo {type} è stato rinnovato.
+Può consultare la sua registrazione qui: {link}
+Controllo dei metalli preziosi
+|
+Good day,
+We are pleased to inform you that your application has been completed and your {type} has been renewed.
+You can access your registration here: {link}
+Precious metals control
+|
+Fall Löschung (Anpassung Registrierung deaktiviert (Löschung))
+DE
+Deaktivierung {type}
+|
+FR
+Désactivation {type}
+|
+IT
+Disattivazione {type}
+|
+EN
+Deactivation {type}
+|
+Guten Tag
+Wir teilen Ihnen mit, dass Ihr Gesuch abgeschlossen und Ihre {type} deaktiviert wurde. Ihre Eintragung können Sie hier abrufen: {link}
+Edelmetallkontrolle
+|
+Bonjour,
+Nous vous informons que votre demande a été traitée et que votre {type} a été désactivée.
+Vous pouvez consulter votre inscription ici : {link}
+Contrôle des métaux précieux
+|
+Buongiorno,
+La informiamo che la sua richiesta è stata completata e che la sua {type} è stata disattivata.
+Può consultare la sua registrazione qui: {link}
+Controllo dei metalli prezios
+|
+Good day,
+We would like to inform you that your application has been completed and your {type} has been deactivated.
+You can view your registration here: {link}
+Precious metals control
+|
+|
+
+## AK3.7
+
+(EMK lehnt Gesuch in READY FOR APPROVAL ab)
+Angenommen ein Vereinbarungsgesuch befindet sich im Status READY FOR APPROVAL,
+wenn Mitarbeitende EMK via „Entscheid verfügen“ ablehnen und eine Begründung erfassen,
+dann wechselt das Gesuch in CANCELLED, das zugehörige Audit wird storniert, falls es noch offen ist, und für die bezahlte Rechnung wird eine Rückerstattung ausgelöst (DFEA-4916).
+|
+
+## AK4.3
+
+(ID Vereinbarung)
+Angenommen es wird ein neuer Vertrag angelegt,
+dann wird ihm eine ID gemäss folgender Aufstellung zugewiesen:
+EMK-AutorizationID - BAZG Architektur - Confluence
+Relevante fachliche ID Kürzel:
+AH: Agreement regarding Hallmarking
+|
+
+gemäss EMK-AutorizationID - BAZG Architektur - Confluence
+|
+
+## AK4.8
+
+(Ablösung Config-File)
+Das bestehende Config-File ist abgelöst.
+Bestehende Regeln für Vereinbarungen werden neu durch register-scs abgedeckt.
+Zertifikatsprüfung in order-scs
+Einfluss reduziertes Billing Hallmarking gemäss AK1.0
+|
+
+bestehendes Config-File
+|
+
+## AK4.8.A
+
+(Migration bestehende Verträge)
+Bestehende Verträge werden in Prezius Info migriert:
+Jeder Vertrag erhält eine ID gemäss AK4.3
+Änderungshistorie enthält Registrierungsdatum
+Zuständiges Kontrollamt wird hinterlegt
+Gültig bis wird aus dem Config-File übernommen
+|
+
+bestehendes Config-File
+|

@@ -700,7 +700,7 @@
     {
       "local_file": "additional-context.md",
       "date": "2026-11-25",
-      "classification": "Deliverable clarification; confirmed D14/D15/D16 and B1/B2/B4/B6; B3/B5 explicitly ignored by the user; no version approval or AK override"
+      "classification": "Deliverable clarification; confirmed D14/D15/D16 and B1/B2/B4/B6; B3/B5 explicitly ignored; user explicitly approved the completed assessment and v1 generation on 2026-11-25; no AK override"
     }
   ],
   "missing": [],

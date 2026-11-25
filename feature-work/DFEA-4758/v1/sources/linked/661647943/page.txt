@@ -1,0 +1,19 @@
+INLINE
+prezius-architecturerefs/heads/masterBAZGPREZIUStruemicroservices/prezius-order-scs/data-view/model/model.pumlplainbf729493-64fb-3a42-a84b-475313c44675
+Entities
+AgreementReference
+| Field | Type | Description | Introduced when?
+| registrationId | UUID | Original ID from Register; no seperate generated ID | DFEA-4758
+| businessPartnerId | String | Agreement owner | DFEA-4758
+| agreementType | AgreementType |
+| DFEA-4758
+| expiresOn | LocalDate | Expiration | DFEA-4758
+| deletedOn | LocalDate | When was the agreement deleted? If null it means it is not deleted | DFEA-4758
+| Methods |
+|
+|
+| isActive() | boolean |
+is true if all match
+deletedOn is null
+expiresOn is null OR expiresOn is greater than today
+| DFEA-4758

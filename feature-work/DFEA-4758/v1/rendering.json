@@ -1,0 +1,52 @@
+{
+  "status": "ready",
+  "renderer": "mxGraph 4.2.2 with official draw.io base/arrow shapes and flowchart stencils",
+  "source_sha256": "86191744b793b33c369da2e3d3125432d016d6de88fe4a531e4b5a25bdf1ddfa",
+  "model_bounds": {
+    "x": 19.5,
+    "y": 19.5,
+    "width": 1981,
+    "height": 1631
+  },
+  "screenshot": {
+    "width": 2021,
+    "height": 1671,
+    "padding": 20
+  },
+  "required_shapes": [
+    "connector",
+    "delay",
+    "document",
+    "ellipse",
+    "hexagon",
+    "mxgraph.arrows2.arrow",
+    "mxgraph.flowchart.database",
+    "rect"
+  ],
+  "database_stencil_registered": true,
+  "missing_rendered_cells": [],
+  "errors": [],
+  "library_sha256": {
+    "mxClient.min.js": "776997760826fa8352f3935ebe5a7be90337bc33972861530f160f47948ea43f",
+    "Shapes.js": "1dd4c2112b0eb31a90f326a27baef3d2a4ee8cae6f70530fc66455541a18915f",
+    "mxArrows.js": "7a6231fe9ae7e0be22418a69671a2d428d81553b34a49dc482b8d247fc1a26d3",
+    "flowchart.xml": "115a5652f35ccc5def4ac8e3a47a13389e35e92971c9c77bf98a95abceb1d3c0"
+  },
+  "png_sha256": "291e65be064ed7fd665adfe4b9221291e8765a3e6d553dc13b1909abbe9c8159",
+  "browser": "Google Chrome 156.0.8078.47",
+  "network": "All feature XML and rendering remained local. Browser connect-src was none and host resolution was disabled; only public renderer assets were downloaded separately.",
+  "shape_note": "Official draw.io base/arrow shapes and flowchart database stencil loaded; rect explicitly registered to canonical mxRectangleShape; every graph cell had a rendered shape, without unknown-shape fallback. Editor folding controls disabled for export.",
+  "source_preservation_checks": {
+    "component_rows_1_to_14": "Original component cells and descriptions preserved, ignoring only inter-element row-formatting whitespace; explicit partial-flag notes appended only to 3/11.",
+    "manual_status_table": "Preserved unchanged except inter-row formatting whitespace.",
+    "code_macro": "Preserved verbatim, including ID and CDATA.",
+    "drawio_metadata": "Existing diagram name, macro ID and attachment revision 2 preserved; dimensions synchronized to actual mxGraph bounds.",
+    "new_rows": "Only approved Register UI caller adaptation 15 and Release 16 appended."
+  },
+  "public_renderer_assets": {
+    "mxGraph": "npm:mxgraph@4.2.2",
+    "Shapes.js": "https://raw.githubusercontent.com/jgraph/drawio/dev/src/main/webapp/js/grapheditor/Shapes.js",
+    "mxArrows.js": "https://raw.githubusercontent.com/jgraph/drawio/dev/src/main/webapp/shapes/mxArrows.js",
+    "flowchart.xml": "https://app.diagrams.net/stencils/flowchart.xml"
+  }
+}

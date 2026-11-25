@@ -1,0 +1,497 @@
+{
+  "results": [
+    {
+      "id": "2006438416",
+      "type": "attachment",
+      "status": "current",
+      "title": "11-prezius-application-usecase-synchronize-single-registration.drawio.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-23T15:51:44.041+01:00",
+        "message": "11-prezius-application-usecase-synchronize-single-registration.drawio exported to image",
+        "number": 2,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/2006438416/version/2"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/2006438416"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "11-prezius-application-usecase-synchronize-single-registration.drawio exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2006438416/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 173832,
+        "comment": "11-prezius-application-usecase-synchronize-single-registration.drawio exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio.png?version=2&modificationDate=1795445504041&api=v2",
+        "thumbnail": "/download/thumbnails/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration?preview=%2F2006438430%2F2006438416%2F11-prezius-application-usecase-synchronize-single-registration.drawio.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2006438416"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/2006438430",
+        "operations": "",
+        "children": "/rest/api/content/2006438416/child",
+        "restrictions": "/rest/api/content/2006438416/restriction/byOperation",
+        "history": "/rest/api/content/2006438416/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/2006438416/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/2006438416/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "2006438417",
+      "type": "attachment",
+      "status": "current",
+      "title": "11-prezius-application-usecase-synchronize-single-registration.drawio",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-23T15:51:44.020+01:00",
+        "message": "",
+        "number": 2,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/2006438417/version/2"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/2006438417"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2006438417/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 24015,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio?version=2&modificationDate=1795445504020&api=v2",
+        "webui": "/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration?preview=%2F2006438430%2F2006438417%2F11-prezius-application-usecase-synchronize-single-registration.drawio",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2006438417"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/2006438430",
+        "operations": "",
+        "children": "/rest/api/content/2006438417/child",
+        "restrictions": "/rest/api/content/2006438417/restriction/byOperation",
+        "history": "/rest/api/content/2006438417/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/2006438417/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/2006438417/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "2006438421",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-application-usecase-synchronize-single-registration",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-23T15:48:58.143+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/2006438421/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/2006438421"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/gliffy+json",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2006438421/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/gliffy+json",
+        "fileSize": 35036,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/2006438430/prezius-application-usecase-synchronize-single-registration?version=1&modificationDate=1795445338143&api=v2",
+        "webui": "/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration?preview=%2F2006438430%2F2006438421%2Fprezius-application-usecase-synchronize-single-registration",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2006438421"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/2006438430",
+        "operations": "",
+        "children": "/rest/api/content/2006438421/child",
+        "restrictions": "/rest/api/content/2006438421/restriction/byOperation",
+        "history": "/rest/api/content/2006438421/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/2006438421/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/2006438421/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "2006438420",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-application-usecase-synchronize-single-registration.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-23T15:48:58.175+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/2006438420/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/2006438420"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2006438420/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 66608,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/2006438430/prezius-application-usecase-synchronize-single-registration.png?version=1&modificationDate=1795445338175&api=v2",
+        "thumbnail": "/download/thumbnails/2006438430/prezius-application-usecase-synchronize-single-registration.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration?preview=%2F2006438430%2F2006438420%2Fprezius-application-usecase-synchronize-single-registration.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2006438420"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/2006438430",
+        "operations": "",
+        "children": "/rest/api/content/2006438420/child",
+        "restrictions": "/rest/api/content/2006438420/restriction/byOperation",
+        "history": "/rest/api/content/2006438420/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/2006438420/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/2006438420/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "2006438419",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-application-usecase-synchronize-single-registration.drawio",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-23T15:48:58.188+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/2006438419/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/2006438419"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2006438419/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 21776,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/2006438430/prezius-application-usecase-synchronize-single-registration.drawio?version=1&modificationDate=1795445338188&api=v2",
+        "webui": "/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration?preview=%2F2006438430%2F2006438419%2Fprezius-application-usecase-synchronize-single-registration.drawio",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2006438419"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/2006438430",
+        "operations": "",
+        "children": "/rest/api/content/2006438419/child",
+        "restrictions": "/rest/api/content/2006438419/restriction/byOperation",
+        "history": "/rest/api/content/2006438419/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/2006438419/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/2006438419/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "2006438418",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-application-usecase-synchronize-single-registration.drawio.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-23T15:48:58.201+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/2006438418/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/2006438418"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2006438418/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 66608,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/2006438430/prezius-application-usecase-synchronize-single-registration.drawio.png?version=1&modificationDate=1795445338201&api=v2",
+        "thumbnail": "/download/thumbnails/2006438430/prezius-application-usecase-synchronize-single-registration.drawio.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration?preview=%2F2006438430%2F2006438418%2Fprezius-application-usecase-synchronize-single-registration.drawio.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2006438418"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/2006438430",
+        "operations": "",
+        "children": "/rest/api/content/2006438418/child",
+        "restrictions": "/rest/api/content/2006438418/restriction/byOperation",
+        "history": "/rest/api/content/2006438418/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/2006438418/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/2006438418/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 6,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/2006438430/child/attachment?expand=version",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

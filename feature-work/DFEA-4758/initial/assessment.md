@@ -48,8 +48,9 @@ alternative designs or claim to know undocumented historical deliberations.
 The ledger distinguishes explicit source choices from inferred consequences
 and does not assert that planned work is implemented.
 
-**Decision/status:** Recorded from the published design; workflow review
-approval is still required. No final diagram or numbered version exists.
+**Decision/status:** Approved as the existing design baseline on 2026-11-25,
+when the user explicitly selected `approve-and-generate-v1`. At that approval,
+no final diagram or numbered version had yet been created.
 
 ### D14 - Release coverage and flag name
 
@@ -81,7 +82,8 @@ compatibility adaptation.
 
 **Trade-off:** The synchronized architecture table gains a missing caller row,
 but existing row IDs 1-14 and the separate registration detail components
-remain intact. Overall assessment/version approval is still pending.
+remain intact. The overall assessment and v1 generation were explicitly
+approved on 2026-11-25.
 
 ## Diagram and delivery treatment
 
@@ -115,9 +117,9 @@ remain intact. Overall assessment/version approval is still pending.
 
 No business or architecture review question remains open for the requested
 diagram. B1, B2, B4 and B6 are resolved; B3 and B5 are explicitly ignored by
-the user. No business-question deferral was inferred. The user has not yet
-approved the updated assessment and numbered version generation; that
-explicit approval is still required.
+the user. No business-question deferral was inferred. The user explicitly
+approved this completed assessment and v1 generation on 2026-11-25 by
+selecting `approve-and-generate-v1`.
 
 ## Evidence and baseline limitations
 
