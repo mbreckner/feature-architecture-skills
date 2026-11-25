@@ -1,6 +1,6 @@
 {
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen",
-  "captured_at": "2026-11-25T15:26:47+01:00",
+  "captured_at": "2026-11-25T15:48:54+01:00",
   "status": "complete",
   "capture_scope": "Current feature and diagrams, relevant linked architecture inputs, and read-only local baselines. Completeness refers to this bounded capture, not implementation or cross-feature readiness.",
   "pages": [
@@ -8,31 +8,11 @@
       "page_id": "1651654809",
       "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen",
       "title": "DFEA-4758 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen",
-      "revision": 349,
-      "revision_evidence": "feature-page-revision.json",
-      "local_filename": "feature-page/page.html",
+      "revision": 352,
+      "revision_evidence": "feature-page-revisions/352/page-response.json",
+      "local_filename": "feature-page-revisions/352/page.html",
       "status": "captured",
-      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision.",
-      "unreferenced_attachment_titles": [
-        "EMK Vereinbarung abschliessen",
-        "EMK Vereinbarung abschliessen.png",
-        "image-2026-10-1_15-34-23.png",
-        "image-2026-10-2_16-25-29.png",
-        "image-2026-10-6_7-54-42.png",
-        "image-2026-11-19_15-26-8.png",
-        "image-2026-11-20_15-28-4.png",
-        "image-2026-11-24_16-12-46.png",
-        "image-2026-7-16_10-39-52-1.png",
-        "image-2026-7-16_10-40-3-1.png",
-        "image-2026-9-21_16-3-38.png",
-        "image-2026-9-21_16-4-25.png",
-        "image-2026-9-21_16-8-30.png",
-        "image-2026-9-21_22-4-2.png",
-        "image-2026-9-21_22-6-14.png",
-        "image-2026-9-30_13-45-5.png",
-        "~EMK Vereinbarung abschliessen.tmp"
-      ],
-      "unreferenced_attachment_note": "Historical/unreferenced attachments excluded by the visible-attachment capture tool; full inventory retained in attachment metadata."
+      "revision_note": "Storage and version captured in the same response; unchanged attachments reused after checking their actual revisions."
     },
     {
       "page_id": "1069428283",
@@ -67,6 +47,8 @@
       "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
       "title": "DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
       "revision": 19,
+      "use_for_architecture": false,
+      "exclusion": "User instruction on 2026-11-25: DFEA-4916 can be ignored in this feature. Retain the capture only as historical evidence, not scope, dependency or blocker.",
       "revision_evidence": "linked/1836665196/page-metadata.json",
       "local_filename": "linked/1836665196/page.html",
       "status": "captured",
@@ -641,6 +623,14 @@
         {
           "path": "prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/order/ControlOffice.java",
           "sha256": "58e9d68822ba32e2ed2cbba7f59903fd2704b2340ce408ac3f9725ac68264269"
+        },
+        {
+          "path": "prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/register/RegistrationDetailType.java",
+          "sha256": "64f53fae2fa52b66512176fb772217caeab84cef83694b02dc693d0fa8dafa7d"
+        },
+        {
+          "path": "prezius-common-core/src/test/java/ch/admin/bazg/prezius/common/domain/register/AgreementTypeTest.java",
+          "sha256": "d373946252b6c949a13d5738c382edd3e330fb05d8075e06c2a3873f4e150797"
         }
       ]
     },
@@ -710,15 +700,73 @@
     {
       "local_file": "additional-context.md",
       "date": "2026-11-25",
-      "classification": "Deliverable clarification and first-review choices D14/D16; B1-B6 deferral not accepted; no version approval or AK override"
+      "classification": "Deliverable clarification; confirmed D14/D15/D16 and B1/B2/B4/B6; B3/B5 questions investigated or explained; no version approval or AK override"
     }
   ],
   "missing": [],
   "unverified": [
     {
-      "resource": "DFEA-4916 / DFEA-3319 / DFEA-4727 implementation readiness and consistency",
-      "reason": "Dependency documentation is not proof of implementation; this is a diagram-only review.",
-      "impact": "B4 remains open and blocks any end-to-end activation-readiness assertion."
+      "resource": "Implementation readiness outside the inspected local baselines",
+      "reason": "Published architecture and local checkouts are not proof of production or latest-master implementation. DFEA-4916 is explicitly excluded.",
+      "impact": "Do not assert end-to-end implementation readiness; this is not a diagram-generation blocker or an unresolved B4."
+    }
+  ],
+  "page_history": [
+    {
+      "page_id": "1651654809",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen",
+      "title": "DFEA-4758 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen",
+      "revision": 349,
+      "revision_evidence": "feature-page-revision.json",
+      "local_filename": "feature-page/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision.",
+      "unreferenced_attachment_titles": [
+        "EMK Vereinbarung abschliessen",
+        "EMK Vereinbarung abschliessen.png",
+        "image-2026-10-1_15-34-23.png",
+        "image-2026-10-2_16-25-29.png",
+        "image-2026-10-6_7-54-42.png",
+        "image-2026-11-19_15-26-8.png",
+        "image-2026-11-20_15-28-4.png",
+        "image-2026-11-24_16-12-46.png",
+        "image-2026-7-16_10-39-52-1.png",
+        "image-2026-7-16_10-40-3-1.png",
+        "image-2026-9-21_16-3-38.png",
+        "image-2026-9-21_16-4-25.png",
+        "image-2026-9-21_16-8-30.png",
+        "image-2026-9-21_22-4-2.png",
+        "image-2026-9-21_22-6-14.png",
+        "image-2026-9-30_13-45-5.png",
+        "~EMK Vereinbarung abschliessen.tmp"
+      ],
+      "unreferenced_attachment_note": "Historical/unreferenced attachments excluded by the visible-attachment capture tool; full inventory retained in attachment metadata."
+    }
+  ],
+  "active_feature_sources": {
+    "page.html": "feature-page-revisions/352/page.html",
+    "published-architecture-cell.html": "feature-page-revisions/352/published-architecture-cell.html",
+    "published-architecture.txt": "feature-page-revisions/352/published-architecture.txt",
+    "acceptance-criteria.txt": "feature-page-revisions/352/acceptance-criteria.txt",
+    "discovered-links.json": "feature-page-revisions/352/discovered-links.json"
+  },
+  "refreshes": [
+    {
+      "date": "2026-11-25",
+      "reason": "User corrected B1, B2 and B6 on the feature page.",
+      "previous_revision": 349,
+      "current_revision": 352,
+      "reused_attachment_count": 15,
+      "new_or_updated_attachments": []
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "local_file": "agreement-type-code-usage.md",
+      "date": "2026-11-25",
+      "question": "B3",
+      "search_scope": "Local project Java, Kotlin, Groovy and Scala sources; no claim about external or newer unfetched consumers.",
+      "result": "Only AgreementTypeTest.java:17 calls AgreementType.getByCode; no production caller found."
     }
   ]
 }

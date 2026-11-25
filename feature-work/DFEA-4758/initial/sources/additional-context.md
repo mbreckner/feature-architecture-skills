@@ -29,3 +29,27 @@ The user selected:
 
 The question about deferral is not acceptance of a deferral. No business rule
 was resolved or overridden, and no approval to generate v1 was given.
+
+## Second review interaction - 2026-11-25
+
+The user stated:
+
+> B1 - is fixed, logic was reverted
+> B2 - I meant the column BCMP from the migration xlsx file. I have clarified it by saying controlOffice = Value from column "BCMP". Should be fixed
+> B3 - where is Agreement.getByCode() used?
+> B4 - DFEA-4916 can be ignored in this feature
+> B5 - I dont understand this point
+> B6 - Fixed to prezius_%NE_@agreement-registration
+
+B1, B2 and B6 clarify/correct the architecture wording, not the AKs. They
+were verified in feature-page revision 352, captured separately without
+overwriting revision 349. All 15 required feature attachments were unchanged
+and were reused after comparing actual revisions.
+
+B4 is an explicit scope decision superseding the earlier proposal to treat
+DFEA-4916 as dependency/reconciliation evidence. Preserve its captured files
+as excluded history, but ignore that feature for this architecture.
+
+B3 is a code-usage question, investigated in
+`agreement-type-code-usage.md`. B5 requests an explanation, not acceptance of
+a deferral or a new requirement. Neither statement approves version generation.

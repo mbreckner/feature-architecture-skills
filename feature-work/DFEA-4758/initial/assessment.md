@@ -1,6 +1,9 @@
 # DFEA-4758 - Initial assessment
 
-Baseline: DFEA-4758 page revision **349**, captured on 2026-11-25.
+Baseline: DFEA-4758 page revision **352**, captured on 2026-11-25.
+The original revision 349 capture is preserved. The refresh verifies the
+user's B1, B2 and B6 corrections; unchanged diagrams were reused after checking
+their actual attachment revisions.
 The user's existing architecture is the design input. This review is for a
 replacement diagram and a traceable decision record, not a feature redesign.
 
@@ -16,7 +19,7 @@ but preserve the current table's identifiers.
 | 2 - prezius-application-service | Handle office-aware, unique agreement applications with audit and final-contract approval requirements. | AK1.1, AK1.4, AK1.6, AK2.2, AK2.6, AK3.4 |
 | 3 - prezius-application-ui | Provide agreement application entry, office selection, overview information and audit navigation. | AK1.5, AK2.1-AK2.5, AK2.6.B, AK2.8-AK2.9, AK3.1-AK3.2, AK3.5 |
 | 4 - prezius-register-service | Maintain office-aware agreements, lifecycle actions and the controlled import of existing contracts. | AK1.1-AK1.3, AK3.6, AK4.3, AK4.8.A |
-| 5 - prezius-audit-service | Recognize the new agreement data in its existing application integration. | AK1.0, AK2.6; dependency DFEA-4916 |
+| 5 - prezius-audit-service | Recognize the new agreement data in its existing application integration. | AK1.0, AK2.6 |
 | 6 - prezius-audit-ui | Open an application's audit and explain when it is not yet available. | AK1.5 |
 | 7 - prezius-billing-service | Apply the defined agreement fees and payment deadline. | AK2.10 |
 | 8 - prezius-input-service | Protect office-aware agreement evidence while making the final contract editable at the correct stage. | AK1.1, AK2.11, AK3.3-AK3.4 |
@@ -50,45 +53,35 @@ approval is still required. No final diagram or numbered version exists.
 
 ### D14 - Release coverage and flag name
 
-| Option | Pros | Cons |
-|---|---|---|
-| A - Keep this page's precise coverage: Application UI C/D and Order backend's contract-source/certificate changes. Confirm whether the flag is `DFEA_4758_AGREEMENTS`. | Preserves the user's architecture; flags are attached only to interpreting components. | Must reconcile the different coverage described on DFEA-4916 before activation. |
-| B - Adopt DFEA-4916's broader user-facing flag coverage instead. | Could align the two pages if that is the intended design. | Changes the supplied architecture and moves release markers to other components; cannot be assumed in a diagram-only task. |
+**Agreed on 2026-11-25:** Use `DFEA_4758_AGREEMENTS` with the published
+coverage: Application UI C/D and Order backend's contract-source/certificate
+changes. Add Release as change 16 without renumbering 1-14.
 
-**Recommendation:** A. Add one explicit Release row without renumbering 1-14.
-The technical flag name originated on the linked page and was subsequently
-confirmed by the user for this feature.
+**Trade-off:** Only the interpreting components and sections are gated; this
+does not hide all agreement functionality or background processing. The flag
+name is confirmed directly by the user and does not depend on DFEA-4916.
 
-**Decision/status:** Option A agreed on 2026-11-25. The user confirmed
-`DFEA_4758_AGREEMENTS` and the existing coverage. Release is reserved as
-change 16. Overall assessment/version approval is still pending.
+### D15 - Authoritative feature scope
 
-### D15 - Source priority and overlapping feature scope
+**Agreed on 2026-11-25:** "DFEA-4916 can be ignored in this feature".
+Use the current DFEA-4758 design, captured at revision 352. The older
+DFEA-4916 snapshot is retained only as excluded historical evidence.
 
-| Option | Pros | Cons |
-|---|---|---|
-| A - Draw DFEA-4758 revision 349; record DFEA-4916 as dependency evidence and preserve conflicts as open. | Matches the request and avoids importing an older overlapping architecture. | Cross-feature consistency remains an explicit implementation/activation prerequisite. |
-| B - Merge and reconcile both architectures now. | Could establish one consolidated design. | Requires new business decisions about billing, audit timing, release, migration and projection scope; exceeds the requested deliverable. |
-
-**Recommendation:** A. Do not copy DFEA-4916's broader UI scope, fee exception,
-additional projections or event policy into this diagram.
-
-**Decision/status:** Open; see D15 and B4.
+**Consequence:** Do not import its UI scope, billing exception, event policy,
+release policy or open questions; do not introduce a reconciliation or
+activation blocker from that excluded page.
 
 ### D16 - Registration UI impact of the merged detail read
 
-| Option | Pros | Cons |
-|---|---|---|
-| A - Add only the necessary Register UI caller adaptation as new change 15; use 16 for Release. | Makes the changed API's caller impact explicit without redesigning the agreement UI. | Adds one component row missing from the published table. |
-| B - Keep Register UI adaptation in DFEA-4916; omit it here and use 15 for Release. | Preserves the exact existing component scope. | Requires an explicit coordinated dependency so removal of old reads cannot break existing clients. |
+**Agreed on 2026-11-25:** Add only the required Register UI caller adaptation
+as change 15; use 16 for Release. This makes the changed API's caller impact
+explicit without importing wider agreement overview, action or renewal UI
+work. No additional feature-flag interpretation is introduced for this
+compatibility adaptation.
 
-**Recommendation:** A, limited strictly to consuming the merged registration
-detail read. Any wider overview, action or renewal UI work stays in its
-agreed feature.
-
-**Decision/status:** Option A agreed on 2026-11-25. Reserve 15 for the minimal
-Register UI caller adaptation and 16 for Release. This does not approve any
-wider UI work or authorize generation before overall assessment approval.
+**Trade-off:** The synchronized architecture table gains a missing caller row,
+but existing row IDs 1-14 and the separate registration detail components
+remain intact. Overall assessment/version approval is still pending.
 
 ## Diagram and delivery treatment
 
@@ -113,26 +106,27 @@ wider UI work or authorize generation before overall assessment approval.
 
 | ID | AK/page | Question or inconsistency | Impact | Status |
 |---|---|---|---|---|
-| B1 | AK1.6, AK2.6.B; row 3F | The documented disabled-button condition appears inverted relative to the open-application rule. | UI behavior; does not change diagram topology. | Open; proposed deferral to the feature owner/Application UI team. |
-| B2 | AK4.8.A; row 4F | Migration uses BCMP in prose and ZEMK in an example; neither establishes the final import-office policy. | Migration data and validation. | Open; proposed deferral to the migration owner/Register team. |
-| B3 | AK4.3; row 1; common checkout | Three identical AH codes conflict with the current first-match reverse-code lookup. | Type identity and compatibility. | Open; proposed deferral to common owners/feature architect. |
-| B4 | AK2.6, AK2.10, AK2.14, AK3.7; DFEA-4916 | Dependency architecture overlaps and contradicts this feature, and readiness is not verified. | Blocks declaring end-to-end implementation/activation readiness, not a scoped diagram. | Open; proposed deferral to the DFEA-4916/3319/4727 owners. |
-| B5 | AK2.1.A, AK2.5; source status table | Published open comments about tile copy and invoice navigation may be stale. | Detailed UI preparation. | Open; proposed deferral to the feature owner/DFEA-4916. |
-| B6 | AK1.1.A; row 14 | The NE agreement-registration grant has a different spelling from the other tenant grants. | Correct PAMS assignment. | Open; proposed deferral to PAMS profile owners. |
+| B1 | AK1.6, AK2.6.B; row 3F | Disable creation when `hasOpenApplication` is true. | Aligns the action with the uniqueness rule. | Resolved by user; source fix verified in revision 352. |
+| B2 | AK4.8.A; row 4F | BCMP is a spreadsheet column, not an office enum value. | Read each imported office from that column; retain the clarified dataset mapping. | Resolved by user; source fix verified in revision 352. |
+| B3 | AK4.3; row 1; common checkout | Where is the reverse-code helper used? | Only its unit test calls it in searched local sources; no production consumer adaptation identified. | Answered with saved search evidence; not an architecture blocker. |
+| B4 | DFEA-4916 | Should the overlapping feature affect this design? | No: ignore it for this feature, including its scope and open points. | Resolved by explicit user instruction; D15 agreed. |
+| B5 | AK2.1.A, AK2.5; source status table | Earlier observation referred only to existing copy-status and invoice-link checklist comments. | Invoice part is outside scope per B4. Preserve the tile-copy note without inventing a requirement or claiming the copy is complete. | Nonblocking documentation observation; source copy-status note remains open. |
+| B6 | AK1.1.A; row 14 | Use `prezius_%NE_@agreement-registration`. | Correct PAMS assignment. | Resolved by user; source fix verified in revision 352. |
 
-These are not silently resolved by generating a diagram. Proposed deferrals
-require user acceptance, the owners above, and visible treatment in the
-architecture cell/documentation updates. In the first review interaction the
-user asked what deferral means and selected `discuss-first`; therefore none
-of B1-B6 has been deferred or resolved. D15 and overall assessment/version
-approval remain open. No numbered version may be generated yet.
+No blocking business or architecture choice remains for the requested
+diagram. B5 is a nonblocking documentation note, not a request for a new
+business decision. No business-question deferral was inferred. The user has
+not yet approved the updated assessment and numbered version generation;
+that explicit approval is still required.
 
 ## Evidence and baseline limitations
 
 The source capture includes all feature-page visible images, native draw.io
 attachments and the migration workbook, plus relevant creation, domain,
-workflow, document and synchronization pages and DFEA-4916. Actual page and
-attachment revisions are recorded in the source manifest.
+workflow, document and synchronization pages. DFEA-4916 was originally
+captured but is now explicitly excluded by user instruction. Actual page and
+attachment revisions and the source refresh history are recorded in the
+source manifest.
 
 Only the existing local Common, Application, Register and Order checkouts
 were inspected. They were not pulled or switched, and are not assumed to be
@@ -140,6 +134,11 @@ the latest master or production. Register has pre-existing staged/worktree
 changes, which are preserved. In particular, Order's local commit is from
 February 2026: it proves the inspected configuration adapter exists, not the
 absence of later implementation.
+
+The B3 usage search additionally covered local Java, Kotlin, Groovy and Scala
+sources and found only `AgreementTypeTest.java:17`. The common checkout remains
+clean at its recorded commit. This does not prove the absence of consumers
+outside the workspace or on newer, unfetched revisions.
 
 The linked synchronization source diagram still labels its owning box as
 Application while its page and feature scope assign the new projection to
