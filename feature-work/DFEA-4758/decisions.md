@@ -60,9 +60,9 @@ still pending.
 |---|---|---|---|---|---|
 | B1 | AK1.6, AK2.6.B; row 3F | Which value of `hasOpenApplication` disables application creation? | Corrected to true; no conflict remains between the action and uniqueness rule. | Feature owner / Application UI team | Resolved by user on 2026-11-25; verified in revision 352. |
 | B2 | AK4.8.A; row 4F | Does BCMP name an office or a migration spreadsheet column? | It names the column. `controlOffice` comes from each row's BCMP value; other mapping names likewise refer to dataset columns. No BCMP enum is introduced. | Migration owner / Register team | Resolved by user on 2026-11-25; verified in revision 352. |
-| B3 | AK4.3; row 1 | Where is `AgreementType.getByCode` used? | Only `AgreementTypeTest.java:17` calls it in the searched local sources; no production caller found. The helper/tests are implementation preparation, not a business-rule or diagram blocker. See the saved usage evidence. | Common owners | Answered on 2026-11-25, within the recorded local search scope. External/newer consumers were not asserted absent. |
+| B3 | AK4.3; row 1 | Where is `AgreementType.getByCode` used? | Only `AgreementTypeTest.java:17` calls it in the searched local sources; no production caller found. Retain the investigation as evidence, but introduce no helper change or architecture question for this diagram task. | Common owners | Explicitly ignored by the user on 2026-11-25: "Ok can be ignored". |
 | B4 | DFEA-4916 | Should the overlapping feature affect this design? | No. Ignore DFEA-4916 in this feature; its snapshot remains excluded historical evidence. Remove the proposed reconciliation/activation blocker derived from that page. | Feature owner | Resolved by explicit user instruction on 2026-11-25; see D15. |
-| B5 | AK2.1.A, AK2.5; source status table | What did the earlier observation refer to? | Only existing checklist comments: type-specific tile/dialog texts allegedly missing, and "Deeplink zu Rechnung, wohin genau?". The invoice part is outside scope per B4. Tile-copy readiness is a nonblocking documentation note; preserve it without inventing requirements or deciding the copy is complete. | Feature owner / Application UI documentation | Clarified as a documentation observation, not an architecture choice or generation blocker. The source copy-status note itself remains open. |
+| B5 | AK2.1.A, AK2.5; source status table | What did the earlier observation refer to? | Only existing checklist comments about tile/dialog texts and an invoice-link target. Ignore this observation in the architecture review; do not introduce new requirements or questions. Preserve the published manual comments without asserting that their underlying copy work is complete. | Feature owner / Application UI documentation | Explicitly ignored by the user on 2026-11-25: "Can be ignored as well". |
 | B6 | AK1.1.A; row 14 | Which NE agreement-registration role spelling is intended? | Use `prezius_%NE_@agreement-registration`. | PAMS profile owners | Resolved by user on 2026-11-25; verified in revision 352. |
 
 ## Amendments
@@ -85,3 +85,10 @@ assessment/version approval was inferred.
 the explanation of B5, the user selected `discuss-before-generation`.
 Generation remains paused. No new correction, deferral or version approval
 was supplied in that response.
+
+2026-11-25, final review-point dispositions: the user stated "B3: Ok can be
+ignored" and "B5: Can be ignored as well". B3 and B5 are explicitly ignored
+for this architecture review, not left as unresolved decisions or treated as
+accepted business-rule inconsistencies. Together with the confirmed B1, B2,
+B4 and B6 dispositions, no review question remains open. This statement does
+not by itself approve the assessment or request a numbered version.

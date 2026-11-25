@@ -64,3 +64,16 @@ architecture requirement.
 The user selected `discuss-before-generation`. No further correction or
 approval was supplied. Keep diagram generation paused; do not treat that
 selection as acceptance of a deferral or approval of the refreshed assessment.
+
+## Final review-point dispositions - 2026-11-25
+
+The user stated:
+
+> B3: Ok can be ignored
+> B5: Can be ignored as well
+
+These are explicit instructions to ignore B3 and B5 in this architecture
+review. Preserve the code-usage evidence and original Confluence comments as
+history, but introduce no requirement, open question or blocker from either
+point. These dispositions do not establish that the source copy work is
+complete, modify shared code, or by themselves approve a numbered version.

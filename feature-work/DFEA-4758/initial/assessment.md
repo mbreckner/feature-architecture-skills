@@ -108,16 +108,16 @@ remain intact. Overall assessment/version approval is still pending.
 |---|---|---|---|---|
 | B1 | AK1.6, AK2.6.B; row 3F | Disable creation when `hasOpenApplication` is true. | Aligns the action with the uniqueness rule. | Resolved by user; source fix verified in revision 352. |
 | B2 | AK4.8.A; row 4F | BCMP is a spreadsheet column, not an office enum value. | Read each imported office from that column; retain the clarified dataset mapping. | Resolved by user; source fix verified in revision 352. |
-| B3 | AK4.3; row 1; common checkout | Where is the reverse-code helper used? | Only its unit test calls it in searched local sources; no production consumer adaptation identified. | Answered with saved search evidence; not an architecture blocker. |
+| B3 | AK4.3; row 1; common checkout | Where is the reverse-code helper used? | Only its unit test calls it in searched local sources. Retain the evidence; add no helper-change scope or review question. | Explicitly ignored by the user on 2026-11-25. |
 | B4 | DFEA-4916 | Should the overlapping feature affect this design? | No: ignore it for this feature, including its scope and open points. | Resolved by explicit user instruction; D15 agreed. |
-| B5 | AK2.1.A, AK2.5; source status table | Earlier observation referred only to existing copy-status and invoice-link checklist comments. | Invoice part is outside scope per B4. Preserve the tile-copy note without inventing a requirement or claiming the copy is complete. | Nonblocking documentation observation; source copy-status note remains open. |
+| B5 | AK2.1.A, AK2.5; source status table | Earlier observation referred only to existing copy-status and invoice-link checklist comments. | Ignore the observation for this review. Preserve published manual notes without adding requirements or claiming the copy is complete. | Explicitly ignored by the user on 2026-11-25. |
 | B6 | AK1.1.A; row 14 | Use `prezius_%NE_@agreement-registration`. | Correct PAMS assignment. | Resolved by user; source fix verified in revision 352. |
 
-No blocking business or architecture choice remains for the requested
-diagram. B5 is a nonblocking documentation note, not a request for a new
-business decision. No business-question deferral was inferred. The user has
-not yet approved the updated assessment and numbered version generation;
-that explicit approval is still required.
+No business or architecture review question remains open for the requested
+diagram. B1, B2, B4 and B6 are resolved; B3 and B5 are explicitly ignored by
+the user. No business-question deferral was inferred. The user has not yet
+approved the updated assessment and numbered version generation; that
+explicit approval is still required.
 
 ## Evidence and baseline limitations
 
