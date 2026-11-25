@@ -1,0 +1,183 @@
+INLINE
+prezius-architecturerefs/heads/masterBAZGPREZIUSmicroservices/prezius-registration-application-scs/registration-application-model-dfea-3291.pumlConfluenceplainbf729493-64fb-3a42-a84b-475313c44675
+Entities
+Application
+| Field | Type | nullable? | Description |
+| id | UUID | no |
+|
+| applicationType | ApplicationType | no |
+One Application can be of three diffferent types which describes different workflows: New registration, renewal and deletion
+|
+| applicationFlowType | | no |
+|
+BlueNEW in DFEA-4557
+| businessId | String | no |
+format: EMK-OrderID - BAZG Architektur - Confluence
+example: 270217-PMAP-00-123456
+|
+| registrationDetailType | | no |
+|
+| status | | no |
+|
+| createdAt | Instant | no |
+|
+| businessPartnerId | String | no |
+|
+| paidAt | Instant | yes |
+|
+| invoiceDocumentLink | String | yes |
+|
+| requiredRegistrationId | UUID | yes |
+Reference to the required registration, without the application wouldn't be valid.
+E.g. to create some additonal marks the BP has to have an existing Licence Registration
+|
+| markImageSourceRegistrationId | UUID | yes |
+In some cases Registrations have base registration for
+selecting mark images or calculating the expiresOn.
+E.g. an application for INDIVIDUAL_MELTERS_LICENCE can select as mark image the one of an existing RESPONSIBILITY_MARK
+|
+| markImageSourceType |
+MarkImageSourceType
+(UPLOAD, FROM_EXISTING_REGISTRATION)
+| yes |
+Defines if the user wants to upload a new mark image
+or if he wants to use the existing mark image of the base Registration
+|
+| businessActivity |
+String
+| no |
+Has to be persisted to due legal reasons. But will never be used anywhere.
+Examples: Juwelier, Uhrenhändler
+|
+| subjectRegistrationId |
+UUID
+| yes |
+Only relevant for ApplicationType.RENEWAL and DELETION:
+Is the id of the registration that will be renewed/deleted
+|
+| auditStatus |
+AuditStatus
+(PENDING, COMPLETED, NOT_NEEDED)
+| no |
+Shows the status of Audit and if its even needed
+|
+| markAttributes |
+MarkAttributes
+| yes |
+If applicable, the MA has to select mark attributes for applications that create new mark images
+|
+BlueNEW in DFEA-4756
+| controlOffice |
+ControlOffice
+| no |
+Was introduced later, existing applications got the default ControlOffice.BAZG
+|
+BlueNEW in DFEA-4758
+MarkAttributes
+| Field | Type | nullable? | Description
+| charactersCombination | String | no | Characters that are part of the mark image. Separated by space
+| numbersCombination | String | no | Numbers that are part of the mark image. Separated by space
+| markFrameIds | String | no | comma-separated UUIDs of MarkFrame of prezius-register-scs
+| markDescriptorIds | String | no | comma-separated UUIDs of MarkDescriptor of prezius-register-scs
+DocumentStatusTracker
+Symbolizes a Document that is needed in order to change the Application's status to the targetStatus.
+A document requirement is fulfilled when uploadedVersion >= requiredVersion.
+| Field | Type | nullable | Remark |
+| id | UUID | PK |
+|
+| applicationId | UUID | no |
+|
+| documentType | DocumentType | no |
+|
+| documentGate | | no | Indicates the ApplicationStatus that this document requirement unlocks.
+When the Application transitions to this targetStatus, all DocumentStatusTrackers with the same targetStatus must be fulfilled |
+| requiredVersion | int | no | The document version that is currently expected by the authority.
+Starts at 1 when the Application is created.
+Incremented by requestReupload() whenever the authority requires a new upload. |
+| uploadedVersion | int | no | The version number of the most recent uploaded file.
+Starts at 0 (no file yet).
+Incremented by trackNewUpload() after each accepted upload event. |
+| uploadedFileNames | String | yes | comma separated list of file names that have been uploaded |
+BlueNEW in DFEA-4503
+| lastUploadedAt | Instant | yes | Timestamp of the last successful upload (null if none) |
+| lastUploadedFileId | UUID | yes | Reference to the file ID of the last uploaded file (from prezius-input service). |
+| optimisticLockVersion | long | no | Used only for optimistic locking (@Version) |
+BlueNEW in DFEA-4503
+| __________________ | _________________ | _________ | ___________________________________________ |
+| isFulfilled() | boolean |
+| true if uploadedVersion >= requiredVersion |
+| requestReupload() | void |
+| requiredVersion = uploadedVersion + 1 |
+| trackNewUpload() | void |
+|
+uploadedVersion++
+set lastUploadedAt to now
+set lastUploadedField to given id
+|
+ApplicationStatusHistory
+| Column | Type | nullable
+| id | UUID | no
+| applicationId | UUID | no
+| status | | no
+| changedAt | Instant | no
+| comment | String | yes
+BusinessPartner
+| Column | Type
+| id | String
+| name | String
+| addressStreet | String
+| addressNumber | String
+| addressZipCode | String
+|
+addressCity
+| String
+| addressCountry | String
+| phoneNumber | String
+| email | String
+| correspondenceLanguage | String
+RegistrationReference
+| Column | Type
+| registrationId | UUID
+| businessId | String
+| businessPartnerId | String
+| registrationDetailType |
+| appliedOn | LocalDate
+| registeredOn | LocalDate
+| expiresOn | LocalDate
+| deletedOn | LocalDate
+| markImageSourceRegistrationId | UUID
+Value Objects
+ApplicationStartOption ApplicationStartOption
+Represents all the option, a BP can see in the UI. Is almost a one to one relation to RegistrationDetailType, only that ApplicationStartOption.PURCHASE_LICENCE can lead to eitherRegistrationDetailType.PURCHASE_LICENCE or RegistrationDetailType.PURCHASE_REGISTRATION, depending on user input.
+| Enum values
+| RESPONSIBILITY_MARK
+| COLLECTIVE_RESPONSIBILITY_MARK
+| MELTERS_LICENCE_AND_MARK
+| ADDITIONAL_MELTERS_MARK
+| INDIVIDUAL_MELTERS_LICENCE_AND_MARK
+| ADDITIONAL_INDIVIDUAL_MELTERS_MARK
+| ASSAYER_LICENCE_AND_MARK
+| ADDITIONAL_ASSAYER_MARK
+| PURCHASE_LICENCE_OR_REGISTRATION
+| ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING
+| AGREEMENT_TYPE_ONE
+| AGREEMENT_MATERIAL_PREINSPECTION
+ApplicationStatus ApplicationStatus
+See Transition Diagram
+ApplicationFlowType ApplicationFlowType
+| Enum values | Description
+| FULL | refers to this flow
+| SHORT | refers to this flow
+| DELETION | refers to this flow
+DocumentGate
+| Enum values | In welchem Status relevant? | Für welchen Zielstatus nötig?
+| SUBMISSION | DRAFT, CUSTOMER_REVIEW_REQUESTED | SUBMITTED
+| APPROVAL | AWAITING_CUSTOMER_ACTION, AWAITING_PAYMENT, FINAL_REWORK_REQUESTED | READY_FOR_APPROVAL
+| FINAL_APPROVAL | READY_FOR_APPROVAL
+(wird aktuell für APPLICATION_CONTRACT für Vereinbarungsgesuche verwendet, welches vom MA hochgeladen werden muss) | APPROVED
+ActorType ActorType
+Describes, which type of actor is triggers the action
+| Enum values | Description
+| BUSINESS_PARTNER | Geschäftspartner
+| EMPLOYEE_EMK | MA EMK
+| SYSTEM | System processes

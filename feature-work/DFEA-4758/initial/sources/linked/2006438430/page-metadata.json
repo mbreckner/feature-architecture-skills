@@ -1,0 +1,63 @@
+{
+  "id": "2006438430",
+  "type": "page",
+  "status": "current",
+  "title": "Synchronize single agreement registration",
+  "version": {
+    "by": {
+      "type": "known",
+      "username": "x60035423",
+      "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+      "profilePicture": {
+        "path": "/download/attachments/430152890/user-avatar",
+        "width": 48,
+        "height": 48,
+        "isDefault": false
+      },
+      "displayName": "Breckner Markus BIT",
+      "_links": {
+        "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+      },
+      "_expandable": {
+        "status": ""
+      }
+    },
+    "when": "2026-11-23T15:52:51.267+01:00",
+    "message": "",
+    "number": 4,
+    "minorEdit": false,
+    "hidden": false,
+    "_links": {
+      "self": "https://confluence.bit.admin.ch/rest/experimental/content/2006438430/version/4"
+    },
+    "_expandable": {
+      "content": "/rest/api/content/2006438430"
+    }
+  },
+  "position": -1,
+  "extensions": {
+    "position": "none"
+  },
+  "_links": {
+    "webui": "/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration",
+    "edit": "/pages/resumedraft.action?draftId=2006438430",
+    "tinyui": "/x/HtKXdw",
+    "collection": "/rest/api/content",
+    "base": "https://confluence.bit.admin.ch",
+    "context": "",
+    "self": "https://confluence.bit.admin.ch/rest/api/content/2006438430"
+  },
+  "_expandable": {
+    "container": "/rest/api/space/VSESYS1",
+    "metadata": "",
+    "operations": "",
+    "children": "/rest/api/content/2006438430/child",
+    "restrictions": "/rest/api/content/2006438430/restriction/byOperation",
+    "history": "/rest/api/content/2006438430/history",
+    "ancestors": "",
+    "body": "",
+    "descendants": "/rest/api/content/2006438430/descendant",
+    "space": "/rest/api/space/VSESYS1",
+    "relevantViewRestrictions": "/rest/api/content/2006438430/restriction/relevantViewRestrictions"
+  }
+}

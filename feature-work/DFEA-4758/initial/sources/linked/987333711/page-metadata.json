@@ -1,0 +1,63 @@
+{
+  "id": "987333711",
+  "type": "page",
+  "status": "current",
+  "title": "(1) Create Application",
+  "version": {
+    "by": {
+      "type": "known",
+      "username": "x60035423",
+      "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+      "profilePicture": {
+        "path": "/download/attachments/430152890/user-avatar",
+        "width": 48,
+        "height": 48,
+        "isDefault": false
+      },
+      "displayName": "Breckner Markus BIT",
+      "_links": {
+        "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+      },
+      "_expandable": {
+        "status": ""
+      }
+    },
+    "when": "2026-11-23T11:51:06.439+01:00",
+    "message": "",
+    "number": 122,
+    "minorEdit": false,
+    "hidden": false,
+    "_links": {
+      "self": "https://confluence.bit.admin.ch/rest/experimental/content/987333711/version/122"
+    },
+    "_expandable": {
+      "content": "/rest/api/content/987333711"
+    }
+  },
+  "position": -1,
+  "extensions": {
+    "position": "none"
+  },
+  "_links": {
+    "webui": "/spaces/VSESYS1/pages/987333711/1+Create+Application",
+    "edit": "/pages/resumedraft.action?draftId=987333711",
+    "tinyui": "/x/T4TZOg",
+    "collection": "/rest/api/content",
+    "base": "https://confluence.bit.admin.ch",
+    "context": "",
+    "self": "https://confluence.bit.admin.ch/rest/api/content/987333711"
+  },
+  "_expandable": {
+    "container": "/rest/api/space/VSESYS1",
+    "metadata": "",
+    "operations": "",
+    "children": "/rest/api/content/987333711/child",
+    "restrictions": "/rest/api/content/987333711/restriction/byOperation",
+    "history": "/rest/api/content/987333711/history",
+    "ancestors": "",
+    "body": "",
+    "descendants": "/rest/api/content/987333711/descendant",
+    "space": "/rest/api/space/VSESYS1",
+    "relevantViewRestrictions": "/rest/api/content/987333711/restriction/relevantViewRestrictions"
+  }
+}

@@ -1,0 +1,12 @@
+Transitions
+21-status_model_registration_application.drawiostatus_model_registration_application131310225
+Mapping Actions → UseCases
+Each arrow uses an Action Key that is returned by DetermineAvailableActionsUseCase. It tells the UI which endpoints/usecases to call.
+Here you can see the mapping for ApplicationType.NEW_REGISTRATION
+SUBMIT → SubmitApplicationUseCase
+REQUEST_REVISION → RequestCustomerRevisionUseCase
+ACCEPT → AcceptApplicationUseCase
+COMPLETE_CUSTOMER_ACTION → CompleteCustomerActionUseCase
+SUBMIT_FOR_APPROVAL → SubmitForApprovalUseCase
+APPROVE → ApproveApplicationUseCase
+CANCEL → CancelApplicationUseCase

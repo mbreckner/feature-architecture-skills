@@ -1,0 +1,724 @@
+{
+  "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen",
+  "captured_at": "2026-11-25T15:26:47+01:00",
+  "status": "complete",
+  "capture_scope": "Current feature and diagrams, relevant linked architecture inputs, and read-only local baselines. Completeness refers to this bounded capture, not implementation or cross-feature readiness.",
+  "pages": [
+    {
+      "page_id": "1651654809",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen",
+      "title": "DFEA-4758 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen",
+      "revision": 349,
+      "revision_evidence": "feature-page-revision.json",
+      "local_filename": "feature-page/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision.",
+      "unreferenced_attachment_titles": [
+        "EMK Vereinbarung abschliessen",
+        "EMK Vereinbarung abschliessen.png",
+        "image-2026-10-1_15-34-23.png",
+        "image-2026-10-2_16-25-29.png",
+        "image-2026-10-6_7-54-42.png",
+        "image-2026-11-19_15-26-8.png",
+        "image-2026-11-20_15-28-4.png",
+        "image-2026-11-24_16-12-46.png",
+        "image-2026-7-16_10-39-52-1.png",
+        "image-2026-7-16_10-40-3-1.png",
+        "image-2026-9-21_16-3-38.png",
+        "image-2026-9-21_16-4-25.png",
+        "image-2026-9-21_16-8-30.png",
+        "image-2026-9-21_22-4-2.png",
+        "image-2026-9-21_22-6-14.png",
+        "image-2026-9-30_13-45-5.png",
+        "~EMK Vereinbarung abschliessen.tmp"
+      ],
+      "unreferenced_attachment_note": "Historical/unreferenced attachments excluded by the visible-attachment capture tool; full inventory retained in attachment metadata."
+    },
+    {
+      "page_id": "1069428283",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069428283/application+Domain+Model",
+      "title": "application Domain Model",
+      "revision": 88,
+      "revision_evidence": "linked/1069428283/page-metadata.json",
+      "local_filename": "linked/1069428283/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision."
+    },
+    {
+      "page_id": "1346272290",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram",
+      "title": "FULL - Transition Diagram",
+      "revision": 12,
+      "revision_evidence": "linked/1346272290/page-metadata.json",
+      "local_filename": "linked/1346272290/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision.",
+      "unreferenced_attachment_titles": [
+        "status_model_registration_application",
+        "status_model_registration_application.drawio",
+        "status_model_registration_application.drawio.png",
+        "status_model_registration_application.png",
+        "~21-status_model_registration_application.drawio.tmp"
+      ],
+      "unreferenced_attachment_note": "Historical/unreferenced attachments excluded by the visible-attachment capture tool; full inventory retained in attachment metadata."
+    },
+    {
+      "page_id": "1836665196",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
+      "title": "DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+      "revision": 19,
+      "revision_evidence": "linked/1836665196/page-metadata.json",
+      "local_filename": "linked/1836665196/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision.",
+      "unreferenced_attachment_titles": [
+        "Config-File_Contrats_V1_20240501.xlsx",
+        "EMK Use-Cases Vereinbarungen",
+        "EMK Use-Cases Vereinbarungen.png",
+        "EMK Vereinbarung abschliessen",
+        "EMK Vereinbarung abschliessen.png",
+        "EMK-Statusnetzwerk Vereinbarung",
+        "EMK-Statusnetzwerk Vereinbarung.png",
+        "image-2026-10-1_15-34-23.png",
+        "image-2026-10-2_16-25-29.png",
+        "image-2026-10-5_15-19-50.png",
+        "image-2026-10-6_7-54-42.png",
+        "image-2026-7-16_10-39-52-1.png",
+        "image-2026-7-16_10-40-3-1.png",
+        "image-2026-9-21_16-3-38.png",
+        "image-2026-9-21_16-4-25.png",
+        "image-2026-9-21_16-8-30.png",
+        "image-2026-9-21_22-4-2.png",
+        "image-2026-9-28_14-25-17.png",
+        "image-2026-9-30_18-31-53.png",
+        "~EMK Statusnetzwerk Vereinbarungen DFEA-4916.tmp",
+        "~EMK Use-Cases Vereinbarungen.tmp",
+        "~EMK Vereinbarung abschliessen.tmp",
+        "~EMK-Statusnetzwerk Vereinbarung.tmp",
+        "~dfea-4758-architecture.tmp"
+      ],
+      "unreferenced_attachment_note": "Historical/unreferenced attachments excluded by the visible-attachment capture tool; full inventory retained in attachment metadata."
+    },
+    {
+      "page_id": "1996099737",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1996099737/Lock+and+add+documents",
+      "title": "Lock and add documents",
+      "revision": 9,
+      "revision_evidence": "linked/1996099737/page-metadata.json",
+      "local_filename": "linked/1996099737/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision."
+    },
+    {
+      "page_id": "2006438430",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration",
+      "title": "Synchronize single agreement registration",
+      "revision": 4,
+      "revision_evidence": "linked/2006438430/page-metadata.json",
+      "local_filename": "linked/2006438430/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision.",
+      "unreferenced_attachment_titles": [
+        "prezius-application-usecase-synchronize-single-registration",
+        "prezius-application-usecase-synchronize-single-registration.drawio",
+        "prezius-application-usecase-synchronize-single-registration.drawio.png",
+        "prezius-application-usecase-synchronize-single-registration.png"
+      ],
+      "unreferenced_attachment_note": "Historical/unreferenced attachments excluded by the visible-attachment capture tool; full inventory retained in attachment metadata."
+    },
+    {
+      "page_id": "661647943",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/661647943/order+-+Domain+Model",
+      "title": "order - Domain Model",
+      "revision": 7,
+      "revision_evidence": "linked/661647943/page-metadata.json",
+      "local_filename": "linked/661647943/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision."
+    },
+    {
+      "page_id": "887580020",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/887580020/register+Domain+Model",
+      "title": "register Domain Model",
+      "revision": 176,
+      "revision_evidence": "linked/887580020/page-metadata.json",
+      "local_filename": "linked/887580020/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision."
+    },
+    {
+      "page_id": "987333711",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application",
+      "title": "(1) Create Application",
+      "revision": 122,
+      "revision_evidence": "linked/987333711/page-metadata.json",
+      "local_filename": "linked/987333711/page.html",
+      "status": "captured",
+      "revision_note": "Storage and version metadata were captured separately; original storage-only helper does not return a revision.",
+      "unreferenced_attachment_titles": [
+        "prezius-application-usecase-create-application",
+        "prezius-application-usecase-create-application.drawio",
+        "prezius-application-usecase-create-application.drawio.png",
+        "prezius-application-usecase-create-application.png"
+      ],
+      "unreferenced_attachment_note": "Historical/unreferenced attachments excluded by the visible-attachment capture tool; full inventory retained in attachment metadata."
+    }
+  ],
+  "attachments": [
+    {
+      "page_id": "1651654809",
+      "name": "EMK Use-Cases Vereinbarungen.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/EMK Use-Cases Vereinbarungen.png",
+      "revision": 19,
+      "status": "captured",
+      "sha256": "b566f34a081ad565cb7021c6569d8ab84599c442983462be8fb06ff5c49e57f5",
+      "download_path": "/download/attachments/1651654809/EMK%20Use-Cases%20Vereinbarungen.png?version=19&modificationDate=1795189765286&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "EMK Use-Cases Vereinbarungen",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "feature-page/EMK Use-Cases Vereinbarungen",
+      "revision": 19,
+      "status": "captured",
+      "sha256": "6de42a5c7db75bf7af16ac1bf1bdab19244c8ca29a7eac270d3ae7c9caae5c81",
+      "download_path": "/download/attachments/1651654809/EMK%20Use-Cases%20Vereinbarungen?version=19&modificationDate=1795189765248&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "image-2026-11-20_15-55-31.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-11-20_15-55-31.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "b3f857a51ac7f94f1c18452200e2b7c9cc3cf23c0d39dae3f402601c7b259371",
+      "download_path": "/download/attachments/1651654809/image-2026-11-20_15-55-31.png?version=1&modificationDate=1795186531543&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "EMK-Statusnetzwerk Vereinbarung.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/EMK-Statusnetzwerk Vereinbarung.png",
+      "revision": 20,
+      "status": "captured",
+      "sha256": "b27fd44580abe66fadd74c64ef68d88d81dd00ffeb60b60d34e15f31a88e6188",
+      "download_path": "/download/attachments/1651654809/EMK-Statusnetzwerk%20Vereinbarung.png?version=20&modificationDate=1795185878767&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "EMK-Statusnetzwerk Vereinbarung",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "feature-page/EMK-Statusnetzwerk Vereinbarung",
+      "revision": 20,
+      "status": "captured",
+      "sha256": "b13737391d89fc62b0b18219b0e9886c882aac2b56447de0c601ed0a48535f02",
+      "download_path": "/download/attachments/1651654809/EMK-Statusnetzwerk%20Vereinbarung?version=20&modificationDate=1795185878644&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "image-2026-11-20_15-37-56.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-11-20_15-37-56.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "7906f5f7df72d58509b515ca54578ce201369d71a921fcf0a376e5ca55f492d7",
+      "download_path": "/download/attachments/1651654809/image-2026-11-20_15-37-56.png?version=1&modificationDate=1795185476794&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "image-2026-11-20_15-29-22.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-11-20_15-29-22.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "e8f8c7e8c72f18ea6987861b93da532fbb444728660a7e0ee93e476273431ecf",
+      "download_path": "/download/attachments/1651654809/image-2026-11-20_15-29-22.png?version=1&modificationDate=1795184962573&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "image-2026-11-20_15-27-33.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-11-20_15-27-33.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "2dd57040df0f66d6bb3c4bc1efa15a10da937385eb5482ebe1c1575b26157335",
+      "download_path": "/download/attachments/1651654809/image-2026-11-20_15-27-33.png?version=1&modificationDate=1795184853608&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "dfea-4758-architecture.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/dfea-4758-architecture.png",
+      "revision": 2,
+      "status": "captured",
+      "sha256": "9d3ffbe37a53422280c0c2e7a8017a8dd56d32b341d491c7d99deefe05c4bd8a",
+      "download_path": "/download/attachments/1651654809/dfea-4758-architecture.png?version=2&modificationDate=1794484926989&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "dfea-4758-architecture",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "feature-page/dfea-4758-architecture",
+      "revision": 2,
+      "status": "captured",
+      "sha256": "5d420804b7b9505113a3c5687dcfd93e3720539a5c1147536c56ff8b759abacb",
+      "download_path": "/download/attachments/1651654809/dfea-4758-architecture?version=2&modificationDate=1794484926934&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "image-2026-10-5_15-19-50.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-10-5_15-19-50.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "a2c2c585cec23ad0127344b190d1798ebff606a4b448bff84b4eaf4b4ddf1125",
+      "download_path": "/download/attachments/1651654809/image-2026-10-5_15-19-50.png?version=1&modificationDate=1791206390228&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "image-2026-9-30_18-31-53.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-9-30_18-31-53.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "961179ad7addedb70e48670ec372814092f327440b30b4ec037b6bd5d31abd22",
+      "download_path": "/download/attachments/1651654809/image-2026-9-30_18-31-53.png?version=1&modificationDate=1790785913793&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "Config-File_Contrats_V1_20240501.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "local_file": "feature-page/Config-File_Contrats_V1_20240501.xlsx",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "36ba3c08a497d2710116bf0be046c82ade2b9d451b57f060cf5006df57083733",
+      "download_path": "/download/attachments/1651654809/Config-File_Contrats_V1_20240501.xlsx?version=1&modificationDate=1790760619981&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "image-2026-9-28_14-25-17.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-9-28_14-25-17.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "51ed50498fa89d3c21f5c398fe8a3d8a26144834be357ffb0b4418ad818fe4e0",
+      "download_path": "/download/attachments/1651654809/image-2026-9-28_14-25-17.png?version=1&modificationDate=1790598317641&api=v2"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "image-2026-9-21_16-9-29.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-9-21_16-9-29.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "c07d897359ba38c76dd52daca03378755d3c8032c140e5f483b211b7478e3c38",
+      "download_path": "/download/attachments/1651654809/image-2026-9-21_16-9-29.png?version=1&modificationDate=1789999769483&api=v2"
+    },
+    {
+      "page_id": "1346272290",
+      "name": "21-status_model_registration_application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1346272290/21-status_model_registration_application.drawio.png",
+      "revision": 5,
+      "status": "captured",
+      "sha256": "0bf801436b035c50def69e51c38c8c39c04064835df86659125cfecf1b7d07d4",
+      "download_path": "/download/attachments/1346272290/21-status_model_registration_application.drawio.png?version=5&modificationDate=1778162300148&api=v2"
+    },
+    {
+      "page_id": "1346272290",
+      "name": "21-status_model_registration_application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1346272290/21-status_model_registration_application.drawio",
+      "revision": 5,
+      "status": "captured",
+      "sha256": "cb48124c41a7aadb2af45f6c9583ec1b321043edb725facb61ab71e6cc3d600b",
+      "download_path": "/download/attachments/1346272290/21-status_model_registration_application.drawio?version=5&modificationDate=1778162300110&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "Unbenanntes Diagramm-1795188603143.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1836665196/Unbenanntes Diagramm-1795188603143.png",
+      "revision": 4,
+      "status": "captured",
+      "sha256": "210d2701bf734ae4ec413420fea2cdb395f2485a7da8e46c1d68343b9bdb4fb6",
+      "download_path": "/download/attachments/1836665196/Unbenanntes%20Diagramm-1795188603143.png?version=4&modificationDate=1795189758033&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "Unbenanntes Diagramm-1795188603143",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1836665196/Unbenanntes Diagramm-1795188603143",
+      "revision": 4,
+      "status": "captured",
+      "sha256": "07551277e9b49f274a077f5fab3a47bccc28f1d06fdcae0a72c4c982309e28e0",
+      "download_path": "/download/attachments/1836665196/Unbenanntes%20Diagramm-1795188603143?version=4&modificationDate=1795189758009&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "EMK Statusnetzwerk Vereinbarungen DFEA-4916.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1836665196/EMK Statusnetzwerk Vereinbarungen DFEA-4916.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "8d892a40595b511e0fbc82660093e879d4cc8a87e6c54d23c1db5056b88c5640",
+      "download_path": "/download/attachments/1836665196/EMK%20Statusnetzwerk%20Vereinbarungen%20DFEA-4916.png?version=1&modificationDate=1795185762438&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "EMK Statusnetzwerk Vereinbarungen DFEA-4916",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1836665196/EMK Statusnetzwerk Vereinbarungen DFEA-4916",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "5a981cca1a7294bde509a6bfd54bce922602b4f34e59f959fb0110d4adb660f3",
+      "download_path": "/download/attachments/1836665196/EMK%20Statusnetzwerk%20Vereinbarungen%20DFEA-4916?version=1&modificationDate=1795185762412&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "image-2026-9-21_16-9-29.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1836665196/image-2026-9-21_16-9-29.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "c07d897359ba38c76dd52daca03378755d3c8032c140e5f483b211b7478e3c38",
+      "download_path": "/download/attachments/1836665196/image-2026-9-21_16-9-29.png?version=1&modificationDate=1791468687792&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "image-2026-9-21_22-6-14.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1836665196/image-2026-9-21_22-6-14.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "81504ef74eebf050771d004396c7315a47cb813cb96928e4190dc29e20c3cd73",
+      "download_path": "/download/attachments/1836665196/image-2026-9-21_22-6-14.png?version=1&modificationDate=1791468687978&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "image-2026-9-30_13-45-5.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1836665196/image-2026-9-30_13-45-5.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "be567b4b99312b82a511ddd4958ee4fa3ca3306993c46dc275f8113f13b7641e",
+      "download_path": "/download/attachments/1836665196/image-2026-9-30_13-45-5.png?version=1&modificationDate=1791468688127&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "dfea-4758-architecture",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1836665196/dfea-4758-architecture",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "4e6897e83183face00f800ca0dd2657e545fb23bfc6f7f3215bf5161d274f06a",
+      "download_path": "/download/attachments/1836665196/dfea-4758-architecture?version=1&modificationDate=1791468688333&api=v2"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "dfea-4758-architecture.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1836665196/dfea-4758-architecture.png",
+      "revision": 1,
+      "status": "captured",
+      "sha256": "0b2faf117bb1e4414d4ae2d1f5c2621380faede92fc97bb392028b7b7ab50074",
+      "download_path": "/download/attachments/1836665196/dfea-4758-architecture.png?version=1&modificationDate=1791468688363&api=v2"
+    },
+    {
+      "page_id": "1996099737",
+      "name": "prezius-input-usecase-lock-documents.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1996099737/prezius-input-usecase-lock-documents.png",
+      "revision": 8,
+      "status": "captured",
+      "sha256": "a9df3234d4964a0d42d303ea81fb146b30b978a1b13a3c6a2fea6946b468a05c",
+      "download_path": "/download/attachments/1996099737/prezius-input-usecase-lock-documents.png?version=8&modificationDate=1795174691904&api=v2"
+    },
+    {
+      "page_id": "1996099737",
+      "name": "prezius-input-usecase-lock-documents",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1996099737/prezius-input-usecase-lock-documents",
+      "revision": 8,
+      "status": "captured",
+      "sha256": "eff82d40aed6153b871dec3a8779e9fb26bc0b83583d9e4356d268bb3444b5eb",
+      "download_path": "/download/attachments/1996099737/prezius-input-usecase-lock-documents?version=8&modificationDate=1795174691832&api=v2"
+    },
+    {
+      "page_id": "2006438430",
+      "name": "11-prezius-application-usecase-synchronize-single-registration.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio.png",
+      "revision": 2,
+      "status": "captured",
+      "sha256": "ed64433647dca766c6b4e4092ac8f1de6e832d355460cfd102b8c0421b6c58e6",
+      "download_path": "/download/attachments/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio.png?version=2&modificationDate=1795445504041&api=v2"
+    },
+    {
+      "page_id": "2006438430",
+      "name": "11-prezius-application-usecase-synchronize-single-registration.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio",
+      "revision": 2,
+      "status": "captured",
+      "sha256": "48ad5cb73e3ca1d7385a8183d065b8b0e1183c5c6938af8047a76fb6c84b2693",
+      "download_path": "/download/attachments/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio?version=2&modificationDate=1795445504020&api=v2"
+    },
+    {
+      "page_id": "987333711",
+      "name": "9-prezius-application-usecase-create-application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/987333711/9-prezius-application-usecase-create-application.drawio.png",
+      "revision": 19,
+      "status": "captured",
+      "sha256": "ce1a0e59842878e81bb7b73280d402bfe55a7a3cb677a04434f097c72b3d6af5",
+      "download_path": "/download/attachments/987333711/9-prezius-application-usecase-create-application.drawio.png?version=19&modificationDate=1795094363768&api=v2"
+    },
+    {
+      "page_id": "987333711",
+      "name": "9-prezius-application-usecase-create-application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/987333711/9-prezius-application-usecase-create-application.drawio",
+      "revision": 19,
+      "status": "captured",
+      "sha256": "0b91b962fb0003251f8e82cecb91a5da648c5907d36c309cc0518db77a8e6cba",
+      "download_path": "/download/attachments/987333711/9-prezius-application-usecase-create-application.drawio?version=19&modificationDate=1795094363705&api=v2"
+    }
+  ],
+  "diagrams": [
+    {
+      "page_id": "1651654809",
+      "name": "EMK Use-Cases Vereinbarungen",
+      "kind": "drawio",
+      "macro_revision": "19",
+      "attachment_revision": 19,
+      "native_file": "feature-page/EMK Use-Cases Vereinbarungen",
+      "export_file": "feature-page/EMK Use-Cases Vereinbarungen.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "dfea-4758-architecture",
+      "kind": "drawio",
+      "macro_revision": "2",
+      "attachment_revision": 2,
+      "native_file": "feature-page/dfea-4758-architecture",
+      "export_file": "feature-page/dfea-4758-architecture.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "1651654809",
+      "name": "EMK-Statusnetzwerk Vereinbarung",
+      "kind": "drawio",
+      "macro_revision": "20",
+      "attachment_revision": 20,
+      "native_file": "feature-page/EMK-Statusnetzwerk Vereinbarung",
+      "export_file": "feature-page/EMK-Statusnetzwerk Vereinbarung.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "1069428283",
+      "name": "Embedded domain model",
+      "kind": "PlantUML Confluence image export",
+      "mime_type": "image/png",
+      "local_file": "linked/1069428283/domain-model-rendered-1.png",
+      "source_url": "https://confluence.bit.admin.ch/rest/plantuml/1.0/74176a630ab34132bcadb1f3373d0e31?type=image%2Fpng",
+      "revision": null,
+      "revision_note": "Dynamic PlantUML export has no attachment revision",
+      "native_status": "No native attachment; repository-backed PlantUML include is preserved in page.html.",
+      "status": "captured"
+    },
+    {
+      "page_id": "1346272290",
+      "name": "21-status_model_registration_application.drawio",
+      "kind": "drawio",
+      "macro_revision": "5",
+      "attachment_revision": 5,
+      "native_file": "linked/1346272290/21-status_model_registration_application.drawio",
+      "export_file": "linked/1346272290/21-status_model_registration_application.drawio.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "Unbenanntes Diagramm-1795188603143",
+      "kind": "drawio",
+      "macro_revision": "4",
+      "attachment_revision": 4,
+      "native_file": "linked/1836665196/Unbenanntes Diagramm-1795188603143",
+      "export_file": "linked/1836665196/Unbenanntes Diagramm-1795188603143.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "dfea-4758-architecture",
+      "kind": "drawio",
+      "macro_revision": "1",
+      "attachment_revision": 1,
+      "native_file": "linked/1836665196/dfea-4758-architecture",
+      "export_file": "linked/1836665196/dfea-4758-architecture.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "1836665196",
+      "name": "EMK Statusnetzwerk Vereinbarungen DFEA-4916",
+      "kind": "drawio",
+      "macro_revision": "1",
+      "attachment_revision": 1,
+      "native_file": "linked/1836665196/EMK Statusnetzwerk Vereinbarungen DFEA-4916",
+      "export_file": "linked/1836665196/EMK Statusnetzwerk Vereinbarungen DFEA-4916.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "1996099737",
+      "name": "prezius-input-usecase-lock-documents",
+      "kind": "drawio",
+      "macro_revision": "8",
+      "attachment_revision": 8,
+      "native_file": "linked/1996099737/prezius-input-usecase-lock-documents",
+      "export_file": "linked/1996099737/prezius-input-usecase-lock-documents.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "2006438430",
+      "name": "11-prezius-application-usecase-synchronize-single-registration.drawio",
+      "kind": "drawio",
+      "macro_revision": "2",
+      "attachment_revision": 2,
+      "native_file": "linked/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio",
+      "export_file": "linked/2006438430/11-prezius-application-usecase-synchronize-single-registration.drawio.png",
+      "status": "captured"
+    },
+    {
+      "page_id": "661647943",
+      "name": "Embedded domain model",
+      "kind": "PlantUML Confluence image export",
+      "mime_type": "image/png",
+      "local_file": "linked/661647943/domain-model-rendered-1.png",
+      "source_url": "https://confluence.bit.admin.ch/rest/plantuml/1.0/fd1b248228134776aace840865b8e2fd?type=image%2Fpng",
+      "revision": null,
+      "revision_note": "Dynamic PlantUML export has no attachment revision",
+      "native_status": "No native attachment; repository-backed PlantUML include is preserved in page.html.",
+      "status": "captured"
+    },
+    {
+      "page_id": "887580020",
+      "name": "Embedded domain model",
+      "kind": "PlantUML Confluence image export",
+      "mime_type": "image/png",
+      "local_file": "linked/887580020/domain-model-rendered-1.png",
+      "source_url": "https://confluence.bit.admin.ch/rest/plantuml/1.0/e569147691234e309c0060158c7522e9?type=image%2Fpng",
+      "revision": null,
+      "revision_note": "Dynamic PlantUML export has no attachment revision",
+      "native_status": "No native attachment; repository-backed PlantUML include is preserved in page.html.",
+      "status": "captured"
+    },
+    {
+      "page_id": "987333711",
+      "name": "9-prezius-application-usecase-create-application.drawio",
+      "kind": "drawio",
+      "macro_revision": "19",
+      "attachment_revision": 19,
+      "native_file": "linked/987333711/9-prezius-application-usecase-create-application.drawio",
+      "export_file": "linked/987333711/9-prezius-application-usecase-create-application.drawio.png",
+      "status": "captured"
+    }
+  ],
+  "repositories": [
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-common",
+      "inspected_commit": "cfdb147252498c1e2a72bd80c189d55656490b23",
+      "commit_date": "2026-10-15",
+      "branch": "master",
+      "dirty": false,
+      "dirty_status": [],
+      "baseline": "Inspected local worktree at the recorded HEAD; not fetched, pulled or switched; not asserted to be latest master or production.",
+      "inspected_files": [
+        {
+          "path": "prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/register/AgreementType.java",
+          "sha256": "700fedb3b6180304823cddc48471392ced15c639f91499caa22a422d9b06f657"
+        },
+        {
+          "path": "prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/order/ControlOffice.java",
+          "sha256": "58e9d68822ba32e2ed2cbba7f59903fd2704b2340ce408ac3f9725ac68264269"
+        }
+      ]
+    },
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-application-scs",
+      "inspected_commit": "6c8bd787a72f6959c175c583183363aca12c9618",
+      "commit_date": "2026-11-13",
+      "branch": "master",
+      "dirty": false,
+      "dirty_status": [],
+      "baseline": "Inspected local worktree at the recorded HEAD; not fetched, pulled or switched; not asserted to be latest master or production.",
+      "inspected_files": [
+        {
+          "path": "prezius-application-scs-web/src/main/java/ch/admin/bazg/prezius/application/domain/persisted/Application.java",
+          "sha256": "f328a525ddf9ad9b0cd1dc28ae6aa710be097ab8cfe55779a1938bf6369ad125"
+        },
+        {
+          "path": "prezius-application-scs-web/src/main/java/ch/admin/bazg/prezius/application/domain/persisted/RegistrationReference.java",
+          "sha256": "99410d4a602c4c9458161697c185937c9e1369b420eadb955879a35061662767"
+        },
+        {
+          "path": "prezius-application-scs-web/src/main/java/ch/admin/bazg/prezius/application/adapter/out/kafka/PreziusApplicationReadyForApprovalEventBuilder.java",
+          "sha256": "2d7e17b576fa09008cd192f01a5843e518c72d0ecbbdbe42b5426eef3962f6a1"
+        }
+      ]
+    },
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-register-scs",
+      "inspected_commit": "74ab59ff33134bdc391583a4793b83b0e7cf855b",
+      "commit_date": "2026-11-16",
+      "branch": "master",
+      "dirty": true,
+      "dirty_status": [
+        "AM prezius-register-scs-web/src/main/java/ch/admin/bazg/prezius/register/application/implementation/republishregistrationupdatedevents/a.yml",
+        "?? package-lock.json",
+        "?? prezius-register-scs-ui-api/package-lock.json"
+      ],
+      "baseline": "Inspected local worktree at the recorded HEAD; not fetched, pulled or switched; not asserted to be latest master or production.",
+      "inspected_files": [
+        {
+          "path": "prezius-register-scs-web/src/main/java/ch/admin/bazg/prezius/register/adapter/in/rest/ui/registrations/RegistrationUiRestController.java",
+          "sha256": "4825627694e7079c92ea4bbf9c0b204ae771c1a9370e8773ef2cba707f2e2c11"
+        }
+      ]
+    },
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-order-scs",
+      "inspected_commit": "101d41fca2c1999514ffaf36a39f6866088ee549",
+      "commit_date": "2026-02-12",
+      "branch": "master",
+      "dirty": false,
+      "dirty_status": [],
+      "baseline": "Inspected local worktree at the recorded HEAD; not fetched, pulled or switched; not asserted to be latest master or production.",
+      "inspected_files": [
+        {
+          "path": "prezius-order-scs-web/src/main/java/ch/admin/bazg/prezius/order/adapter/out/config/BusinessPartnerPropertiesAdapterPort.java",
+          "sha256": "4c625da00dbf6a0482d452fdfd0ed741a7f95c6e5233750a121ce45c19607628"
+        },
+        {
+          "path": "prezius-order-scs-web/src/main/java/ch/admin/bazg/prezius/order/application/ports/out/external/GetBusinessPartnerContractsPort.java",
+          "sha256": "9f30e7111b29cce2e6afa36a33351a6111aab97e2438422c4612657a54041be6"
+        }
+      ]
+    }
+  ],
+  "additional_context": [
+    {
+      "local_file": "additional-context.md",
+      "date": "2026-11-25",
+      "classification": "Deliverable clarification; no AK override"
+    }
+  ],
+  "missing": [],
+  "unverified": [
+    {
+      "resource": "DFEA-4916 / DFEA-3319 / DFEA-4727 implementation readiness and consistency",
+      "reason": "Dependency documentation is not proof of implementation; this is a diagram-only review.",
+      "impact": "B4 remains open and blocks any end-to-end activation-readiness assertion."
+    }
+  ]
+}
