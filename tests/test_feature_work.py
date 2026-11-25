@@ -187,8 +187,67 @@ class FeatureWorkflowTest(unittest.TestCase):
         changes.write_text("Manual edit", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "has changed"):
             WORK.start_review(self.feature, self.state())
+        with self.assertRaisesRegex(ValueError, "has changed"):
+            WORK.correct_version(self.feature, self.state(), "User explicitly requested correcting v1.")
         self.assertEqual(changes.read_text(encoding="utf-8"), "Manual edit")
         self.assertFalse((self.feature / "reviews/v2").exists())
+
+    def test_explicit_correction_keeps_version_and_records_previous_snapshot(self):
+        first = self.ready()
+        original = self.state()["versions"][0]
+        previous_hash = original["snapshot_sha256"]
+        with self.assertRaisesRegex(ValueError, "explicit user's authorization"):
+            WORK.correct_version(self.feature, self.state(), " ")
+        corrected = WORK.correct_version(
+            self.feature, self.state(), "User: correct v1 directly, no new version.",
+        )
+        self.assertEqual(corrected, first)
+        (first / "changes.md").write_text(
+            "# Changes\nUser-authorized diagram correction without new requirements.\n",
+            encoding="utf-8",
+        )
+        WORK.mark_ready(self.repo, self.feature, self.state(), "fixture", "Correction gate test.")
+        state = self.state()
+        version = state["versions"][0]
+        self.assertEqual(state["latest_version"], 1)
+        self.assertEqual(len(state["versions"]), 1)
+        self.assertEqual(version["input_sha256"], original["input_sha256"])
+        correction = version["corrections"][0]
+        self.assertEqual(correction["previous_snapshot_sha256"], previous_hash)
+        self.assertEqual(correction["snapshot_sha256"], version["snapshot_sha256"])
+        self.assertNotEqual(correction["snapshot_sha256"], previous_hash)
+        self.assertEqual(correction["status"], "Ready")
+        self.assertIn("no new version", (self.feature / "versions.md").read_text(encoding="utf-8"))
+        self.assertFalse((self.feature / "v2").exists())
+        WORK.verify_ready_versions(self.feature, state)
+
+    def test_correction_discards_only_untouched_pending_review(self):
+        first = self.ready()
+        review = WORK.start_review(self.feature, self.state())
+        self.assertEqual(
+            WORK.correct_version(self.feature, self.state(), "User: correct v1 in place."),
+            first,
+        )
+        self.assertFalse(review.exists())
+        self.assertEqual(self.state()["review_dir"], "v1")
+        self.assertEqual(self.state()["latest_version"], 1)
+
+    def test_correction_rejects_changed_decisions_and_preserves_edited_review(self):
+        self.ready()
+        decisions = self.feature / "decisions.md"
+        original = decisions.read_bytes()
+        decisions.write_text("New business rule", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Approved inputs changed"):
+            WORK.correct_version(self.feature, self.state(), "User: correct v1 in place.")
+        self.assertEqual(self.state()["phase"], "ready")
+        decisions.write_bytes(original)
+        review = WORK.start_review(self.feature, self.state())
+        context = review / "sources/additional-context.md"
+        context.write_text("Preserve this discussion.", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "pending review has changes"):
+            WORK.correct_version(self.feature, self.state(), "User: correct v1 in place.")
+        self.assertEqual(context.read_text(encoding="utf-8"), "Preserve this discussion.")
+        self.assertEqual(self.state()["phase"], "review")
 
     def test_changed_draft_requires_explicit_supersession_and_new_approval(self):
         first = self.draft()

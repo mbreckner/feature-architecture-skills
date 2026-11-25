@@ -12,7 +12,8 @@ diagram are the anchor for the `# | Component | FF? | Description` table produce
 
 For `feature-architecture-workflow`, use its approved draft directory
 `feature-work/<KEY>/v<N>/` for the source and preview. Do not generate a numbered
-version before approval or replace a ready version. Reuse the previous
+version before approval or replace a ready version without the workflow's
+explicit output-only correction authorization and helper operation. Reuse the previous
 version's change IDs where the logical change is unchanged. The description
 style reference is DFEA-4758; the bundled DFEA-3319 image remains the visual
 reference, without importing either example's business scope.
@@ -51,6 +52,9 @@ topology, integration pattern or release strategy.
 - Place the application on a neutral gray canvas, with one **dashed SCS
   boundary per directly involved service**. Give the boundary its actual SCS
   name; the boundary is structural grouping, not a lifecycle-colored component.
+- Respect ownership boundaries: shared platform artifacts such as **PAMS
+  profiles belong outside the business application's canvas**, not inside
+  Prezius merely because its services use those profiles.
 - Inside each SCS boundary, draw separate compact **backend** and, where
   affected, **UI** boxes. Label them with their actual identifiers, such as
   `example-service` and `example-ui`. This does not
@@ -65,7 +69,9 @@ topology, integration pattern or release strategy.
   backend and `1b` on its UI. Preserve existing IDs across versions and reuse
   IDs on related interfaces/events as appropriate; do not
   put unrelated backend and UI markers on a single combined rectangle.
-- Show only principal integrations. Put event hexagons near their producer,
+- Show principal integrations, but **include every event whose contract or
+  version changes in the feature**. An existing publisher/consumer connection
+  does not make its changed event optional. Put event hexagons near their producer,
   inside its SCS boundary where practical, and circles on providing backends
   for synchronous APIs. Use rounded orthogonal connectors with filled
   `classic` arrowheads as in the reference.
@@ -82,7 +88,9 @@ topology, integration pattern or release strategy.
    which systems/microservices are *directly* involved.
 2. View the bundled example image, or a reference explicitly supplied by the user.
 3. List every element with its lifecycle state (existing / changed / new /
-   deleted) **before** drawing. The state drives the fill color.
+   deleted) **before** drawing. The state drives the fill color. Build the
+   changed-event inventory from the architecture description, not from an old
+   diagram; keep each new or version-changed event as its own named node.
 4. Assign change numbers. Every changed/new element and every new/changed
    relationship gets a number; use `4a`, `4b`, … for sub-steps of one logical
    change.
@@ -92,7 +100,9 @@ topology, integration pattern or release strategy.
 7. Render the actual diagram locally, visually compare it with the reference
    and correct any layout/style differences. Export the current PNG preview.
 8. Keep the component table and draw.io macro dimensions in the Confluence
-   HTML in sync. A validator pass alone does not complete visual review.
+   HTML in sync. Cross-check all changed-event identifiers against the
+   inventory so a matching set of yellow markers cannot hide missing events.
+   A validator pass alone does not complete visual review.
 
 ## Scoping rules (from the DoR)
 
@@ -104,6 +114,11 @@ topology, integration pattern or release strategy.
 - Do not draw Config-Service or `ConfigChangedEvent` internals needed to
   implement a feature flag.
 - Do not copy the business use case into the drawing.
+- Do not add automatic legends, color keys or generic explanatory text such
+  as "Principal integrations only", "Event versions and secondary consumers
+  remain in the component description" or "Orange: changed existing element".
+  Keep scope explanations, omitted-consumer notes and drawing conventions in
+  the accompanying documentation. Add a legend only if explicitly requested.
 - Open architecture questions belong in the HTML column, not in the diagram.
 - Leave use-case lists, rules, detailed payloads and secondary consumers in
   the English HTML description. For new functionality, that description says
@@ -210,7 +225,7 @@ Configuration / PAMS role / API definition (document):
 shape=document;size=0.2;shadow=0;strokeWidth=2;fillColor=#9fc5e8;strokeColor=#333333;opacity=100.0;html=1;nl2Br=0;verticalAlign=middle;align=center;spacingLeft=8;spacingRight=6;whiteSpace=wrap;fontSize=11;
 ```
 
-Note (free annotation):
+Note (feature-specific annotation only when requested, not an automatic legend):
 ```
 shape=note;size=10;shadow=0;strokeWidth=1;fillColor=#ffffff;strokeColor=#000000;opacity=100.0;html=1;nl2Br=0;verticalAlign=middle;align=center;whiteSpace=wrap;
 ```
@@ -389,6 +404,9 @@ python3 scripts/check_markers.py path/to/FEATURE-architecture.drawio path/to/FEA
 - [ ] `mxGraphModel` has white background, `grid="1"`, `guides="1"`,
       `style="default-style2"`.
 - [ ] Only directly affected systems are shown.
+- [ ] Shared platform artifacts, including PAMS profiles, are outside the
+      business application's boundary.
+- [ ] No unrequested legend, color key or generic explanatory note is shown.
 - [ ] English labels; one neutral dashed boundary per SCS, with separate
       backend/UI boxes matching the component-table rows.
 - [ ] Existing = gray, changed = orange, new = blue, deleted = red cross.
@@ -398,6 +416,8 @@ python3 scripts/check_markers.py path/to/FEATURE-architecture.drawio path/to/FEA
       implication for a new entity/projection in existing storage.
 - [ ] Events/commands hexagons, dedicated storage cylinders, configuration/roles
       documents, REST endpoint circles, async command receivers rhombi.
+- [ ] Every new or version-changed event from the architecture inventory is
+      shown explicitly, with its canonical identifier and correct producer.
 - [ ] Every non-gray element carries a yellow marker with a table counterpart.
 - [ ] Rounded orthogonal connectors and filled classic arrowheads;
       new/changed relationships `#518ad6`, unchanged ones black.

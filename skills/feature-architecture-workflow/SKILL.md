@@ -39,6 +39,7 @@ python3 <helper> new-version DFEA-4758 --changes '<agreed scope summary>'
 python3 <helper> ready DFEA-4758 --renderer '<actual local renderer>' \
   --visual-review '<actual visual inspection notes>'
 python3 <helper> review DFEA-4758
+python3 <helper> correct DFEA-4758 --note '<explicit request to correct the current version in place>'
 ```
 
 `approve` records a human decision; it does **not** obtain approval. Never call
@@ -130,8 +131,9 @@ the user asks to keep it uncommitted. Never push or include unrelated changes.
 ## 4. Numbered architecture version
 
 Run `new-version` with a concise scope/change summary. It creates the next `vN/`,
-snapshots inputs/decisions and adds a **Draft** row to `versions.md`. Existing
-version folders are never reused.
+snapshots inputs/decisions and adds a **Draft** row to `versions.md`. It never
+reuses an existing version folder. The explicit output-correction exception
+below does not use `new-version`.
 
 Produce, in that folder only:
 
@@ -184,7 +186,7 @@ by Confluence.
 
 Commit ready feature artifacts locally, scoped only to this feature folder,
 unless the user requests otherwise. Preserve unrelated staged/worktree changes,
-never amend old versions, and include the standard Copilot co-author trailer.
+never amend old Git commits, and include the standard Copilot co-author trailer.
 Do not add a remote or push. `versions.md` is generated between its markers;
 preserve manual notes outside them.
 
@@ -208,3 +210,26 @@ If requirements or decisions change during a Draft, stop generation. With
 explicit user agreement, `review <KEY> --supersede-draft` preserves that folder,
 marks it **Superseded Draft**, and opens a new impact review for the next
 number. Do not edit state or overwrite the draft to bypass renewed approval.
+
+## Explicit output-only corrections to the current version
+
+Ready versions stay immutable by default. If the user **explicitly requests
+correcting the current version in place without a new version**, and the
+approved assessment, sources and decisions are unchanged, use
+`correct <KEY> --note '<actual authorization>'` before editing its outputs.
+Do not treat "continue", a routine update request or a recommendation as this
+authorization.
+
+The helper verifies the Ready snapshot and approved-input fingerprints,
+retains the previous snapshot hash and authorization in correction history,
+and reopens only the latest version as Draft. An untouched, freshly generated
+next-version review may be discarded; a review with any manual edits is
+preserved and blocks the operation.
+
+Record the requested correction in the existing version's `changes.md`, not
+by changing its approved input snapshots. Correct the artifacts, rerender and
+visually inspect the current XML, synchronize the HTML, then run `ready` again.
+This records a new validated snapshot under the same version number.
+Commit normally; do not amend the earlier Git commit or fabricate attachment
+revisions. Changed AKs, business rules or architecture decisions still require
+the normal review/approval/new-version workflow.

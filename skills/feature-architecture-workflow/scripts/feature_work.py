@@ -123,11 +123,14 @@ def history_text(feature, state):
     ]
     for version in state["versions"]:
         number = version["number"]
+        changes = version["changes"]
+        for index, correction in enumerate(version.get("corrections", []), 1):
+            changes += f"\nIn-place correction {index}: {correction['authorization']}"
         values = (
             f"[v{number}](v{number}/)",
             version["created_at"],
             f"[{version['input_sha256'][:12]}](v{number}/sources/manifest.json)",
-            version["changes"],
+            changes,
             version["approval"],
             version["status"],
         )
@@ -254,6 +257,62 @@ def approve(feature, state, note):
     save_state(feature, state)
 
 
+def correct_version(feature, state, note):
+    require_phase(state, "ready", "review")
+    if not note.strip():
+        raise ValueError("Record the explicit user's authorization for an in-place correction")
+    verify_ready_versions(feature, state)
+    version = state["versions"][-1]
+    if version["status"] != "Ready":
+        raise ValueError("Only the latest Ready version can be corrected in place")
+    snapshot = inside(feature, f"v{version['number']}")
+    expected = version["input_sha256"]
+    if (
+        input_digest(snapshot, snapshot / "decisions.md") != expected
+        or input_digest(snapshot, feature / "decisions.md") != expected
+    ):
+        raise ValueError("Approved inputs changed; use a new review and version")
+    pending = None
+    if state["phase"] == "review":
+        pending = inside(feature, state["review_dir"])
+        number = state["latest_version"] + 1
+        if pending != inside(feature, f"reviews/v{number}"):
+            raise ValueError("The pending review cannot be discarded automatically")
+        previous = dict(directory_files(snapshot / "sources"))
+        actual = dict(directory_files(pending))
+        expected_names = {"assessment.md", *("sources/" + name for name in previous)}
+        assessment = render_template(
+            "assessment.md", feature_key=state["feature_key"],
+            assessment_title=f"Impact assessment for v{number}",
+        )
+        manifest = json.loads((snapshot / "sources/manifest.json").read_text(encoding="utf-8"))
+        manifest.update(status="pending", captured_at=None)
+        if (
+            set(actual) != expected_names
+            or actual["assessment.md"].read_text(encoding="utf-8") != assessment
+            or json.loads(actual["sources/manifest.json"].read_text(encoding="utf-8")) != manifest
+            or any(
+                actual["sources/" + name].read_bytes() != path.read_bytes()
+                for name, path in previous.items() if name != "manifest.json"
+            )
+        ):
+            raise ValueError("The pending review has changes; preserve and resolve them first")
+    correction = {
+        "started_at": timestamp(), "authorization": note,
+        "previous_snapshot_sha256": version["snapshot_sha256"], "status": "Draft",
+    }
+    if pending is not None:
+        shutil.rmtree(pending)
+    version.setdefault("corrections", []).append(correction)
+    version["status"] = "Draft"
+    state.update(phase="draft", review_dir=f"v{version['number']}", approval={
+        "note": f"Explicit output-only correction: {note}",
+        "recorded_at": correction["started_at"], "input_sha256": expected,
+    })
+    save_state(feature, state)
+    return snapshot
+
+
 def new_version(feature, state, changes):
     require_phase(state, "approved")
     if not changes.strip():
@@ -338,8 +397,15 @@ def mark_ready(repo, feature, state, renderer, visual_review):
         + "The renderer and inspection notes are a manual attestation, not an automated visual check.\n"
     )
     write_atomic(version / "validation.md", validation)
-    state["versions"][-1].update(
-        status="Ready", snapshot_sha256=digest_files(directory_files(version)),
+    snapshot_sha256 = digest_files(directory_files(version))
+    current = state["versions"][-1]
+    corrections = current.get("corrections", [])
+    if corrections and corrections[-1]["status"] == "Draft":
+        corrections[-1].update(
+            status="Ready", completed_at=timestamp(), snapshot_sha256=snapshot_sha256,
+        )
+    current.update(
+        status="Ready", snapshot_sha256=snapshot_sha256,
         renderer=renderer, visual_review=visual_review,
     )
     state["phase"] = "ready"
@@ -350,14 +416,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", help="Source workspace; installed skills use workspace-root")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("init", "review", "approve", "new-version", "ready"):
+    for name in ("init", "review", "approve", "correct", "new-version", "ready"):
         command = commands.add_parser(name)
         command.add_argument("feature", type=feature_key)
         if name == "init":
             command.add_argument("--url", required=True)
         elif name == "review":
             command.add_argument("--supersede-draft", action="store_true")
-        elif name == "approve":
+        elif name in ("approve", "correct"):
             command.add_argument("--note", required=True)
         elif name == "new-version":
             command.add_argument("--changes", required=True)
@@ -376,6 +442,8 @@ def main():
         elif args.command == "approve":
             approve(feature, state, args.note)
             print(f"{args.feature}: approval recorded")
+        elif args.command == "correct":
+            print(correct_version(feature, state, args.note))
         elif args.command == "new-version":
             print(new_version(feature, state, args.changes))
         else:
