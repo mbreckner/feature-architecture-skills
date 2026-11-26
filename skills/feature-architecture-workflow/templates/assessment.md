@@ -12,7 +12,13 @@ details. Remove these instructions and the pending marker once assessed.
 
 ## Architecture decisions
 
-Use a few material topics, not a catalogue of technical implementation choices.
+Include **only real architecture decisions** where **two or more viable ways** of
+designing the solution exist (e.g. lifecycle/state-machine reuse vs new flow,
+polymorphic vs separate endpoints, event payload enrichment vs REST callback,
+local read projection vs synchronous REST call, migration mechanism, cross-UI
+deeplink resolution). Never turn direct AK requirements (new enum values,
+required fields, fees, uniqueness rules, standard PAMS roles), obvious baselines,
+or table typos into decisions.
 
 ### D1 - Topic (related AKs)
 

@@ -100,6 +100,13 @@ def directory_files(directory):
     return files
 
 
+def non_decision_input_digest(review):
+    return digest_files([
+        ("assessment.md", review / "assessment.md"),
+        *[("sources/" + label, path) for label, path in directory_files(review / "sources")],
+    ])
+
+
 def input_digest(review, decisions):
     return digest_files([
         ("assessment.md", review / "assessment.md"),
@@ -257,7 +264,7 @@ def approve(feature, state, note):
     save_state(feature, state)
 
 
-def correct_version(feature, state, note):
+def correct_version(feature, state, note, update_decisions=False):
     require_phase(state, "ready", "review")
     if not note.strip():
         raise ValueError("Record the explicit user's authorization for an in-place correction")
@@ -301,12 +308,18 @@ def correct_version(feature, state, note):
         "started_at": timestamp(), "authorization": note,
         "previous_snapshot_sha256": version["snapshot_sha256"], "status": "Draft",
     }
+    if update_decisions:
+        correction.update(
+            update_decisions=True, previous_input_sha256=expected,
+            non_decision_input_sha256=non_decision_input_digest(snapshot),
+        )
     if pending is not None:
         shutil.rmtree(pending)
     version.setdefault("corrections", []).append(correction)
     version["status"] = "Draft"
+    kind = "in-place correction (including decisions.md)" if update_decisions else "output-only correction"
     state.update(phase="draft", review_dir=f"v{version['number']}", approval={
-        "note": f"Explicit output-only correction: {note}",
+        "note": f"Explicit {kind}: {note}",
         "recorded_at": correction["started_at"], "input_sha256": expected,
     })
     save_state(feature, state)
@@ -351,8 +364,24 @@ def mark_ready(repo, feature, state, renderer, visual_review):
     if not renderer.strip() or not visual_review.strip():
         raise ValueError("Record the actual local renderer and visual inspection notes")
     version = inside(feature, f"v{state['latest_version']}")
+    current = state["versions"][-1]
+    corrections = current.get("corrections", [])
+    active_correction = corrections[-1] if corrections and corrections[-1]["status"] == "Draft" else None
     expected = state["approval"]["input_sha256"]
-    if (
+    if active_correction and active_correction.get("update_decisions"):
+        review = captured_review(feature, state)
+        locked = active_correction["non_decision_input_sha256"]
+        if (
+            non_decision_input_digest(version) != locked
+            or non_decision_input_digest(review) != locked
+            or (version / "decisions.md").read_bytes() != (feature / "decisions.md").read_bytes()
+        ):
+            raise ValueError(
+                "Only synchronized decisions.md may change during --update-decisions; "
+                "sources and assessment.md must stay unchanged"
+            )
+        expected = input_digest(version, version / "decisions.md")
+    elif (
         input_digest(version, version / "decisions.md") != expected
         or input_digest(captured_review(feature, state), feature / "decisions.md") != expected
     ):
@@ -398,12 +427,14 @@ def mark_ready(repo, feature, state, renderer, visual_review):
     )
     write_atomic(version / "validation.md", validation)
     snapshot_sha256 = digest_files(directory_files(version))
-    current = state["versions"][-1]
-    corrections = current.get("corrections", [])
-    if corrections and corrections[-1]["status"] == "Draft":
-        corrections[-1].update(
+    if active_correction:
+        active_correction.update(
             status="Ready", completed_at=timestamp(), snapshot_sha256=snapshot_sha256,
         )
+        if active_correction.get("update_decisions"):
+            active_correction["input_sha256"] = expected
+            current["input_sha256"] = expected
+            state["approval"]["input_sha256"] = expected
     current.update(
         status="Ready", snapshot_sha256=snapshot_sha256,
         renderer=renderer, visual_review=visual_review,
@@ -425,6 +456,8 @@ def main():
             command.add_argument("--supersede-draft", action="store_true")
         elif name in ("approve", "correct"):
             command.add_argument("--note", required=True)
+            if name == "correct":
+                command.add_argument("--update-decisions", action="store_true")
         elif name == "new-version":
             command.add_argument("--changes", required=True)
         elif name == "ready":
@@ -443,7 +476,7 @@ def main():
             approve(feature, state, args.note)
             print(f"{args.feature}: approval recorded")
         elif args.command == "correct":
-            print(correct_version(feature, state, args.note))
+            print(correct_version(feature, state, args.note, args.update_decisions))
         elif args.command == "new-version":
             print(new_version(feature, state, args.changes))
         else:

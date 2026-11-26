@@ -38,13 +38,18 @@ Use the coordinator's assessment template:
 
 - One short, business-readable statement per affected component. No endpoint
   catalogue, payload schemas, implementation classes or technical flow details.
-- A few material architecture decisions, not every implementation choice.
-  Give viable options, concise pros/cons and a labelled recommendation. Consider
-  reuse versus new capability, ownership, integration, authorization, migration
-  and release strategy only where the feature actually raises these choices.
-- Separate business questions: ambiguous AKs, contradictions, missing business
-  rules, lifecycle meaning, ownership or unresolved prerequisite scope. Cite
-  the relevant AKs/pages and explain the impact of leaving the question open.
+- **Only real architecture decisions** where **two or more viable ways** exist —
+  never a restatement of feature requirements or every row of an architecture
+  table. Apply the two-viable-ways test: if you cannot name a realistic
+  alternative design that could have been chosen instead, omit it. Exclude
+  direct AK mandates (adding enum values, required fields, fee amounts,
+  uniqueness rules, standard PAMS role matrices), obvious baselines ("no new
+  microservice"), mandatory caller adaptations of another decision, and simple
+  draft typos fixed in place.
+- Separate business questions: genuine ambiguous AKs, contradictions, missing
+  business rules, or unresolved prerequisite scope — **not** simple typos or
+  table mistakes that the author fixes directly. Cite the relevant AKs/pages and
+  explain the impact of leaving the question open.
 - Do not silently decide a rule, assume a prerequisite is finished, or treat
   a recommendation as approved. Record decisions through the coordinator.
 

@@ -97,14 +97,30 @@ marker only after the assessment is complete:
 
 - **Component overview:** one short business-readable statement per component,
   with relevant AK IDs. No API paths, DTOs, Java classes or implementation flows.
-- **Architecture decisions:** a few material topics, stable IDs `D1`, `D2`, ...
-  Give viable options with short pros/cons, a labelled recommendation and
-  trade-offs. Do not manufacture alternatives when there is no meaningful choice.
-- **Business questions:** separate IDs `B1`, `B2`, ... for unclear or inconsistent
-  AKs, missing rules and prerequisite scope. Cite the AK/page and explain the
-  impact. Distinguish a question from a chosen implementation option.
+- **Architecture decisions:** keep this compact and high-signal — **only real
+  architecture decisions (`D1`, `D2`, ...) where two or more viable ways** of
+  solving the problem exist (e.g. reusing vs adding a lifecycle flow, merged
+  polymorphic API vs separate endpoints, event payload enrichment vs REST
+  lookup, local read projection vs synchronous REST call, migration mechanism,
+  cross-UI deeplink resolution). Always state the **Decision**, **Alternatives
+  considered**, and **Rationale / trade-off**. **Never** record direct AK/feature
+  requirements that leave only one path (adding an enum value, adding a required
+  domain field, setting fees, uniqueness rules, standard PAMS role matrices),
+  obvious baselines ("extend existing services, no new SCS"), mandatory caller
+  adaptations already implied by another decision (fold briefly into that
+  decision), or scoping/housekeeping notes.
+- **Business questions:** separate IDs `B1`, `B2`, ... **only** for genuine
+  unresolved or business-decided domain ambiguities/contradictions in the AKs.
+  Simple typos or drafting mistakes in an existing architecture table that get
+  fixed in place are **not** business clarifications — omit them from
+  `decisions.md`, and omit the `Business clarifications` section entirely when
+  none remain.
 
-Record choices and confirmations in root `decisions.md`. Present the short
+Record only those real decisions in root `decisions.md` using the lean table
+(`ID | Topic & scope | Decision | Alternatives considered | Rationale / trade-off | Status`).
+Do not bloat `decisions.md` with turn-by-turn review transcripts, "Evidence and
+interpretation" essays, or approval-form commentary (approvals belong in
+`state.json` and `versions.md`). Present the short
 overview and open topics in the user's language, using the question tool where
 an actual choice is needed, then **stop**. No final HTML, feature architecture
 diagram or `v1/` may be created at this stage. Source diagrams are inputs, not
@@ -216,7 +232,11 @@ number. Do not edit state or overwrite the draft to bypass renewed approval.
 Ready versions stay immutable by default. If the user **explicitly requests
 correcting the current version in place without a new version**, and the
 approved assessment, sources and decisions are unchanged, use
-`correct <KEY> --note '<actual authorization>'` before editing its outputs.
+`correct <KEY> --note '<actual authorization>'` before editing its outputs
+(pass `--update-decisions` as well only when the user explicitly requests
+curating/updating `decisions.md` in the current version while keeping sources
+and `assessment.md` unchanged, and keep root `decisions.md` synchronized with
+`v<N>/decisions.md`).
 Do not treat "continue", a routine update request or a recommendation as this
 authorization.
 
