@@ -1,0 +1,116 @@
+{
+  "source_sha256": "7c5a4aa39b884f2fb3e5fd64b187ec4619536729ec1a8e6894083c992e20c807",
+  "changed_events": {
+    "PreziusApplicationAcceptedEvent": {
+      "versions_in_approved_scope": [
+        "1.3.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-audit-service",
+        "prezius-billing-service",
+        "prezius-input-service"
+      ]
+    },
+    "PreziusApplicationCreatedEvent": {
+      "versions_in_approved_scope": [
+        "1.4.0",
+        "1.5.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-input-service"
+      ]
+    },
+    "PreziusApplicationDeletedEvent": {
+      "versions_in_approved_scope": [
+        "1.1.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-input-service"
+      ]
+    },
+    "PreziusApplicationDocumentsRejectedEvent": {
+      "versions_in_approved_scope": [
+        "1.3.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-input-service"
+      ]
+    },
+    "PreziusApplicationReadyForApprovalEvent": {
+      "versions_in_approved_scope": [
+        "1.1.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-input-service"
+      ]
+    },
+    "PreziusApplicationSubmittedEvent": {
+      "versions_in_approved_scope": [
+        "1.1.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-input-service"
+      ]
+    },
+    "PreziusDraftApplicationRequiredDocumentsChangedEvent": {
+      "versions_in_approved_scope": [
+        "1.1.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-input-service"
+      ]
+    },
+    "PreziusRegistrationCreatedEvent": {
+      "versions_in_approved_scope": [
+        "1.4.0",
+        "1.5.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-order-service"
+      ]
+    },
+    "PreziusRegistrationDocumentOutdatedEvent": {
+      "versions_in_approved_scope": [
+        "1.1.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-document-service"
+      ]
+    },
+    "PreziusRegistrationUpdatedEvent": {
+      "versions_in_approved_scope": [
+        "1.3.0"
+      ],
+      "principal_consumers_shown": [
+        "prezius-order-service",
+        "prezius-document-service",
+        "autorisaziun-permit-service"
+      ]
+    }
+  },
+  "changed_event_count": 10,
+  "pams": {
+    "parent_layer": "1",
+    "bounds": [
+      70.0,
+      1660.0,
+      200.0,
+      90.0
+    ],
+    "prezius_bounds": [
+      20.0,
+      20.0,
+      2260.0,
+      1540.0
+    ],
+    "outside_hierarchy_and_geometric_boundary": true
+  },
+  "generic_canvas_notes_present": false,
+  "approved_business_inputs_changed": false,
+  "version_number": 1,
+  "edge_color_counts": {
+    "#ff9c51": 25,
+    "#518ad6": 5,
+    "#666666": 3
+  }
+}

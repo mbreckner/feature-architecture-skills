@@ -39,14 +39,15 @@ not new deployments.
 | Application, Register, Audit, Billing, Input, Document, Order and Autorisaziun Permit backends | Existing, changed; orange | 2, 4, 5, 7, 8, 10, 11, 12 |
 | Application, Audit, Input and Register UIs | Existing, changed; orange | 3, 6, 9, 15 |
 | Shared common types and PAMS profiles | Existing, changed; orange document symbols | 1, 14 |
-| Application Accepted / ReadyForApproval and Registration Created / Updated events | Existing, changed; orange hexagons | 13 |
+| All seven version-changed Application events and all three version-changed Registration events listed below | Existing, changed; orange hexagons | 13 |
 | Application Approved event | Existing, unchanged; gray hexagon | None |
 | Merged registration UI read interface | New interface on the existing Register backend; blue circle | 4 |
 | Application UI/public reads, Register public read and Input UI interface | Existing, extended; orange circles | Owning backend ID |
 | Audit UI interface | Existing, unchanged; gray circle | None |
 | Feature-flag arrows on Application UI and Order backend only | Magenta release symbols | 16 |
-| Changed contracts, API calls and the application-to-audit browser deeplink | Blue, directed orthogonal connectors | Owning component/event IDs |
-| Existing approval integration and Audit UI read | Black, directed orthogonal connectors | Existing context |
+| Newly added relationships (Register UI to merged UI read, Application-to-Audit deeplink, Order consuming Registration Created/Updated events and calling Register public API) | Blue (`#518ad6`), directed orthogonal connectors | 3, 4, 6, 11, 15 |
+| Existing publisher/consumer relationships updated for new event versions or changed REST APIs | Orange (`#ff9c51`), directed orthogonal connectors | Owning component/event IDs |
+| Existing approval integration and Audit UI read (no new version or API change) | Grey (`#666666`), directed orthogonal connectors | Existing context |
 
 Outlined database glyphs identify existing persistent backends. A new
 AgreementReference in Order does not introduce a new database. Document
@@ -54,11 +55,11 @@ Service has no database glyph. No database ownership is inferred for the
 external Permit component. No services or storage deployments are added or
 deleted.
 
-The drawing deliberately shows only principal integrations. The preserved
-component description remains the complete catalogue of changed event
-versions and secondary consumers. In particular, drawing an existing event
-does not introduce a new event type, and browser deeplinking is not a
-backend-to-backend API call.
+The drawing includes every changed event contract. The preserved component
+description remains the complete catalogue of versions and secondary
+consumers; limiting secondary connections does not justify omitting a
+version-changed event. Drawing an existing event does not introduce a new
+event type, and browser deeplinking is not a backend-to-backend API call.
 
 ## HTML preservation and publication
 
@@ -100,3 +101,62 @@ See [documentation-updates.md](documentation-updates.md) for the exact
 domain, input/configuration, lifecycle, authorization and integration sections
 to update manually. The approved decision snapshot is
 [decisions.md](decisions.md); the root ledger retains the discussion history.
+
+## Explicit in-place correction - 2026-11-25
+
+The user requested moving PAMS profiles outside the Prezius application,
+removing the generic explanatory/color-legend text, and adding the missing
+version-changed events. They then explicitly stated:
+
+> no you cand directly make the changes in v1, no new version needed here
+
+This authorizes correcting **v1 outputs**, not changing the approved AKs,
+assessment, sources or decisions. The previous Ready result is preserved in
+Git commit `20f3f19`, with snapshot SHA-256
+`0ba79181b3a17b499d07497418d3508afdb5a605c82724e2085764a9605e221f`.
+The helper records that prior fingerprint and the user's authorization.
+The untouched automatically opened v2 review was canceled; no v2 is produced.
+
+- PAMS profile marker **14** is retained, but its artifact is outside both the
+  Prezius parent hierarchy and the application's geometric boundary.
+- The entire generic "Principal integrations only" / color-key note is
+  removed, without replacing it with another explanatory canvas annotation.
+- Every changed event in the already-approved row 13 is shown, including the
+  four named omissions and the also-omitted ApplicationCreated and draft
+  required-documents-changed contracts. These are existing scope, not new
+  event types or newly introduced feature behavior.
+- `PreziusRegistrationDocumentOutdatedEvent` is the canonical spelling in the
+  approved source; the user's `PreziusRegistratonDocumentOutdatedEvent`
+  spelling refers to that existing contract.
+- Existing change IDs **1-16**, all business descriptions, role assignments,
+  flag coverage and attachment identity/revision metadata remain unchanged.
+
+### Complete changed-event inventory
+
+Established before correcting the drawing; each entry is an existing,
+changed/orange event with marker **13**.
+
+| Canonical event | Target version in approved scope | Producer | Principal consumer shown |
+|---|---|---|---|
+| PreziusApplicationCreatedEvent | 1.5.0, after mandatory-office 1.4.0 stage | Application | Input |
+| PreziusApplicationSubmittedEvent | 1.1.0 | Application | Input |
+| PreziusApplicationAcceptedEvent | 1.3.0 | Application | Audit, Billing, Input |
+| PreziusApplicationDeletedEvent | 1.1.0 | Application | Input |
+| PreziusApplicationDocumentsRejectedEvent | 1.3.0 | Application | Input |
+| PreziusApplicationReadyForApprovalEvent | 1.1.0 | Application | Input |
+| PreziusDraftApplicationRequiredDocumentsChangedEvent | 1.1.0 | Application | Input |
+| PreziusRegistrationCreatedEvent | 1.5.0, after mandatory-office 1.4.0 stage | Register | Order |
+| PreziusRegistrationUpdatedEvent | 1.3.0 | Register | Order, Document, Autorisaziun Permit |
+| PreziusRegistrationDocumentOutdatedEvent | 1.1.0 | Register | Document |
+
+Application Approved remains unchanged gray context. Final validation checks
+the actual event identifiers and producer/consumer links, not merely the
+presence of marker 13.
+
+## Explicit in-place correction - 2026-11-26
+
+Per user instruction to apply the three-state arrow color rules in `v1`:
+- **Orange (`#ff9c51`)**: 25 existing publishing, consuming and REST-calling arrows updated to new event versions or extended REST APIs.
+- **Blue (`#518ad6`)**: 5 newly introduced relationships (`prezius-register-ui` calling the new merged `GET /ui-api/registrations/{id}` endpoint, `prezius-application-ui` browser deeplink to `prezius-audit-ui`, and `prezius-order-service` newly consuming `PreziusRegistrationCreatedEvent` / `PreziusRegistrationUpdatedEvent` and calling `GET /public-api/registrations/{registrationId}`).
+- **Grey (`#666666`)**: 3 unchanged existing relationships (`prezius-audit-ui` read and `PreziusApplicationApprovedEvent` publish/consume).
+

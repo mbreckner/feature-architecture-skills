@@ -45,3 +45,15 @@ No architecture review question remains open. B3 and B5 are explicitly ignored;
 DFEA-4916 is excluded. Preserve existing manual source comments without adding
 them back as architecture blockers. Actual implementation/production
 readiness was not asserted by this diagram review.
+
+## User-authorized correction of v1
+
+The 2026-11-25 correction is diagram-only: position PAMS profiles outside
+Prezius, remove the generic canvas explanation/color key, and show all ten
+already-specified version-changed event types. Keep architecture markers
+1-16 and the existing component descriptions. No additional domain,
+use-case, event-contract or PAMS-profile change is introduced.
+
+Replace the diagram in the existing architecture cell and synchronize its
+dimensions. Keep the actual captured attachment metadata until publication;
+an in-place local correction does not establish a new Confluence revision.

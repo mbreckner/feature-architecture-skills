@@ -4,10 +4,10 @@
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen",
   "phase": "ready",
   "latest_version": 1,
-  "review_dir": "initial",
+  "review_dir": "v1",
   "approval": {
-    "note": "2026-11-25: user explicitly selected approve-and-generate-v1: Approve the completed assessment and decisions; generate v1 draw.io, rendered PNG and matching documentation. Approval covers D1-D16, source revision 352, confirmed markers 15/16, B1/B2/B4/B6 resolved and B3/B5 explicitly ignored; DFEA-4916 excluded.",
-    "recorded_at": "2026-11-25T16:00:26+01:00",
+    "note": "Explicit output-only correction: User requested in-place v1 arrow color correction: orange (#ff9c51) for changed event-version/REST edges, blue (#518ad6) for new publish/consume/call edges, grey (#666666) for unchanged edges.",
+    "recorded_at": "2026-11-26T09:34:02+01:00",
     "input_sha256": "3f5a176bf8ff3e17ac5580e49cbc5a66bfb823c515052a636d737317b9c1d88d"
   },
   "versions": [
@@ -18,9 +18,27 @@
       "input_sha256": "3f5a176bf8ff3e17ac5580e49cbc5a66bfb823c515052a636d737317b9c1d88d",
       "approval": "2026-11-25: user explicitly selected approve-and-generate-v1: Approve the completed assessment and decisions; generate v1 draw.io, rendered PNG and matching documentation. Approval covers D1-D16, source revision 352, confirmed markers 15/16, B1/B2/B4/B6 resolved and B3/B5 explicitly ignored; DFEA-4916 excluded.",
       "status": "Ready",
-      "snapshot_sha256": "0ba79181b3a17b499d07497418d3508afdb5a605c82724e2085764a9605e221f",
-      "renderer": "Local Google Chrome 156.0.8078.47 with mxGraph 4.2.2, official draw.io Shapes.js/mxArrows.js and flowchart database stencils; source/render hashes and readiness checks in rendering.json.",
-      "visual_review": "Viewed the final freshly rendered 2021x1671 PNG beside the bundled DFEA-3319 reference. Checked the neutral Prezius canvas, separate external Autorisaziun container, eight dashed service boundaries, compact separate backend/UI components, regular readable labels, outlined person/database glyphs, providing-side API circles, filled orthogonal arrows and correct producer/event/consumer directions. Existing changed elements are orange; the new merged Register UI interface is blue. All 16 table IDs match the 22 yellow markers. Release arrows occur only on Application UI and Order backend, per the approved partial coverage. Removed editor folding controls and kept service-header labels clear; automated routing/overlap checks have no warnings. Every required shape and the actual database stencil were registered, with no missing rendered cells or unknown-shape fallback. The PNG source hash matches the latest XML. HTML bounds are the actual mxGraph 1981x1631, not screenshot padding; existing diagram identity/revision 2 and original descriptions/code/status notes are preserved. No Confluence publication or application-code changes."
+      "snapshot_sha256": "803fe3064d658de6df5ef5509b38a07e0a018228f890e308f1420e9bec074696",
+      "renderer": "Local Python + headless Chrome 156.0.8078.47 with mxGraph 4.2.2 and official draw.io stencils",
+      "visual_review": "Updated v1 edge stroke colors in place (25 orange #ff9c51 changed version/API flows, 5 blue #518ad6 new publish/consume/call flows, 3 grey #666666 unchanged flows); geometry, bounds (2261x1831), external PAMS, absence of legend, and all 10 changed event nodes unchanged from prior verified layout.",
+      "corrections": [
+        {
+          "started_at": "2026-11-25T17:56:42+01:00",
+          "authorization": "User explicitly requested: no you cand directly make the changes in v1, no new version needed here. Correct the existing diagram outputs: PAMS profiles outside Prezius, remove the generic explanatory legend, and show the already-approved version-changed events including the four named omissions. Approved requirements and business decisions remain unchanged.",
+          "previous_snapshot_sha256": "0ba79181b3a17b499d07497418d3508afdb5a605c82724e2085764a9605e221f",
+          "status": "Ready",
+          "completed_at": "2026-11-25T18:05:36+01:00",
+          "snapshot_sha256": "7daa0369d5997e1467994a5e3cbad11bcf39829cc40339a3babf5d2a685bdaea"
+        },
+        {
+          "started_at": "2026-11-26T09:34:02+01:00",
+          "authorization": "User requested in-place v1 arrow color correction: orange (#ff9c51) for changed event-version/REST edges, blue (#518ad6) for new publish/consume/call edges, grey (#666666) for unchanged edges.",
+          "previous_snapshot_sha256": "7daa0369d5997e1467994a5e3cbad11bcf39829cc40339a3babf5d2a685bdaea",
+          "status": "Ready",
+          "completed_at": "2026-11-26T13:34:11+01:00",
+          "snapshot_sha256": "803fe3064d658de6df5ef5509b38a07e0a018228f890e308f1420e9bec074696"
+        }
+      ]
     }
   ]
 }
