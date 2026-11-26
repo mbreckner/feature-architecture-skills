@@ -25,6 +25,11 @@ PALETTE = {
 MARKED_FILLS = {"#f9cb9c", "#9fc5e8"}
 MARKER_FILL = "#ffff00"
 CONTAINER_HINT = "dashed=1"
+CONNECTOR_STROKES = {
+    "#666666": "existing/unchanged flow (grey)",
+    "#ff9c51": "changed version/API flow (orange)",
+    "#518ad6": "new publish/consume/call flow (blue)",
+}
 
 errors, warnings = [], []
 
@@ -176,6 +181,12 @@ def main():
                 elif ref not in cells:
                     errors.append(f"edge {cid}: {end} {ref!r} does not exist")
             st = style_map(cell.get("style"))
+            if st.get("shape") == "connector":
+                stroke = st.get("strokeColor", "").lower()
+                if stroke not in CONNECTOR_STROKES:
+                    warnings.append(
+                        f"edge {cid}: connector strokeColor {stroke!r} is not part "
+                        "of the DaziT arrow color map (#666666, #ff9c51, #518ad6)")
             if st.get("endArrow", "none") == "none" and \
                st.get("startArrow", "none") == "none" and \
                st.get("dashed") != "1":

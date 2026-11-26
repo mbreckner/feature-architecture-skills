@@ -150,14 +150,18 @@ topology, integration pattern or release strategy.
 
 ## Color code map
 
-| Meaning | Fill | Notes |
-|---|---|---|
-| Existing / unchanged | `#e2e2e2` (component), `#d9d9d9` (external system / external container) | stroke `#333333` |
-| Changed by this feature | `#f9cb9c` | stroke `#333333` |
-| New in this feature | `#9fc5e8` | stroke `#333333` |
-| Deleted | red cross `#cc0000` over the element | see style below |
-| Change number marker | `#ffff00` ellipse, stroke `#000000` | |
-| Release / feature flag | `#ff00ff` arrow, white label | |
+| Element / arrow | New (`blue`) | Changed (`orange`) | Existing / unchanged (`grey`) |
+|---|---|---|---|
+| Microservice (backend / UI) | `fillColor=#9fc5e8`, stroke `#333333` | `fillColor=#f9cb9c`, stroke `#333333` | `fillColor=#e2e2e2`, stroke `#333333` |
+| Kafka event / command (hexagon) | `fillColor=#9fc5e8`, stroke `#333333` | `fillColor=#f9cb9c` (new schema version), stroke `#333333` | `fillColor=#e2e2e2` (no new version), stroke `#333333` |
+| Synchronous REST API (circle) | `fillColor=#9fc5e8` (new endpoint), stroke `#333333` | `fillColor=#f9cb9c` (changed endpoint), stroke `#333333` | `fillColor=#e2e2e2` (unchanged endpoint), stroke `#333333` |
+| Publishing / consuming / REST arrow | `strokeColor=#518ad6` (service newly publishes/consumes an existing or new event, newly calls a REST API, or adds a new link) | `strokeColor=#ff9c51` (existing publisher/consumer updated to a new event version, or existing caller updated to a changed REST API) | `strokeColor=#666666` (existing relationship with no new event version or REST API change) |
+
+Other fixed colors:
+- Application canvas / external system container: `fillColor=#d9d9d9` (neutral structural background, not a lifecycle state)
+- Deleted element: red cross `fillColor=#cc0000`, `strokeColor=#cc0000`
+- Change number marker: `fillColor=#ffff00` ellipse, `strokeColor=#000000`
+- Release / feature flag: `fillColor=#ff00ff` arrow, white label (`fontColor=#ffffff`)
 
 For the default visual format, use `#d9d9d9` for the neutral application
 canvas and foreign-system containers, with transparent (`fillColor=none`)
@@ -202,20 +206,20 @@ Dedicated database / S3 storage (large labeled cylinder; state-colored):
 shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=9;shadow=0;strokeWidth=2;fillColor=#9fc5e8;strokeColor=#333333;opacity=100.0;html=1;verticalAlign=middle;align=center;whiteSpace=wrap;fontStyle=1;fontSize=12;
 ```
 
-Event / Kafka domain event (hexagon, label = event name):
+Event / Kafka domain event (hexagon, label = event name; `fillColor=#9fc5e8` new, `#f9cb9c` new version, `#e2e2e2` unchanged):
 ```
-shape=hexagon;perimeter=hexagonPerimeter2;shadow=0;strokeWidth=2;fillColor=#d9d9d9;strokeColor=#333333;opacity=100.0;html=1;nl2Br=0;verticalAlign=middle;align=center;whiteSpace=wrap;size=0.135;fontSize=11;
+shape=hexagon;perimeter=hexagonPerimeter2;shadow=0;strokeWidth=2;fillColor=#e2e2e2;strokeColor=#333333;opacity=100.0;html=1;nl2Br=0;verticalAlign=middle;align=center;whiteSpace=wrap;size=0.135;fontSize=11;
 ```
 
 Command (Kafka command, e.g. `ExampleActionCommand`) — same
 hexagon shape as an event, colored with the state of the *owning* system.
 On the receiving side draw the async-command receiver symbol (rhombus):
 ```
-shape=rhombus;perimeter=rhombusPerimeter;shadow=0;strokeWidth=2;fillColor=#d9d9d9;strokeColor=#333333;opacity=100.0;resizable=0;
+shape=rhombus;perimeter=rhombusPerimeter;shadow=0;strokeWidth=2;fillColor=#e2e2e2;strokeColor=#333333;opacity=100.0;resizable=0;
 ```
 
 Synchronous REST/HTTPS interface endpoint (small circle on the providing
-side, per DoR `Anwendung Symbole`):
+side, per DoR `Anwendung Symbole`; `fillColor=#9fc5e8` new, `#f9cb9c` changed, `#e2e2e2` unchanged):
 ```
 shape=ellipse;perimeter=ellipsePerimeter;shadow=0;strokeWidth=2;fillColor=#9fc5e8;strokeColor=#333333;opacity=100.0;resizable=0;
 ```
@@ -265,13 +269,22 @@ shape=ellipse;perimeter=ellipsePerimeter;shadow=0;strokeWidth=2;fillColor=none;s
 
 ## Edge catalog
 
-Existing / unchanged flow (black):
+Existing / unchanged integration flow (grey) — use when an existing publisher,
+consumer or REST caller continues without a new event version or API change:
 ```
-edgeStyle=orthogonalEdgeStyle;shape=connector;curved=0;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;endArrow=classic;endFill=1;endSize=6;exitX=..;exitY=..;entryX=..;entryY=..;fontSize=11;
+edgeStyle=orthogonalEdgeStyle;shape=connector;curved=0;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;endArrow=classic;endFill=1;endSize=6;exitX=..;exitY=..;entryX=..;entryY=..;fontSize=11;
 ```
 
-New / changed integration flow (blue) — use this for every relationship that
-the feature introduces or changes, both for publishing and for consuming:
+Changed integration flow (orange) — use when an existing publisher or consumer
+has to be changed to a new event version, or an existing caller adapts to a
+changed REST API:
+```
+edgeStyle=orthogonalEdgeStyle;shape=connector;curved=0;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ff9c51;strokeWidth=2;endArrow=classic;endFill=1;endSize=6;exitX=..;exitY=..;entryX=..;entryY=..;fontSize=11;
+```
+
+New integration flow (blue) — use when a service publishes or consumes an
+existing or new Kafka event for the first time, calls a REST API for the first
+time, or introduces a new cross-component link:
 ```
 edgeStyle=orthogonalEdgeStyle;shape=connector;curved=0;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#518ad6;strokeWidth=2;endArrow=classic;endFill=1;endSize=6;exitX=..;exitY=..;entryX=..;entryY=..;fontSize=11;
 ```
@@ -420,7 +433,8 @@ python3 scripts/check_markers.py path/to/FEATURE-architecture.drawio path/to/FEA
       shown explicitly, with its canonical identifier and correct producer.
 - [ ] Every non-gray element carries a yellow marker with a table counterpart.
 - [ ] Rounded orthogonal connectors and filled classic arrowheads;
-      new/changed relationships `#518ad6`, unchanged ones black.
+      new relationships `#518ad6` (blue), changed version/API relationships
+      `#ff9c51` (orange), unchanged ones `#666666` (grey).
 - [ ] Edge directions correct; no unintended bidirectional arrows.
 - [ ] Compact magenta release markers on the actual interpreting components;
       UI-only flags on UI boxes, with full names/coverage in the Release row.
