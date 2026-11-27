@@ -29,7 +29,8 @@ destination can be passed for another installation or a test:
 ./copy-to-copilot.py /path/to/copilot-home
 ```
 
-The script copies all skill files and both agents, including reference assets
+The script copies all skill files and all agents (including the Haiku-based
+`feature-source-collector` for mechanical source capture), reference assets
 and validators. It overwrites matching files, refuses symlink destinations and
 leaves unrelated installed files intact. It does not copy `feature-work`, user
 settings, credentials or session data. An installed `workspace-root` pointer

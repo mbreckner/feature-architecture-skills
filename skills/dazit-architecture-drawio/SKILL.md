@@ -411,6 +411,9 @@ python3 scripts/check_markers.py path/to/FEATURE-architecture.drawio path/to/FEA
   not the screenshot's padding. Preserve the real attachment revision.
 - If visual rendering remains blocked after trying available methods, say so
   plainly; do not claim the diagram was visually verified.
+- Within `feature-architecture-workflow`, validator and render runs may be
+  delegated to `feature-source-collector`; the coordinator must still view the
+  rendered PNG itself and fix any findings.
 
 ## Final checklist
 

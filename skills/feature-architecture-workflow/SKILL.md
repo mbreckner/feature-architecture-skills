@@ -7,7 +7,8 @@ description: "Creates and iterates Prezius DFEA feature architecture in the prez
 
 Use this skill for a feature-page URL, additional feature descriptions, a
 request to continue an architecture discussion, or changed AKs requiring a new
-version. This is the coordinator; do not run a multi-agent workflow by default.
+version. This is the coordinator: it owns analysis, decisions and artifacts,
+and delegates only mechanical work (see **Delegation** below).
 
 ## Repository and language
 
@@ -57,6 +58,27 @@ their separate context. Supply current snapshots, baseline and unresolved
 decisions. They are read-only support, not decision makers or parallel owners
 of the feature folder.
 
+## Delegation
+
+To save tokens, delegate mechanical work to the `feature-source-collector`
+agent and pass `model: claude-haiku-5.5` explicitly in the task call:
+
+- fetching and saving the feature page, the linked pages the coordinator
+  selected, and their attachments/diagrams verbatim into `sources/`;
+- updating `sources/manifest.json` entries;
+- recording repository baselines (commit, branch, dirty state);
+- running the HTML/draw.io/marker validators and the local PNG render.
+
+Give it the absolute target directory, the exact URLs/page IDs or commands,
+and the expected report. Independent fetches may run as parallel collectors.
+
+The coordinator (main model) keeps everything requiring judgment: choosing
+relevant links, reading the saved sources itself, AK extraction, code reading,
+assessment, decisions and business questions, writing HTML/draw.io/markdown
+artifacts, fixing validator findings, viewing the rendered PNG, `approve`,
+`ready`, `correct` and commits. Never rely on a collector summary for AK
+content; read the saved files. Verify the manifest before approval.
+
 ## 1. Intake and extraction
 
 1. Fetch the supplied page, identify the DFEA key from its title/content and
@@ -70,14 +92,17 @@ of the feature folder.
    Confluence tools before use; use the page-with-attachments download tool
    with the review's `sources/` directory. Preserve source filenames or record
    their original-to-local mapping. Do not silently drop unsupported diagrams.
+   Delegate the download to `feature-source-collector`.
 4. Fetch necessary linked use-case, domain, state, configuration, UI and
    dependency pages and their relevant diagrams. Follow only relevant links,
    not the whole Confluence space. Reuse unchanged snapshots; refresh them
-   when the user supplies changed AKs or a newer page revision.
+   when the user supplies changed AKs or a newer page revision. The
+   coordinator selects the links; `feature-source-collector` fetches them.
 5. Save supplementary user descriptions in `sources/additional-context.md`,
    with date and whether they clarify or override an AK. Conflicts need a
    recorded decision, not silent precedence.
-6. Maintain `sources/manifest.json` with:
+6. Maintain `sources/manifest.json` (entries and repository baselines may be
+   written by `feature-source-collector`; the coordinator verifies them) with:
    - `feature_url`, `captured_at`, and `status`: `pending`, `complete` or `partial`;
    - pages: URL, page ID, revision when available, local filename;
    - attachments/diagrams: name, MIME type, local file, actual revision/status;
@@ -186,7 +211,9 @@ replace only the architecture cell.
 
 Run the existing HTML, draw.io and marker checks; fix errors and warnings.
 Render the latest XML with a real local draw.io/mxGraph renderer and **view**
-the result against the bundled visual reference. Check routing, labels,
+the result against the bundled visual reference. Validator and render runs may
+be delegated to `feature-source-collector`; fixing findings and the visual
+review stay with the coordinator. Check routing, labels,
 backend/UI separation, colors, glyphs and release markers. Regenerate the PNG
 after every source/layout edit and synchronize HTML macro dimensions.
 

@@ -21,10 +21,12 @@ switch branches or commit changes in those repositories.
    Distinguish requirements from an already published architecture proposal.
 2. Read relevant use-case, input/configuration, domain-model, status, billing,
    UI-text and authorization pages. Use real discovered links, not guessed
-   page URLs. Save necessary evidence and diagrams through the coordinator.
+   page URLs. Save necessary evidence and diagrams through the coordinator,
+   which delegates the fetching to `feature-source-collector`.
 3. Inspect only the relevant code and configuration. Record repository paths,
    commit IDs, dirty-worktree status and the baseline actually inspected in the
-   source manifest. A current checkout is not automatically the latest master.
+   source manifest (recording may be delegated to `feature-source-collector`;
+   reading and interpreting the code stays with the coordinator). A current checkout is not automatically the latest master.
    If a newer baseline is necessary, ask rather than altering a checkout.
 4. Separate implemented behavior, documented/planned prerequisite changes and
    the additional scope of this feature. Stored agent/domain knowledge is a

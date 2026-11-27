@@ -274,6 +274,9 @@ If there are no unresolved architecture questions, state that explicitly.
 python3 scripts/validate_confluence_html.py path/to/FEATURE-architecture.html
 ```
 
+Within `feature-architecture-workflow`, validator runs may be delegated to
+`feature-source-collector`; the coordinator fixes the findings.
+
 Checks XHTML well-formedness with the Confluence namespaces bound, the
 fragment shape, macro parameters, unique `ac:macro-id`s, CDATA sanity, table
 the four-column component table, English FF values and unescaped ampersands.
