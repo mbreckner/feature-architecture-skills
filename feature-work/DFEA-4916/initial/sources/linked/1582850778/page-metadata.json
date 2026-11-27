@@ -1,0 +1,26 @@
+{
+  "id": "1582850778",
+  "title": "audit-scs Use Cases",
+  "version": {
+    "number": 1,
+    "when": "2026-06-19T16:11:10.492+02:00"
+  },
+  "children": [
+    {
+      "id": "1608780321",
+      "title": "AuditCase Lifecycle"
+    },
+    {
+      "id": "1582851146",
+      "title": "Audit UI"
+    },
+    {
+      "id": "2022390987",
+      "title": "Authorization for endpoints"
+    },
+    {
+      "id": "1621975349",
+      "title": "Other audit use cases"
+    }
+  ]
+}

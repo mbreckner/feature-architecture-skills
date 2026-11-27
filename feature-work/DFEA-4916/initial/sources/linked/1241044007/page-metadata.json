@@ -1,0 +1,50 @@
+{
+  "id": "1241044007",
+  "title": "Invoicing & Payment",
+  "version": {
+    "number": 1,
+    "when": "2025-11-20T11:01:04.207+01:00"
+  },
+  "children": [
+    {
+      "id": "1241046048",
+      "title": "Cancel expired invocies"
+    },
+    {
+      "id": "1245098089",
+      "title": "Cancel one invoice"
+    },
+    {
+      "id": "1859386487",
+      "title": "Correct manual invoice"
+    },
+    {
+      "id": "1865368644",
+      "title": "Delete Order Invoice Item"
+    },
+    {
+      "id": "805235817",
+      "title": "Finish Invoicing"
+    },
+    {
+      "id": "1859372562",
+      "title": "Flow - Correction (Full & Partly)"
+    },
+    {
+      "id": "805236174",
+      "title": "Link external invoice"
+    },
+    {
+      "id": "805236237",
+      "title": "Link external invoice document"
+    },
+    {
+      "id": "1241034654",
+      "title": "Mark invoice as paid"
+    },
+    {
+      "id": "1241043993",
+      "title": "Send payment reminder"
+    }
+  ]
+}
