@@ -26,4 +26,5 @@ Status: 2026-11-27. Draft rows #1-#9 approved (`initial/draft-rows.md`); v1 (dia
 ## Skill updates done (2026-11-27)
 
 - `~/.copilot/skills/dazit-feature-architecture-html/references/description-style.md`: section "Row conventions agreed in the DFEA-4916 review" (DFEA-4758 style, omit no-change items, no code-level names, no prerequisite repetition, roles instead of profiles, Kafka migration with compatibilityMode and `1.x` wildcards, Release row content, manual Confluence TODOs, `7a`/`7b` split).
+- `~/.copilot/skills/create-feature-architecture/SKILL.md`: reference to the new row conventions and row-by-row review.
 - `~/.copilot/skills/feature-architecture-workflow/SKILL.md`: section 3, "Row-by-row draft table review" (full row text and "what changed" inside the question form, verify in code/registries first, persist approved rows in `initial/draft-rows.md`, re-approval of changed rows).
