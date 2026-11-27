@@ -1,0 +1,29 @@
+# DFEA-4916 - TODOs and open points
+
+Status: 2026-11-27. Draft rows #1-#9 approved (`initial/draft-rows.md`); v1 (diagram + HTML) not yet created.
+
+## Before v1
+
+| # | TODO | Owner | Reference |
+|---|---|---|---|
+| T1 | DFEA-4758 #7a: set the invoice office from `controlOffice` of `PreziusApplicationAcceptedEvent` v1.4.0 instead of hardcoded BAZG (field already in event, not used by billing yet) | Architect (DFEA-4758) | B9, #3 B |
+| T2 | `PreziusInvoiceCreatedEvent` has no `billableReferences`/`billableKind` today; new version required (FORWARD, producer first) - prerequisite for #1 A and #5 F | Implementation | #8 C |
+| T3 | `DFEA_4758_AGREEMENTS` currently does not gate manual audits; audit-ui must interpret it for #6 A (#6 FF = Yes) | Implementation | #6 A, #9 |
+| T4 | Update Confluence page "ResolveInfoBannerUseCase" (new banner keys INVOICE_DRAFT / INVOICE_SENT / INVOICE_PAID) | User (manual) | #5 G |
+| T5 | Approve assessment and request v1 (diagram + HTML) | User | workflow step 3 |
+
+## Open business questions
+
+| ID | Question | Waiting for | Affects |
+|---|---|---|---|
+| B1 | AK4.1 / 4.1.A / 4.7 ("Meine Vereinbarungen", detail actions): move to DFEA-4758? | BA | register-ui scope |
+| B2 | AK4.10 (agreement valid EMK-wide for order eligibility): meaning / move to DFEA-4758? | BA | order scope |
+| B3 | AK5.6: no document check for application audits reverts DFEA-4727 logic; should "Dokumente verwalten" show application documents? Agreement audit form URLs (DE/FR/IT/EN) missing | BA / EMK | #5 E, #6, #7b |
+| B5 | AK6.2: where are draft positions edited and released (no Figma) | BA / UX | #4 B |
+| B17 | AK6.2: may the prefilled default fee be changed/removed, or only additional positions added? (`registrationCosts` vs prefilled `ManualBillingPosition`) | BA (comment on feature page) | #3 A/B |
+| - | AK6.3: status INVOICE_REFUNDED to be changed to INVOICE_CANCELED | BA (comment on feature page) | #3 A |
+
+## Skill updates done (2026-11-27)
+
+- `~/.copilot/skills/dazit-feature-architecture-html/references/description-style.md`: section "Row conventions agreed in the DFEA-4916 review" (DFEA-4758 style, omit no-change items, no code-level names, no prerequisite repetition, roles instead of profiles, Kafka migration with compatibilityMode and `1.x` wildcards, Release row content, manual Confluence TODOs, `7a`/`7b` split).
+- `~/.copilot/skills/feature-architecture-workflow/SKILL.md`: section 3, "Row-by-row draft table review" (full row text and "what changed" inside the question form, verify in code/registries first, persist approved rows in `initial/draft-rows.md`, re-approval of changed rows).
