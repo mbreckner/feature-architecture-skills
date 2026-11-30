@@ -1,0 +1,63 @@
+{
+  "id": "1397227486",
+  "type": "page",
+  "status": "current",
+  "title": "DFEA-4506 EMK - Marken / Bewilligungen – Publikation eSHAB",
+  "version": {
+    "by": {
+      "type": "known",
+      "username": "x60042479",
+      "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+      "profilePicture": {
+        "path": "/images/icons/profilepics/default.svg",
+        "width": 48,
+        "height": 48,
+        "isDefault": true
+      },
+      "displayName": "Terörde Frederic BAZG",
+      "_links": {
+        "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+      },
+      "_expandable": {
+        "status": ""
+      }
+    },
+    "when": "2026-11-27T15:55:52.867+01:00",
+    "message": "",
+    "number": 50,
+    "minorEdit": false,
+    "hidden": false,
+    "_links": {
+      "self": "https://confluence.bit.admin.ch/rest/experimental/content/1397227486/version/50"
+    },
+    "_expandable": {
+      "content": "/rest/api/content/1397227486"
+    }
+  },
+  "position": 26,
+  "extensions": {
+    "position": 26
+  },
+  "_links": {
+    "webui": "/spaces/EMK/pages/1397227486/DFEA-4506+EMK+-+Marken+Bewilligungen+%E2%80%93+Publikation+eSHAB",
+    "edit": "/pages/resumedraft.action?draftId=1397227486",
+    "tinyui": "/x/3v9HUw",
+    "collection": "/rest/api/content",
+    "base": "https://confluence.bit.admin.ch",
+    "context": "",
+    "self": "https://confluence.bit.admin.ch/rest/api/content/1397227486"
+  },
+  "_expandable": {
+    "container": "/rest/api/space/EMK",
+    "metadata": "",
+    "operations": "",
+    "children": "/rest/api/content/1397227486/child",
+    "restrictions": "/rest/api/content/1397227486/restriction/byOperation",
+    "history": "/rest/api/content/1397227486/history",
+    "ancestors": "",
+    "body": "",
+    "descendants": "/rest/api/content/1397227486/descendant",
+    "space": "/rest/api/space/EMK",
+    "relevantViewRestrictions": "/rest/api/content/1397227486/restriction/relevantViewRestrictions"
+  }
+}

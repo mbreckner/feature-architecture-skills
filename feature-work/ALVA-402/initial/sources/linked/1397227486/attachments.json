@@ -1,0 +1,220 @@
+{
+  "results": [
+    {
+      "id": "1819562592",
+      "type": "attachment",
+      "status": "current",
+      "title": "DFEA-4506-arch.png",
+      "position": -1,
+      "metadata": {
+        "comment": "DFEA-4506-arch exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1819562592/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 163783,
+        "comment": "DFEA-4506-arch exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/1397227486/DFEA-4506-arch.png?version=6&modificationDate=1792483279654&api=v2",
+        "thumbnail": "/download/thumbnails/1397227486/DFEA-4506-arch.png?api=v2",
+        "webui": "/spaces/EMK/pages/1397227486/DFEA-4506+EMK+-+Marken+Bewilligungen+%E2%80%93+Publikation+eSHAB?preview=%2F1397227486%2F1819562592%2FDFEA-4506-arch.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1819562592"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1397227486",
+        "operations": "",
+        "children": "/rest/api/content/1819562592/child",
+        "restrictions": "/rest/api/content/1819562592/restriction/byOperation",
+        "history": "/rest/api/content/1819562592/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1819562592/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1819562592/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1819562591",
+      "type": "attachment",
+      "status": "current",
+      "title": "DFEA-4506-arch",
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io diagram",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1819562591/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 14808,
+        "comment": "draw.io diagram"
+      },
+      "_links": {
+        "download": "/download/attachments/1397227486/DFEA-4506-arch?version=6&modificationDate=1792483279617&api=v2",
+        "webui": "/spaces/EMK/pages/1397227486/DFEA-4506+EMK+-+Marken+Bewilligungen+%E2%80%93+Publikation+eSHAB?preview=%2F1397227486%2F1819562591%2FDFEA-4506-arch",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1819562591"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1397227486",
+        "operations": "",
+        "children": "/rest/api/content/1819562591/child",
+        "restrictions": "/rest/api/content/1819562591/restriction/byOperation",
+        "history": "/rest/api/content/1819562591/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1819562591/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1819562591/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1833975206",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-10-7_13-34-58.png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1833975206/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 76153,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1397227486/image-2026-10-7_13-34-58.png?version=1&modificationDate=1791372899045&api=v2",
+        "thumbnail": "/download/thumbnails/1397227486/image-2026-10-7_13-34-58.png?api=v2",
+        "webui": "/spaces/EMK/pages/1397227486/DFEA-4506+EMK+-+Marken+Bewilligungen+%E2%80%93+Publikation+eSHAB?preview=%2F1397227486%2F1833975206%2Fimage-2026-10-7_13-34-58.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1833975206"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1397227486",
+        "operations": "",
+        "children": "/rest/api/content/1833975206/child",
+        "restrictions": "/rest/api/content/1833975206/restriction/byOperation",
+        "history": "/rest/api/content/1833975206/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1833975206/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1833975206/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1604457380",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-6-29_13-44-55.png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1604457380/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 178740,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1397227486/image-2026-6-29_13-44-55.png?version=1&modificationDate=1782733495590&api=v2",
+        "thumbnail": "/download/thumbnails/1397227486/image-2026-6-29_13-44-55.png?api=v2",
+        "webui": "/spaces/EMK/pages/1397227486/DFEA-4506+EMK+-+Marken+Bewilligungen+%E2%80%93+Publikation+eSHAB?preview=%2F1397227486%2F1604457380%2Fimage-2026-6-29_13-44-55.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1604457380"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1397227486",
+        "operations": "",
+        "children": "/rest/api/content/1604457380/child",
+        "restrictions": "/rest/api/content/1604457380/restriction/byOperation",
+        "history": "/rest/api/content/1604457380/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1604457380/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1604457380/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 10,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/1397227486/child/attachment",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

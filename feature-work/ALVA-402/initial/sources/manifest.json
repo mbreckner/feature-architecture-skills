@@ -1,0 +1,103 @@
+{
+  "feature_url": "https://jira.bit.admin.ch/browse/ALVA-402",
+  "captured_at": "2026-11-30T12:46:43+01:00",
+  "status": "complete",
+  "pages": [
+    {
+      "page_id": "1397227486",
+      "url": "https://confluence.bit.admin.ch/pages/viewpage.action?pageId=1397227486",
+      "title": "DFEA-4506 EMK - Marken / Bewilligungen – Publikation eSHAB",
+      "revision": 50,
+      "local_filename": "linked/1397227486/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "679357136",
+      "url": "https://confluence.bit.admin.ch/pages/viewpage.action?pageId=679357136",
+      "title": "DFEA-3317 EMK - Marken / Bewilligungen – Zertifikate",
+      "revision": 60,
+      "local_filename": "linked/679357136/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "679357180",
+      "url": "https://confluence.bit.admin.ch/pages/viewpage.action?pageId=679357180",
+      "title": "DFEA-3318 EMK - Marken / Bewilligungen – Begleitdokumente Registrierung",
+      "revision": 179,
+      "local_filename": "linked/679357180/page.html",
+      "status": "captured"
+    }
+  ],
+  "tickets": [
+    {
+      "key": "ALVA-402",
+      "url": "https://jira.bit.admin.ch/browse/ALVA-402",
+      "updated": "2026-11-30T12:38:19.235+0100",
+      "local_filename": "ticket/ALVA-402.json",
+      "status": "captured"
+    }
+  ],
+  "attachments": [],
+  "repositories": [
+    {
+      "repo": "prezius-register-scs",
+      "path": "/home/markusbreckner/development/projects/prezius-register-scs",
+      "branch": "master",
+      "commit": "36bd3eb3",
+      "origin_master": "36bd3eb3",
+      "dirty": "2 untracked package-lock.json files (not relevant)",
+      "baseline": "local clone, not pulled"
+    },
+    {
+      "repo": "prezius-document-service",
+      "path": "GitHub BAZG-Prezius/prezius-document-service (read via gh api)",
+      "branch": "master",
+      "commit": "70979d5f",
+      "dirty": null,
+      "baseline": "local clone is stale (Bitbucket remote, 4f564e1 2026-07-29); GitHub master read-only via API"
+    },
+    {
+      "repo": "prezius-application-scs",
+      "path": "/home/markusbreckner/development/projects/prezius-application-scs",
+      "branch": "master",
+      "commit": "a6fa5390",
+      "dirty": "clean",
+      "baseline": "local clone, not pulled"
+    },
+    {
+      "repo": "prezius-common",
+      "path": "/home/markusbreckner/development/projects/prezius-common",
+      "branch": "master",
+      "commit": "bb465e6",
+      "dirty": "clean",
+      "baseline": "local clone, not pulled"
+    },
+    {
+      "repo": "dazit-message-type-registry",
+      "path": "GitHub BAZG-System/dazit-message-type-registry (read via gh api)",
+      "branch": "master",
+      "commit": "f80b24a5 (last commit touching preziuspublishregistrationcommand)",
+      "dirty": null,
+      "baseline": "PreziusPublishRegistrationCommand v1.0.0, PreziusRegistrationUpdatedEvent v1.2.1"
+    }
+  ],
+  "additional_context": [
+    {
+      "file": "additional-context.md",
+      "date": "2026-11-30",
+      "type": "clarifies"
+    }
+  ],
+  "missing_resources": [
+    {
+      "resource": "Attachments/diagrams of linked pages 1397227486, 679357136, 679357180",
+      "reason": "not downloaded (lists only); text content sufficient",
+      "impact": "non-blocking"
+    },
+    {
+      "resource": "Datahub swagger (datahub-ref ingress)",
+      "reason": "internal REF ingress, schema taken from ticket and existing register-scs REST DTOs",
+      "impact": "non-blocking"
+    }
+  ]
+}

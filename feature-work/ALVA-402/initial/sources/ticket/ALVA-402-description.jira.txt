@@ -1,0 +1,64 @@
+h2. *What to do*
+h2. *Fachliche Beschreibung*
+h3. *IST:*
+ # Adresse bzw. Angaben vom GP ändern (in DB oder über Datahub bzw. Connex selfcare)
+ # Aktive Verantwortlichkeitsmarke des GP öffnen.
+ # last_generated_at in register-Tabelle wird nicht aktualisiert und dementsprechend wird auch die Eintragungsbescheinigung nicht aktualisiert.
+
+h3. *SOLL:*
+
++*FALL A* - Änderungen der Angaben im Datahub eines GP bei einem aktiven GP+
+
+Event aus Datahub bzw. Connex wird berücksichtigt: DatahubBusinesspartnerUpdatedEvent
+
++Wenn+ eine Datenänderung im Datahub Attributenschema der{color:#ff8b00} folgenden Natur {color}
+
+{{"{color:#ff8b00}businessPartnerType{color}": "1",
+    "{color:#ff8b00}person{color}": {
+      "{color:#ff8b00}firstName{color}": "Max",
+      "{color:#ff8b00}lastName{color}": "Muster"
+    },    }}
+
+{{"company": {
+      "{color:#ff8b00}name{color}": "Mustermann AG und Söhne",
+      "{color:#ff8b00}companyIds{color}": [
+        {
+          "{color:#ff8b00}id{color}": "string",
+          "{color:#ff8b00}type{color}": "string",
+          "validFrom": "2026-11-25",
+          "validTo": "2026-11-25"
+        }
+      ],
+      "{color:#ff8b00}legalForm{color}": "AKTIENGESELLSCHAFT"  
+    },
+    "{color:#ff8b00}address{color}": {
+      "{color:#ff8b00}street{color}": "Hubelstrasse",
+      "{color:#ff8b00}number{color}": "20",
+      "{color:#ff8b00}zipCode{color}": "3072",
+      "{color:#ff8b00}city{color}": "Ostermundigen",
+      {color:#172b4d}"region":{color} "BE",         
+      "{color:#ff8b00}country{color}": "CH",}}
+
+Source: [https://datahub-ref.ingress.nivel.bazg.admin.ch/datahub-businesspartner/swagger-ui/index.html#/business-partner-v-4-search-controller/getBusinessPartnerByIds_1] 
+
+stattfindet +dann+
+ * eine *externe Benachrichtigung* wird +für alle Marken und Bewilligung+ des GP an den betroffenen GP adressiert
+mit Text:
+*D:* "Ihre Angaben wurden in Prezius angepasst."{color:#0747a6} + Deeplink auf register-ui mit GeschäftID{color}
+*F:* "Vos données ont été modifiées dans Prezius." {color:#0747a6}+ Deeplink auf register-ui mit GeschäftID{color}
+*E:* "Your data have been modified in Prezius" {color:#0747a6}+ Deeplink auf register-ui mit GeschäftID{color}
+*I:* "I vostri dati sono stati modificati in Prezius." {color:#0747a6}+ Deeplink auf register-ui mit GeschäftID{color}
+
+ * Eine *Bescheinigung* gemäss DFEA-3317 wird erzeugt und über Chartera Output zur Verfügung gestellt
+Fall: Änderung + Datum der Änderung
+
+ * Das *Infoblatt* von prezius-register (Export für Publikum) soll in Chartera Output aktualisiert 
+
+ * Die *Daten in History* von prezius-register werden in prezius-register-scs und -ui ergänzt
+Fall: Änderung + Datum der Änderung + Information über die jeweiligen Änderung (z.B. "Adressenänderung")
+
+ * Die entsprechende *Publikation* gemäss DFEA-4506 in eshab wird erzeugt
+
+ *  
+
++{*}Hinweis: Mit Marta klären ob das im Scope ist da es im Feature nicht definiert wurde, aber für Prezius 3.0 benötigt wird.{*}

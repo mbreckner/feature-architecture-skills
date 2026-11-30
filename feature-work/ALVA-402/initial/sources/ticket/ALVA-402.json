@@ -1,0 +1,416 @@
+{
+  "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+  "id": "1892267",
+  "self": "https://jira.bit.admin.ch/rest/api/2/issue/1892267",
+  "key": "ALVA-402",
+  "fields": {
+    "customfield_23700": "{}",
+    "customfield_15000": null,
+    "customfield_17421": null,
+    "customfield_15001": null,
+    "customfield_15400": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/14102",
+      "value": "Manual",
+      "id": "14102",
+      "disabled": false
+    },
+    "customfield_15004": null,
+    "customfield_15005": null,
+    "customfield_15002": null,
+    "customfield_15003": null,
+    "fixVersions": [],
+    "resolution": null,
+    "customfield_16338": "",
+    "customfield_13501": null,
+    "customfield_10500": null,
+    "customfield_20308": null,
+    "lastViewed": "2026-11-30T12:38:19.329+0100",
+    "customfield_15510": null,
+    "customfield_14300": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/13100",
+      "value": "Sachmittel",
+      "id": "13100",
+      "disabled": false
+    },
+    "customfield_12400": null,
+    "priority": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/priority/3",
+      "iconUrl": "https://jira.bit.admin.ch/images/icons/priorities/major.svg",
+      "name": "Major",
+      "id": "3"
+    },
+    "labels": [],
+    "customfield_11700": null,
+    "customfield_12513": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/11541",
+      "value": "Jungfrau",
+      "id": "11541",
+      "disabled": false
+    },
+    "customfield_13605": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/13500",
+      "value": "0%",
+      "id": "13500",
+      "disabled": false
+    },
+    "customfield_15505": null,
+    "customfield_16716": null,
+    "timeestimate": null,
+    "aggregatetimeoriginalestimate": null,
+    "versions": [],
+    "customfield_12517": null,
+    "customfield_11703": null,
+    "customfield_15509": null,
+    "issuelinks": [],
+    "assignee": null,
+    "status": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/status/10906",
+      "description": "",
+      "iconUrl": "https://jira.bit.admin.ch/",
+      "name": "Backlog",
+      "id": "10906",
+      "statusCategory": {
+        "self": "https://jira.bit.admin.ch/rest/api/2/statuscategory/2",
+        "id": 2,
+        "key": "new",
+        "colorName": "default",
+        "name": "To Do"
+      }
+    },
+    "components": [],
+    "customfield_15100": null,
+    "customfield_13320": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12133",
+      "value": "NoGo",
+      "id": "12133",
+      "disabled": false
+    },
+    "customfield_17402": "9223372036854775807",
+    "customfield_13201": null,
+    "customfield_15223": [],
+    "customfield_15504": null,
+    "customfield_17404": null,
+    "archiveddate": null,
+    "customfield_13317": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12124",
+      "value": "NoGo",
+      "id": "12124",
+      "disabled": false
+    },
+    "customfield_13316": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12309",
+      "value": "Ready to do",
+      "id": "12309",
+      "disabled": false
+    },
+    "customfield_10601": null,
+    "customfield_12505": null,
+    "customfield_13318": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12127",
+      "value": "NoGo",
+      "id": "12127",
+      "disabled": false
+    },
+    "aggregatetimeestimate": null,
+    "customfield_12506": null,
+    "customfield_12509": null,
+    "customfield_20406": null,
+    "customfield_20407": null,
+    "creator": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/user?username=x60035544",
+      "name": "x60035544",
+      "key": "JIRAUSER57675",
+      "emailAddress": "joel.bock@bit.admin.ch",
+      "avatarUrls": {
+        "48x48": "https://jira.bit.admin.ch/secure/useravatar?ownerId=JIRAUSER57675&avatarId=49927",
+        "24x24": "https://jira.bit.admin.ch/secure/useravatar?size=small&ownerId=JIRAUSER57675&avatarId=49927",
+        "16x16": "https://jira.bit.admin.ch/secure/useravatar?size=xsmall&ownerId=JIRAUSER57675&avatarId=49927",
+        "32x32": "https://jira.bit.admin.ch/secure/useravatar?size=medium&ownerId=JIRAUSER57675&avatarId=49927"
+      },
+      "displayName": "Bock Joel BIT",
+      "active": true,
+      "timeZone": "Europe/Zurich"
+    },
+    "subtasks": [],
+    "reporter": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/user?username=x60035544",
+      "name": "x60035544",
+      "key": "JIRAUSER57675",
+      "emailAddress": "joel.bock@bit.admin.ch",
+      "avatarUrls": {
+        "48x48": "https://jira.bit.admin.ch/secure/useravatar?ownerId=JIRAUSER57675&avatarId=49927",
+        "24x24": "https://jira.bit.admin.ch/secure/useravatar?size=small&ownerId=JIRAUSER57675&avatarId=49927",
+        "16x16": "https://jira.bit.admin.ch/secure/useravatar?size=xsmall&ownerId=JIRAUSER57675&avatarId=49927",
+        "32x32": "https://jira.bit.admin.ch/secure/useravatar?size=medium&ownerId=JIRAUSER57675&avatarId=49927"
+      },
+      "displayName": "Bock Joel BIT",
+      "active": true,
+      "timeZone": "Europe/Zurich"
+    },
+    "customfield_16300": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/user?username=x60035544",
+      "name": "x60035544",
+      "key": "JIRAUSER57675",
+      "emailAddress": "joel.bock@bit.admin.ch",
+      "avatarUrls": {
+        "48x48": "https://jira.bit.admin.ch/secure/useravatar?ownerId=JIRAUSER57675&avatarId=49927",
+        "24x24": "https://jira.bit.admin.ch/secure/useravatar?size=small&ownerId=JIRAUSER57675&avatarId=49927",
+        "16x16": "https://jira.bit.admin.ch/secure/useravatar?size=xsmall&ownerId=JIRAUSER57675&avatarId=49927",
+        "32x32": "https://jira.bit.admin.ch/secure/useravatar?size=medium&ownerId=JIRAUSER57675&avatarId=49927"
+      },
+      "displayName": "Bock Joel BIT",
+      "active": true,
+      "timeZone": "Europe/Zurich"
+    },
+    "aggregateprogress": {
+      "progress": 0,
+      "total": 0
+    },
+    "customfield_15217": null,
+    "customfield_13313": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12113",
+      "value": "NoGo",
+      "id": "12113",
+      "disabled": false
+    },
+    "customfield_13315": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12118",
+      "value": "NoGo",
+      "id": "12118",
+      "disabled": false
+    },
+    "customfield_13314": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12115",
+      "value": "NoGo",
+      "id": "12115",
+      "disabled": false
+    },
+    "customfield_13701": null,
+    "customfield_13704": null,
+    "customfield_13706": null,
+    "customfield_13309": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12107",
+      "value": "No",
+      "id": "12107",
+      "disabled": false
+    },
+    "customfield_13705": null,
+    "progress": {
+      "progress": 0,
+      "total": 0
+    },
+    "votes": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/issue/ALVA-402/votes",
+      "votes": 0,
+      "hasVoted": false
+    },
+    "worklog": {
+      "startAt": 0,
+      "maxResults": 20,
+      "total": 0,
+      "worklogs": []
+    },
+    "archivedby": null,
+    "customfield_25007": null,
+    "issuetype": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/issuetype/10201",
+      "id": "10201",
+      "description": "A problem which impairs or prevents the functions of the product.",
+      "iconUrl": "https://jira.bit.admin.ch/secure/viewavatar?size=xsmall&avatarId=12903&avatarType=issuetype",
+      "name": "Bug",
+      "subtask": false,
+      "avatarId": 12903
+    },
+    "customfield_17102": null,
+    "customfield_17101": null,
+    "customfield_17100": null,
+    "timespent": null,
+    "project": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/project/41609",
+      "id": "41609",
+      "key": "ALVA",
+      "name": "DaziT Alva",
+      "projectTypeKey": "software",
+      "avatarUrls": {
+        "48x48": "https://jira.bit.admin.ch/secure/projectavatar?avatarId=20203",
+        "24x24": "https://jira.bit.admin.ch/secure/projectavatar?size=small&avatarId=20203",
+        "16x16": "https://jira.bit.admin.ch/secure/projectavatar?size=xsmall&avatarId=20203",
+        "32x32": "https://jira.bit.admin.ch/secure/projectavatar?size=medium&avatarId=20203"
+      }
+    },
+    "customfield_17104": null,
+    "customfield_13300": null,
+    "customfield_17103": null,
+    "aggregatetimespent": null,
+    "customfield_13301": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12103",
+      "value": "Unknown",
+      "id": "12103",
+      "disabled": false
+    },
+    "customfield_13304": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/12105",
+      "value": "No",
+      "id": "12105",
+      "disabled": false
+    },
+    "customfield_13700": null,
+    "customfield_15600": null,
+    "customfield_14900": null,
+    "customfield_14504": null,
+    "customfield_14901": null,
+    "customfield_10701": null,
+    "customfield_10702": null,
+    "customfield_14904": null,
+    "resolutiondate": null,
+    "customfield_25011": null,
+    "workratio": -1,
+    "watches": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/issue/ALVA-402/watchers",
+      "watchCount": 0,
+      "isWatching": false
+    },
+    "customfield_16123": null,
+    "customfield_16122": null,
+    "customfield_16121": null,
+    "created": "2026-11-19T10:58:53.567+0100",
+    "customfield_16120": null,
+    "customfield_18702": null,
+    "customfield_16127": null,
+    "customfield_16126": null,
+    "customfield_18703": null,
+    "customfield_16125": null,
+    "customfield_14100": "{summaryBean=com.atlassian.jira.plugin.devstatus.rest.SummaryBean@26b10bab[summary={pullrequest=com.atlassian.jira.plugin.devstatus.rest.SummaryItemBean@7d334215[byInstanceType={},overall=PullRequestOverallBean{stateCount=0, state='OPEN', details=PullRequestOverallDetails{openCount=0, mergedCount=0, declinedCount=0}}], build=com.atlassian.jira.plugin.devstatus.rest.SummaryItemBean@14275bba[byInstanceType={},overall=com.atlassian.jira.plugin.devstatus.summary.beans.BuildOverallBean@736390c1[failedBuildCount=0,successfulBuildCount=0,unknownBuildCount=0,count=0,lastUpdated=<null>,lastUpdatedTimestamp=<null>]], review=com.atlassian.jira.plugin.devstatus.rest.SummaryItemBean@3b8ab9c8[byInstanceType={},overall=com.atlassian.jira.plugin.devstatus.summary.beans.ReviewsOverallBean@2ee2d034[dueDate=<null>,overDue=false,state=<null>,stateCount=0,count=0,lastUpdated=<null>,lastUpdatedTimestamp=<null>]], deployment-environment=com.atlassian.jira.plugin.devstatus.rest.SummaryItemBean@36a4d9[byInstanceType={},overall=com.atlassian.jira.plugin.devstatus.summary.beans.DeploymentOverallBean@6fbcd986[showProjects=false,successfulCount=0,topEnvironments=[],count=0,lastUpdated=<null>,lastUpdatedTimestamp=<null>]], repository=com.atlassian.jira.plugin.devstatus.rest.SummaryItemBean@1166940[byInstanceType={},overall=com.atlassian.jira.plugin.devstatus.summary.beans.CommitOverallBean@394d6a26[count=0,lastUpdated=<null>,lastUpdatedTimestamp=<null>]], branch=com.atlassian.jira.plugin.devstatus.rest.SummaryItemBean@ce801ba[byInstanceType={},overall=com.atlassian.jira.plugin.devstatus.summary.beans.BranchOverallBean@5119948[count=0,lastUpdated=<null>,lastUpdatedTimestamp=<null>]]},configErrors=[],errors=[]], devSummaryJson={\"cachedValue\":{\"errors\":[],\"configErrors\":[],\"summary\":{\"pullrequest\":{\"overall\":{\"count\":0,\"lastUpdated\":null,\"stateCount\":0,\"state\":\"OPEN\",\"details\":{\"openCount\":0,\"mergedCount\":0,\"declinedCount\":0,\"total\":0},\"open\":true},\"byInstanceType\":{}},\"build\":{\"overall\":{\"count\":0,\"lastUpdated\":null,\"failedBuildCount\":0,\"successfulBuildCount\":0,\"unknownBuildCount\":0},\"byInstanceType\":{}},\"review\":{\"overall\":{\"count\":0,\"lastUpdated\":null,\"stateCount\":0,\"state\":null,\"dueDate\":null,\"overDue\":false,\"completed\":false},\"byInstanceType\":{}},\"deployment-environment\":{\"overall\":{\"count\":0,\"lastUpdated\":null,\"topEnvironments\":[],\"showProjects\":false,\"successfulCount\":0},\"byInstanceType\":{}},\"repository\":{\"overall\":{\"count\":0,\"lastUpdated\":null},\"byInstanceType\":{}},\"branch\":{\"overall\":{\"count\":0,\"lastUpdated\":null},\"byInstanceType\":{}}}},\"isStale\":false}}",
+    "customfield_16124": null,
+    "customfield_14503": null,
+    "customfield_16403": null,
+    "updated": "2026-11-30T12:38:19.235+0100",
+    "customfield_25703": null,
+    "customfield_25704": null,
+    "customfield_23201": null,
+    "customfield_25705": null,
+    "customfield_25706": null,
+    "timeoriginalestimate": null,
+    "customfield_19505": "  ",
+    "description": "h2. *What to do*\r\nh2. *Fachliche Beschreibung*\r\nh3. *IST:*\r\n # Adresse bzw. Angaben vom GP ändern (in DB oder über Datahub bzw. Connex selfcare)\r\n # Aktive Verantwortlichkeitsmarke des GP öffnen.\r\n # last_generated_at in register-Tabelle wird nicht aktualisiert und dementsprechend wird auch die Eintragungsbescheinigung nicht aktualisiert.\r\n\r\nh3. *SOLL:*\r\n\r\n+*FALL A* - Änderungen der Angaben im Datahub eines GP bei einem aktiven GP+\r\n\r\nEvent aus Datahub bzw. Connex wird berücksichtigt: DatahubBusinesspartnerUpdatedEvent\r\n\r\n+Wenn+ eine Datenänderung im Datahub Attributenschema der{color:#ff8b00} folgenden Natur {color}\r\n\r\n{{\"{color:#ff8b00}businessPartnerType{color}\": \"1\",\r\n    \"{color:#ff8b00}person{color}\": {\r\n      \"{color:#ff8b00}firstName{color}\": \"Max\",\r\n      \"{color:#ff8b00}lastName{color}\": \"Muster\"\r\n    },    }}\r\n\r\n{{\"company\": {\r\n      \"{color:#ff8b00}name{color}\": \"Mustermann AG und Söhne\",\r\n      \"{color:#ff8b00}companyIds{color}\": [\r\n        {\r\n          \"{color:#ff8b00}id{color}\": \"string\",\r\n          \"{color:#ff8b00}type{color}\": \"string\",\r\n          \"validFrom\": \"2026-11-25\",\r\n          \"validTo\": \"2026-11-25\"\r\n        }\r\n      ],\r\n      \"{color:#ff8b00}legalForm{color}\": \"AKTIENGESELLSCHAFT\"  \r\n    },\r\n    \"{color:#ff8b00}address{color}\": {\r\n      \"{color:#ff8b00}street{color}\": \"Hubelstrasse\",\r\n      \"{color:#ff8b00}number{color}\": \"20\",\r\n      \"{color:#ff8b00}zipCode{color}\": \"3072\",\r\n      \"{color:#ff8b00}city{color}\": \"Ostermundigen\",\r\n      {color:#172b4d}\"region\":{color} \"BE\",         \r\n      \"{color:#ff8b00}country{color}\": \"CH\",}}\r\n\r\nSource: [https://datahub-ref.ingress.nivel.bazg.admin.ch/datahub-businesspartner/swagger-ui/index.html#/business-partner-v-4-search-controller/getBusinessPartnerByIds_1] \r\n\r\nstattfindet +dann+\r\n * eine *externe Benachrichtigung* wird +für alle Marken und Bewilligung+ des GP an den betroffenen GP adressiert\r\nmit Text:\r\n*D:* \"Ihre Angaben wurden in Prezius angepasst.\"{color:#0747a6} + Deeplink auf register-ui mit GeschäftID{color}\r\n*F:* \"Vos données ont été modifiées dans Prezius.\" {color:#0747a6}+ Deeplink auf register-ui mit GeschäftID{color}\r\n*E:* \"Your data have been modified in Prezius\" {color:#0747a6}+ Deeplink auf register-ui mit GeschäftID{color}\r\n*I:* \"I vostri dati sono stati modificati in Prezius.\" {color:#0747a6}+ Deeplink auf register-ui mit GeschäftID{color}\r\n\r\n * Eine *Bescheinigung* gemäss DFEA-3317 wird erzeugt und über Chartera Output zur Verfügung gestellt\r\nFall: Änderung + Datum der Änderung\r\n\r\n * Das *Infoblatt* von prezius-register (Export für Publikum) soll in Chartera Output aktualisiert \r\n\r\n * Die *Daten in History* von prezius-register werden in prezius-register-scs und -ui ergänzt\r\nFall: Änderung + Datum der Änderung + Information über die jeweiligen Änderung (z.B. \"Adressenänderung\")\r\n\r\n * Die entsprechende *Publikation* gemäss DFEA-4506 in eshab wird erzeugt\r\n\r\n *  \r\n\r\n+{*}Hinweis: Mit Marta klären ob das im Scope ist da es im Feature nicht definiert wurde, aber für Prezius 3.0 benötigt wird.{*}",
+    "customfield_15701": null,
+    "customfield_13400": null,
+    "customfield_16119": null,
+    "customfield_19503": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/19917",
+      "value": "Übrige Medien",
+      "id": "19917",
+      "disabled": false
+    },
+    "customfield_16118": null,
+    "timetracking": {},
+    "customfield_19504": {
+      "self": "https://jira.bit.admin.ch/rest/api/2/customFieldOption/19920",
+      "value": "0%",
+      "id": "19920",
+      "disabled": false
+    },
+    "customfield_10005": null,
+    "customfield_13911": null,
+    "customfield_10006": null,
+    "customfield_10800": "1|i01d5b:",
+    "attachment": [],
+    "customfield_10801": null,
+    "customfield_10802": null,
+    "customfield_20605": "",
+    "customfield_24101": null,
+    "customfield_24102": null,
+    "customfield_22624": null,
+    "customfield_22622": null,
+    "summary": "prezius-register-scs: Eintragungsbescheinigung wird bei Addressänderung des GPs nicht neu generiert",
+    "customfield_16500": null,
+    "customfield_10002": null,
+    "customfield_16900": null,
+    "customfield_10400": null,
+    "customfield_10004": "9223372036854775807",
+    "environment": null,
+    "duedate": null,
+    "comment": {
+      "comments": [
+        {
+          "self": "https://jira.bit.admin.ch/rest/api/2/issue/1892267/comment/2333696",
+          "id": "2333696",
+          "author": {
+            "self": "https://jira.bit.admin.ch/rest/api/2/user?username=x60042479",
+            "name": "x60042479",
+            "key": "JIRAUSER63637",
+            "emailAddress": "frederic.teroerde@bazg.admin.ch",
+            "avatarUrls": {
+              "48x48": "https://jira.bit.admin.ch/secure/useravatar?avatarId=10122",
+              "24x24": "https://jira.bit.admin.ch/secure/useravatar?size=small&avatarId=10122",
+              "16x16": "https://jira.bit.admin.ch/secure/useravatar?size=xsmall&avatarId=10122",
+              "32x32": "https://jira.bit.admin.ch/secure/useravatar?size=medium&avatarId=10122"
+            },
+            "displayName": "Terörde Frederic BAZG",
+            "active": true,
+            "timeZone": "Europe/Zurich"
+          },
+          "body": "[~u80763692] \r\n\r\nVor dem Hintergrund der Dringlichkeit: aktuell gibt es nirgendwo Funktionalitäten zum Auslösen von internen Benachrichtigungen. Ist dies aktuell notwendig?\r\n\r\nIch schlage vor, dass wir die externe Benachrichtigung noch anpassen, wie andere Benachrichtigungen aus den vergangenen Features. Das übernehme ich gern.\r\n\r\nÄnderungshistorie in diesem Stil?\r\n\r\n\r\n\r\n*Beispiele:*\r\n\r\n|Registrierung| |01.01.1984|\r\n|Markenübertragung|Inhaber alt = Person/ Unternehmen ABC|01.05.1988|\r\n|Änderung|Adresse alt = 3800 ABC-Stadt| |\r\n|Erneuerung| |01.01.2004|\r\n|Löschung| |01.01.2012|\r\n\r\n\r\nDarf \"Adresse alt = ... \" dargestellt werden? oder soll nur nur \"Adressänderung\" unter Details angezeigt werden?",
+          "updateAuthor": {
+            "self": "https://jira.bit.admin.ch/rest/api/2/user?username=x60042479",
+            "name": "x60042479",
+            "key": "JIRAUSER63637",
+            "emailAddress": "frederic.teroerde@bazg.admin.ch",
+            "avatarUrls": {
+              "48x48": "https://jira.bit.admin.ch/secure/useravatar?avatarId=10122",
+              "24x24": "https://jira.bit.admin.ch/secure/useravatar?size=small&avatarId=10122",
+              "16x16": "https://jira.bit.admin.ch/secure/useravatar?size=xsmall&avatarId=10122",
+              "32x32": "https://jira.bit.admin.ch/secure/useravatar?size=medium&avatarId=10122"
+            },
+            "displayName": "Terörde Frederic BAZG",
+            "active": true,
+            "timeZone": "Europe/Zurich"
+          },
+          "created": "2026-11-27T10:18:04.601+0100",
+          "updated": "2026-11-27T10:23:37.386+0100"
+        },
+        {
+          "self": "https://jira.bit.admin.ch/rest/api/2/issue/1892267/comment/2333705",
+          "id": "2333705",
+          "author": {
+            "self": "https://jira.bit.admin.ch/rest/api/2/user?username=u80763692",
+            "name": "u80763692",
+            "key": "u80763692",
+            "emailAddress": "steeve.humbert@bazg.admin.ch",
+            "avatarUrls": {
+              "48x48": "https://jira.bit.admin.ch/secure/useravatar?avatarId=10122",
+              "24x24": "https://jira.bit.admin.ch/secure/useravatar?size=small&avatarId=10122",
+              "16x16": "https://jira.bit.admin.ch/secure/useravatar?size=xsmall&avatarId=10122",
+              "32x32": "https://jira.bit.admin.ch/secure/useravatar?size=medium&avatarId=10122"
+            },
+            "displayName": "Humbert Steeve BAZG",
+            "active": true,
+            "timeZone": "Europe/Zurich"
+          },
+          "body": "Wir erhalten heute schon Notifikationen, die an internen Profile versendet werden können\r\nDie Problematik liegt an die Anpassungen in E-EMKV - wir wurden erst kurzfristig informiert und darauf aufmerksam gemacht, es sei künftig mit \"automatisierten\" Mechanismen im Bereich Änderungen und Deaktivierungen von HR-Registrierung - auch für die VM's - zu rechnen. Da es uns z.T. die Funktionalitäten fehlen und da wir keinen Taskmanager vie Agir zur Verfügung haben, war ja die Idee durch die internen Notifikationen nicht blind zu sein und das Notwendige vornehmen zu können. Noch \"besser\": gemäss gestrigen verspäteten Klärungen dürfte vor IKT EMKV Prezius 3.0 in diesem Bereich so wie jetzt konzipiert nicht produktiv gesetzt werden.\r\n\r\nDarum: Dringlichkeit hoch \r\nWeg: wir machen es so einfach wie möglich. Soll keine interne Notifikationen ermöglicht sein, müssen wir zwar zumindest einen gangbaren Weg finden, dass die MA EMK mit Profil Fachadmin informiert werden.",
+          "updateAuthor": {
+            "self": "https://jira.bit.admin.ch/rest/api/2/user?username=u80763692",
+            "name": "u80763692",
+            "key": "u80763692",
+            "emailAddress": "steeve.humbert@bazg.admin.ch",
+            "avatarUrls": {
+              "48x48": "https://jira.bit.admin.ch/secure/useravatar?avatarId=10122",
+              "24x24": "https://jira.bit.admin.ch/secure/useravatar?size=small&avatarId=10122",
+              "16x16": "https://jira.bit.admin.ch/secure/useravatar?size=xsmall&avatarId=10122",
+              "32x32": "https://jira.bit.admin.ch/secure/useravatar?size=medium&avatarId=10122"
+            },
+            "displayName": "Humbert Steeve BAZG",
+            "active": true,
+            "timeZone": "Europe/Zurich"
+          },
+          "created": "2026-11-27T10:27:20.938+0100",
+          "updated": "2026-11-27T10:27:20.938+0100"
+        }
+      ],
+      "maxResults": 1000,
+      "total": 2,
+      "startAt": 0
+    }
+  },
+  "renderedFields": null
+}
