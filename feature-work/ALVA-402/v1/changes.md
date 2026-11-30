@@ -22,6 +22,13 @@ The user explicitly requested correcting v1 in place.
 - Full synchronization loads stored partners in one query; there is extra work only for changed partners
 - Approved inputs (`assessment.md`, `sources/`, `decisions.md`) unchanged
 
+## In-place correction 2 (2026-11-30)
+
+The user explicitly chose option A for the shape of the reason field (D1 itself unchanged):
+- `PreziusRegistrationUpdatedEvent` v1.3.0 gets a nullable `changeType` enum with the same values as `RegistrationChangeType`, instead of a one-value enum
+- register-scs sets it for business-partner change, renewal and deletion, and leaves it `null` for legacy sync, matching and republish
+- document-service creates certificates only for `BUSINESS_PARTNER_CHANGE` (plus application-based updates as today); deletions without application get no certificate (user, 2026-11-30)
+
 ## Compatibility and release
 - Both schema changes are additive. Release the registry first, then document-service, then register-service, then register-ui.
 - No migration or backfill.

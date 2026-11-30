@@ -46,7 +46,8 @@ certificate or eSHAB publication for the change.
   - new trigger value in `RegistrationChangeTrigger` for the DataHub business-partner update
   - new field: changed data categories (from A)
 - Existing legacy owner-change entries (`BUSINESS_PARTNER_CHANGE` with old partner name) stay unchanged
-- Publish `PreziusRegistrationUpdatedEvent` v1.3.0 with update reason `BUSINESS_PARTNER_CHANGE` and without application ID (D1)
+- Publish `PreziusRegistrationUpdatedEvent` v1.3.0 with `changeType` `BUSINESS_PARTNER_CHANGE` and without application ID (D1)
+- Existing publishers also set `changeType` where it is known: renewal -> `RENEWAL`, deletion (application, employee action, UID expiry) -> `DELETION`. Legacy sync, business-partner matching and devops republish leave it `null`
 - UI API (`prezius-register-scs-ui-api.yaml`): `RegistrationChangeLogDto` gets the optional list of changed data categories
 
 **C) eSHAB publication** (T5, D4) - FF: `PREZIUS_3_0`
@@ -76,16 +77,16 @@ certificate or eSHAB publication for the change.
 
 **A) Certificate for business-partner data change** (T2, D1)
 - Consume `PreziusRegistrationUpdatedEvent` v1.3.0
-- Update reason `BUSINESS_PARTNER_CHANGE`: create the DFEA-3317 certificate (Chartera Output DocType MBBLB, correlation = Geschäfts-ID) for the registration
+- `changeType` `BUSINESS_PARTNER_CHANGE`: create the DFEA-3317 certificate (Chartera Output DocType MBBLB, correlation = Geschäfts-ID) for the registration
   - language: partner's correspondence language (fallback DE)
   - case text "Änderung" + date of change (event creation date), DE/FR/EN/IT
   - EMK document ID (Fach-ID) generated without application reference
 - Application-based updates keep the current behaviour (case from the application type)
-- Other updates without application and without update reason: no certificate (unchanged)
+- Other updates without application (any other or no `changeType`): no certificate (unchanged)
 
 ## #4 Message types (dazit-message-type-registry) - FF: No
 
-- `PreziusRegistrationUpdatedEvent` v1.3.0: optional enum field for the update reason, value `BUSINESS_PARTNER_CHANGE`, default `null`. Consumers: prezius-document-service (upgrade required), prezius-application-scs (no upgrade required)
+- `PreziusRegistrationUpdatedEvent` v1.3.0: optional field `changeType` (`union { null, RegistrationChangeType } = null`), enum with the same values as `RegistrationChangeType` in register-scs: `REGISTRATION`, `RENEWAL`, `DELETION`, `BUSINESS_PARTNER_CHANGE`, `TRANSFER_OF_MARK`. Consumers: prezius-document-service (upgrade required), prezius-application-scs (no upgrade required)
 - `PreziusPublishRegistrationCommand` v1.1.0: add `BUSINESS_PARTNER_CHANGE` to `RegistrationPublicationTriggerType`. Producer and future consumer are both prezius-register-scs
 
 ## Release and compatibility

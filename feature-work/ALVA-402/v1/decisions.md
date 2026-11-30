@@ -2,7 +2,7 @@
 
 | ID | Topic & scope | Decision | Alternatives considered | Rationale / trade-off | Status |
 |---|---|---|---|---|---|
-| D1 | Certificate trigger for BP data change (T2) | Optional update reason `BUSINESS_PARTNER_CHANGE` on `PreziusRegistrationUpdatedEvent` v1.3.0 | New dedicated event; document-service REST lookup of latest history entry | Reuses existing certificate flow, backward compatible, event stays small | Agreed 2026-11-30 |
+| D1 | Certificate trigger for BP data change (T2) | Optional `changeType` enum (same values as `RegistrationChangeType`) on `PreziusRegistrationUpdatedEvent` v1.3.0; certificate only for `BUSINESS_PARTNER_CHANGE` | New dedicated event; document-service REST lookup of latest history entry | Reuses existing certificate flow, backward compatible, event stays small | Agreed 2026-11-30 |
 | D2 | Infoblatt refresh (T3) | Lazy - touch `modifiedAt` of active registrations, existing on-open check regenerates | Eager regeneration via `PreziusRegistrationDocumentOutdatedEvent` | User direction; keeps DFEA-3318 on-demand design; Chartera stays outdated until opened | Agreed 2026-11-30 |
 | D3 | History model (T4) | Reuse `BUSINESS_PARTNER_CHANGE` + changed data categories | New change type `BUSINESS_PARTNER_DATA_CHANGE` | No new change type; existing label "Änderung"; details column differs for legacy owner-change entries | Agreed 2026-11-30 (user chose B over recommended A) |
 | D4 | eSHAB publication (T5) | Emit `PreziusPublishRegistrationCommand` v1.1.0 now with trigger `BUSINESS_PARTNER_CHANGE` | Defer to DFEA-4506 implementation | Completes producer side like ALVA-272; name aligned with `RegistrationChangeType`; consumer not yet implemented | Agreed 2026-11-30 |
