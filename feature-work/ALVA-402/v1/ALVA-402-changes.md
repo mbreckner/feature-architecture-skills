@@ -24,13 +24,17 @@ certificate or eSHAB publication for the change.
 ## #1 prezius-register-service
 
 **A) Detect relevant business-partner data changes** (T0, B2) - FF: No
-- Only in the `DatahubBusinesspartnerUpdatedEvent` path; the created event, startup and devops full synchronization keep storing the partner without side effects
+- Runs in every synchronization path that overwrites a stored partner: `DatahubBusinesspartnerUpdatedEvent`, full synchronization at startup (`local`/`dev` only) and the devops full synchronization (`PUT /devops-api/synchronize-business-partners`). Otherwise a change already stored by a full synchronization is lost when the update event is consumed later
+- Created event or partner not stored yet: no previous data, so no change is detected
+- Full synchronization: load the stored partners in one query, compare in memory; follow-up work only for partners with a relevant change
 - Before saving, compare the stored partner with the DataHub data:
   - name: company name, person first/last name (incl. switch between person and company)
   - legal form
   - UID (company ID type ZXG004, as already synchronized)
   - address: street, number, zip code, city, country
 - Not relevant: region, phone, e-mail, correspondence language, other company IDs
+- A field counts as changed only if the stored value is not empty and the new value differs. Empty -> filled is not a change, e.g. first population of the company/person name fields from ALVA-270; this prevents mass notifications and eSHAB commands at rollout
+- UID becoming empty is not a change; expired UIDs are dropped by the mapping and handled by the existing UID-expiration process
 - Result: set of changed data categories `ADDRESS`, `NAME`, `LEGAL_FORM`, `UID`
 - No relevant change, or no active registration of the partner: store the partner only (current behaviour)
 

@@ -14,6 +14,14 @@
 - B1: one notification per partner with deeplinks per Geschäfts-ID. Deeplink handling is interpreted from the ticket
 - B2-B5 as recorded in `decisions.md`; DFEA-4506 AK4.0 (internal notification) excluded
 
+## In-place correction 1 (2026-11-30)
+
+The user explicitly requested correcting v1 in place.
+- #1A: change detection runs in every synchronization path (update event, startup and devops full synchronization), not only on the update event. Reason: race between a full synchronization and a later-consumed update event would lose the change
+- #1A: two rules added. A field counts only if it changes from a non-empty value to a different value, so first population at rollout does not flood partners. A UID becoming empty does not count, because UID expiry is handled separately
+- Full synchronization loads stored partners in one query; there is extra work only for changed partners
+- Approved inputs (`assessment.md`, `sources/`, `decisions.md`) unchanged
+
 ## Compatibility and release
 - Both schema changes are additive. Release the registry first, then document-service, then register-service, then register-ui.
 - No migration or backfill.
