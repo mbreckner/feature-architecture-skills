@@ -1,0 +1,63 @@
+{
+  "id": "679357180",
+  "type": "page",
+  "status": "current",
+  "title": "DFEA-3318 EMK - Marken / Bewilligungen – Begleitdokumente Registrierung",
+  "version": {
+    "by": {
+      "type": "known",
+      "username": "x60042479",
+      "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+      "profilePicture": {
+        "path": "/images/icons/profilepics/default.svg",
+        "width": 48,
+        "height": 48,
+        "isDefault": true
+      },
+      "displayName": "Terörde Frederic BAZG",
+      "_links": {
+        "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+      },
+      "_expandable": {
+        "status": ""
+      }
+    },
+    "when": "2026-11-06T11:00:50.930+01:00",
+    "message": "",
+    "number": 179,
+    "minorEdit": false,
+    "hidden": false,
+    "_links": {
+      "self": "https://confluence.bit.admin.ch/rest/experimental/content/679357180/version/179"
+    },
+    "_expandable": {
+      "content": "/rest/api/content/679357180"
+    }
+  },
+  "position": 23,
+  "extensions": {
+    "position": 23
+  },
+  "_links": {
+    "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung",
+    "edit": "/pages/resumedraft.action?draftId=679357180",
+    "tinyui": "/x/-Cp_K",
+    "collection": "/rest/api/content",
+    "base": "https://confluence.bit.admin.ch",
+    "context": "",
+    "self": "https://confluence.bit.admin.ch/rest/api/content/679357180"
+  },
+  "_expandable": {
+    "container": "/rest/api/space/EMK",
+    "metadata": "",
+    "operations": "",
+    "children": "/rest/api/content/679357180/child",
+    "restrictions": "/rest/api/content/679357180/restriction/byOperation",
+    "history": "/rest/api/content/679357180/history",
+    "ancestors": "",
+    "body": "",
+    "descendants": "/rest/api/content/679357180/descendant",
+    "space": "/rest/api/space/EMK",
+    "relevantViewRestrictions": "/rest/api/content/679357180/restriction/relevantViewRestrictions"
+  }
+}

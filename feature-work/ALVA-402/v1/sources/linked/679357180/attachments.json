@@ -1,0 +1,578 @@
+{
+  "results": [
+    {
+      "id": "1567321645",
+      "type": "attachment",
+      "status": "current",
+      "title": "Architekturskizze DFEA-3318.png",
+      "position": -1,
+      "metadata": {
+        "comment": "Architekturskizze DFEA-3318 exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1567321645/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 118234,
+        "comment": "Architekturskizze DFEA-3318 exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/Architekturskizze%20DFEA-3318.png?version=10&modificationDate=1786358540109&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/Architekturskizze%20DFEA-3318.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1567321645%2FArchitekturskizze+DFEA-3318.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1567321645"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1567321645/child",
+        "restrictions": "/rest/api/content/1567321645/restriction/byOperation",
+        "history": "/rest/api/content/1567321645/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1567321645/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1567321645/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1567321644",
+      "type": "attachment",
+      "status": "current",
+      "title": "Architekturskizze DFEA-3318",
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io diagram",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1567321644/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 38414,
+        "comment": "draw.io diagram"
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/Architekturskizze%20DFEA-3318?version=10&modificationDate=1786358540063&api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1567321644%2FArchitekturskizze+DFEA-3318",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1567321644"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1567321644/child",
+        "restrictions": "/rest/api/content/1567321644/restriction/byOperation",
+        "history": "/rest/api/content/1567321644/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1567321644/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1567321644/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1663856095",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-6-1_8-53-23 (2).png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1663856095/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 5438,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/image-2026-6-1_8-53-23%20%282%29.png?version=1&modificationDate=1785309867704&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/image-2026-6-1_8-53-23%20%282%29.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1663856095%2Fimage-2026-6-1_8-53-23+%282%29.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1663856095"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1663856095/child",
+        "restrictions": "/rest/api/content/1663856095/restriction/byOperation",
+        "history": "/rest/api/content/1663856095/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1663856095/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1663856095/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1633090048",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-7-15_10-48-25-1.png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1633090048/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 54085,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/image-2026-7-15_10-48-25-1.png?version=1&modificationDate=1784105305187&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/image-2026-7-15_10-48-25-1.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1633090048%2Fimage-2026-7-15_10-48-25-1.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1633090048"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1633090048/child",
+        "restrictions": "/rest/api/content/1633090048/restriction/byOperation",
+        "history": "/rest/api/content/1633090048/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1633090048/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1633090048/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1633090030",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-7-15_10-47-7-1.png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1633090030/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 44567,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/image-2026-7-15_10-47-7-1.png?version=1&modificationDate=1784105227537&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/image-2026-7-15_10-47-7-1.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1633090030%2Fimage-2026-7-15_10-47-7-1.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1633090030"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1633090030/child",
+        "restrictions": "/rest/api/content/1633090030/restriction/byOperation",
+        "history": "/rest/api/content/1633090030/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1633090030/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1633090030/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1633089420",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-7-15_10-18-11-1.png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1633089420/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 281485,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/image-2026-7-15_10-18-11-1.png?version=1&modificationDate=1784103491149&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/image-2026-7-15_10-18-11-1.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1633089420%2Fimage-2026-7-15_10-18-11-1.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1633089420"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1633089420/child",
+        "restrictions": "/rest/api/content/1633089420/restriction/byOperation",
+        "history": "/rest/api/content/1633089420/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1633089420/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1633089420/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1633089168",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-7-15_10-5-1-1.png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1633089168/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 193212,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/image-2026-7-15_10-5-1-1.png?version=1&modificationDate=1784102701635&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/image-2026-7-15_10-5-1-1.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1633089168%2Fimage-2026-7-15_10-5-1-1.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1633089168"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1633089168/child",
+        "restrictions": "/rest/api/content/1633089168/restriction/byOperation",
+        "history": "/rest/api/content/1633089168/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1633089168/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1633089168/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1633089139",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-7-15_10-2-42-1.png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1633089139/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 193212,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/image-2026-7-15_10-2-42-1.png?version=1&modificationDate=1784102562465&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/image-2026-7-15_10-2-42-1.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1633089139%2Fimage-2026-7-15_10-2-42-1.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1633089139"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1633089139/child",
+        "restrictions": "/rest/api/content/1633089139/restriction/byOperation",
+        "history": "/rest/api/content/1633089139/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1633089139/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1633089139/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1633089134",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-7-15_10-2-10-1.png",
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1633089134/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 193212,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/image-2026-7-15_10-2-10-1.png?version=1&modificationDate=1784102530183&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/image-2026-7-15_10-2-10-1.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1633089134%2Fimage-2026-7-15_10-2-10-1.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1633089134"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1633089134/child",
+        "restrictions": "/rest/api/content/1633089134/restriction/byOperation",
+        "history": "/rest/api/content/1633089134/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1633089134/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1633089134/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1627563895",
+      "type": "attachment",
+      "status": "current",
+      "title": "DFEA-3318-pdf-doc-generation-ff-flow.png",
+      "position": -1,
+      "metadata": {
+        "comment": "DFEA-3318-pdf-doc-generation-ff-flow exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1627563895/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 151191,
+        "comment": "DFEA-3318-pdf-doc-generation-ff-flow exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/DFEA-3318-pdf-doc-generation-ff-flow.png?version=4&modificationDate=1783673751838&api=v2",
+        "thumbnail": "/download/thumbnails/679357180/DFEA-3318-pdf-doc-generation-ff-flow.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1627563895%2FDFEA-3318-pdf-doc-generation-ff-flow.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1627563895"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1627563895/child",
+        "restrictions": "/rest/api/content/1627563895/restriction/byOperation",
+        "history": "/rest/api/content/1627563895/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1627563895/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1627563895/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1627563894",
+      "type": "attachment",
+      "status": "current",
+      "title": "DFEA-3318-pdf-doc-generation-ff-flow",
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io diagram",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1627563894/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 34159,
+        "comment": "draw.io diagram"
+      },
+      "_links": {
+        "download": "/download/attachments/679357180/DFEA-3318-pdf-doc-generation-ff-flow?version=4&modificationDate=1783673751782&api=v2",
+        "webui": "/spaces/EMK/pages/679357180/DFEA-3318+EMK+-+Marken+Bewilligungen+%E2%80%93+Begleitdokumente+Registrierung?preview=%2F679357180%2F1627563894%2FDFEA-3318-pdf-doc-generation-ff-flow",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1627563894"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357180",
+        "operations": "",
+        "children": "/rest/api/content/1627563894/child",
+        "restrictions": "/rest/api/content/1627563894/restriction/byOperation",
+        "history": "/rest/api/content/1627563894/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1627563894/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1627563894/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 31,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/679357180/child/attachment",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

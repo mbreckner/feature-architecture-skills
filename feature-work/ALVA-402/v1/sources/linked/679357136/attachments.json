@@ -1,0 +1,120 @@
+{
+  "results": [
+    {
+      "id": "1360635267",
+      "type": "attachment",
+      "status": "current",
+      "title": "Architekturskizze DFEA-3317.png",
+      "position": -1,
+      "metadata": {
+        "comment": "Architekturskizze DFEA-3317 exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1360635267/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 69459,
+        "comment": "Architekturskizze DFEA-3317 exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/679357136/Architekturskizze%20DFEA-3317.png?version=6&modificationDate=1772626464589&api=v2",
+        "thumbnail": "/download/thumbnails/679357136/Architekturskizze%20DFEA-3317.png?api=v2",
+        "webui": "/spaces/EMK/pages/679357136/DFEA-3317+EMK+-+Marken+Bewilligungen+%E2%80%93+Zertifikate?preview=%2F679357136%2F1360635267%2FArchitekturskizze+DFEA-3317.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1360635267"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357136",
+        "operations": "",
+        "children": "/rest/api/content/1360635267/child",
+        "restrictions": "/rest/api/content/1360635267/restriction/byOperation",
+        "history": "/rest/api/content/1360635267/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1360635267/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1360635267/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1360635266",
+      "type": "attachment",
+      "status": "current",
+      "title": "Architekturskizze DFEA-3317",
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io diagram",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1360635266/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 25467,
+        "comment": "draw.io diagram"
+      },
+      "_links": {
+        "download": "/download/attachments/679357136/Architekturskizze%20DFEA-3317?version=6&modificationDate=1772626464547&api=v2",
+        "webui": "/spaces/EMK/pages/679357136/DFEA-3317+EMK+-+Marken+Bewilligungen+%E2%80%93+Zertifikate?preview=%2F679357136%2F1360635266%2FArchitekturskizze+DFEA-3317",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1360635266"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/679357136",
+        "operations": "",
+        "children": "/rest/api/content/1360635266/child",
+        "restrictions": "/rest/api/content/1360635266/restriction/byOperation",
+        "history": "/rest/api/content/1360635266/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1360635266/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1360635266/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 3,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/679357136/child/attachment",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}
