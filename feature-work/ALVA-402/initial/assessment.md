@@ -32,9 +32,9 @@ diagram or Confluence HTML is required (see `sources/additional-context.md`).
 | prezius-register-service | Detect relevant business-partner data changes from DataHub and, for every active registration of the partner: mark it as modified (outdates the Infoblatt), record a history entry with the kind of change, announce the update with the reason "business partner data change", request an eSHAB "Änderung" publication and notify the partner | T0, T1, T3, T4, T5 |
 | prezius-register-ui | History table shows "Änderung", date and the changed data (e.g. "Adressänderung"); Infoblatt refresh uses the existing on-open trigger, no change | T3, T4 |
 | prezius-document-service | Create the DFEA-3317 certificate for a business-partner data change (case "Änderung" + date) in the partner's language and provide it via Chartera Output | T2 |
-| Message types (registry) | `PreziusRegistrationUpdatedEvent` gets an optional update reason; `PreziusPublishRegistrationCommand` gets trigger `CHANGE` | T2, T5 |
+| Message types (registry) | `PreziusRegistrationUpdatedEvent` gets an optional update reason; `PreziusPublishRegistrationCommand` gets trigger `BUSINESS_PARTNER_CHANGE` | T2, T5 |
 | prezius-application-service | No change (consumes registration updates only to refresh its registration reference) | - |
-| eSHAB delivery | Out of scope: ePublication submission is DFEA-4506 #3/#4 and must map `CHANGE` to business case `change` when implemented | T5 |
+| eSHAB delivery | Out of scope: ePublication submission is DFEA-4506 #3/#4 and must map `BUSINESS_PARTNER_CHANGE` to business case `change` when implemented | T5 |
 
 ## Architecture decisions
 
@@ -48,7 +48,7 @@ diagram or Confluence HTML is required (see `sources/additional-context.md`).
 
 **Recommendation:** A.
 
-**Decision/status:** Open (see `decisions.md`).
+**Decision/status:** Agreed 2026-11-30: A.
 
 ### D2 - How the Infoblatt is refreshed (T3)
 
@@ -59,7 +59,7 @@ diagram or Confluence HTML is required (see `sources/additional-context.md`).
 
 **Recommendation:** A (as instructed by the user).
 
-**Decision/status:** Open, pending confirmation.
+**Decision/status:** Agreed 2026-11-30: A.
 
 ### D3 - History model for the business-partner data change (T4)
 
@@ -70,7 +70,7 @@ diagram or Confluence HTML is required (see `sources/additional-context.md`).
 
 **Recommendation:** A.
 
-**Decision/status:** Open.
+**Decision/status:** Agreed 2026-11-30: **B** - reuse `BUSINESS_PARTNER_CHANGE` (existing label "Änderung") and add the changed data categories.
 
 ### D4 - eSHAB publication timing (T5)
 
@@ -81,14 +81,56 @@ diagram or Confluence HTML is required (see `sources/additional-context.md`).
 
 **Recommendation:** A.
 
-**Decision/status:** Open.
+**Decision/status:** Agreed 2026-11-30: A, with trigger value `BUSINESS_PARTNER_CHANGE` (same name as `RegistrationChangeType`) instead of `CHANGE`.
 
 ## Business questions
 
 | ID | Source | Question | Impact | Status |
 |---|---|---|---|---|
-| B1 | T1 | One notification **per registration** (each with its own Geschäfts-ID deeplink, like existing renewal/deletion notifications) or **one** notification per partner listing all registrations? | Notification design and number of messages | Open - proposed: per registration |
-| B2 | T0 | Relevant fields: person first/last name, company name, business partner type, legal form, UID (company ID type ZXG004; other company IDs are not stored), address street/number/zip/city/country. Not relevant: region, phone, e-mail, correspondence language. Correct? | Change detection, avoids notifications for irrelevant changes | Open - proposed as listed |
-| B3 | DFEA-4506 AK4.0 | DFEA-4506 "Fall A" requires an **internal** notification to `dbgr_emk_fachadmin` for the same DataHub change; not implemented yet. Include it in ALVA-402 (same trigger) or leave it in DFEA-4506? | Scope before 2026-12-09 | Open |
-| B4 | T0 | "Aktiver GP" = partner with at least one active registration; only active registrations get notification, certificate, history and publication. Inactive (expired/deleted) registrations stay untouched? | Scope of affected registrations | Open - proposed: active only |
-| B5 | Ticket note (Prezius 3.0) | Feature flag: keep the bug fix (modifiedAt/Infoblatt, history) unflagged and put notification, certificate and eSHAB behind `PREZIUS_3_0` (certificates are already behind it)? | Release/activation | Open - proposed as described |
+| B1 | T1 | One notification **per registration** (each with its own Geschäfts-ID deeplink, like existing renewal/deletion notifications) or **one** notification per partner listing all registrations? | Notification design and number of messages | Resolved 2026-11-30: **one notification per partner**; contains a deeplink per Geschäfts-ID of each affected registration (interpretation) |
+| B2 | T0 | Relevant fields: person first/last name, company name, business partner type, legal form, UID (company ID type ZXG004; other company IDs are not stored), address street/number/zip/city/country. Not relevant: region, phone, e-mail, correspondence language. Correct? | Change detection, avoids notifications for irrelevant changes | Resolved 2026-11-30: as listed |
+| B3 | DFEA-4506 AK4.0 | DFEA-4506 "Fall A" requires an **internal** notification to `dbgr_emk_fachadmin` for the same DataHub change; not implemented yet. Include it in ALVA-402 (same trigger) or leave it in DFEA-4506? | Scope before 2026-12-09 | Resolved 2026-11-30: excluded, stays in DFEA-4506 |
+| B4 | T0 | "Aktiver GP" = partner with at least one active registration; only active registrations get notification, certificate, history and publication. Inactive (expired/deleted) registrations stay untouched? | Scope of affected registrations | Resolved 2026-11-30: active only |
+| B5 | Ticket note (Prezius 3.0) | Feature flag: keep the bug fix (modifiedAt/Infoblatt, history) unflagged and put notification, certificate and eSHAB behind `PREZIUS_3_0` (certificates are already behind it)? | Release/activation | Resolved 2026-11-30: as described |
+
+## Agreed change description (draft for approval)
+
+### #1 prezius-register-service - FF: partly (`PREZIUS_3_0` for C and D)
+
+**A) Detect relevant business-partner data changes** (T0, B2)
+- Only in the `DatahubBusinesspartnerUpdatedEvent` path (not in created-event, startup or devops full synchronization)
+- Compare the stored partner copy with the DataHub data before saving: company name, person first/last name (incl. person/company type switch), legal form, UID, address street/number/zip/city/country
+- Derive changed data categories: `ADDRESS`, `NAME`, `LEGAL_FORM`, `UID`
+- No relevant change or no active registration of the partner: only store the partner (as today)
+
+**B) Update all active registrations of the partner** (T3, T4, B4) - unflagged
+- Mark the registration as modified, so `modifiedAt` is newer than `pdfDocumentId.lastGeneratedAt`; the existing on-open check regenerates the Infoblatt (D2)
+- Add a history entry `BUSINESS_PARTNER_CHANGE` with date, new trigger (DataHub business-partner update) and the changed data categories (D3); existing legacy owner-change entries stay unchanged
+- Publish `PreziusRegistrationUpdatedEvent` v1.3.0 with update reason `BUSINESS_PARTNER_CHANGE` (D1)
+- UI API: history entry returns the optional changed data categories
+
+**C) eSHAB publication** (T5, D4) - `PREZIUS_3_0`
+- Emit `PreziusPublishRegistrationCommand` v1.1.0 with trigger `BUSINESS_PARTNER_CHANGE` per affected registration
+- Actual ePublication submission remains DFEA-4506 #3/#4 (mapping `BUSINESS_PARTNER_CHANGE` -> business case `change`)
+
+**D) External notification** (T1, B1) - `PREZIUS_3_0`
+- One notification per partner in DE/FR/EN/IT with the ticket texts
+- Contains a deeplink to the register-ui detail view per Geschäfts-ID of each affected registration
+
+### #2 prezius-register-ui - FF: No
+
+**A) History "Details"** (T4)
+- For `BUSINESS_PARTNER_CHANGE` entries with categories, show the translated categories (e.g. "Adressänderung", "Namensänderung", "Änderung Rechtsform", "Änderung UID"); action stays "Änderung", date as today
+- Legacy entries keep showing the old partner name
+
+### #3 prezius-document-service - FF: Yes (`PREZIUS_3_0`, existing)
+
+**A) Certificate for business-partner data change** (T2, D1)
+- On `PreziusRegistrationUpdatedEvent` with update reason `BUSINESS_PARTNER_CHANGE` (no application): create the DFEA-3317 certificate (MBBLB) in the partner's language and provide it via Chartera Output (correlation = Geschäfts-ID)
+- Case text "Änderung" + date of change (DE/FR/EN/IT); EMK document ID generated without application reference
+
+### #4 Message types (dazit-message-type-registry) - FF: No
+
+- `PreziusRegistrationUpdatedEvent` v1.3.0: optional update reason (`BUSINESS_PARTNER_CHANGE`), default null
+- `PreziusPublishRegistrationCommand` v1.1.0: trigger value `BUSINESS_PARTNER_CHANGE`
+- Release order: registry -> prezius-document-service -> prezius-register-service -> prezius-register-ui
