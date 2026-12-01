@@ -1,11 +1,11 @@
 # DFEA-4944 - Draft architecture rows (for review, no diagram)
 
-Draft based on the **recommendations** in `assessment.md` (D1-D5 = A, open) and
-the proposals in B1/B4/B5. Rows 1-2 are detailed for AK G and the status model;
+Draft based on the agreed decisions (D1-D4 = A, D5 = B, 2026-12-01), the
+resolved B4/B5 and the open proposal B1 (B2/B3 open with the business). Rows 1-2 are detailed for AK G and the status model;
 everything else is intentionally high level ("shadow architecture", details
 defined by devs with the lab). Not yet approved.
 
-## #1 prezius-analysis-service - FF: Yes (A, B-F per test method; G separate flag)
+## #1 prezius-analysis-service - FF: Yes (A-D: abort flag; E-H: flag per integrated test method)
 
 **A) Extend `AnalysisSeriesStatus` - new status `ANALYSIS_ABORTED`** ("Analyse abgebrochen") (AK.G0) - Status Transition Diagrams
 - New terminal status; no new `PositionAnalysisStatus` - "zurückgestellt" is the existing `DEFERRED`
@@ -27,17 +27,21 @@ defined by devs with the lab). Not yet approved.
 - Status filter accepts `ANALYSIS_ABORTED`
 
 **E) Integrated lab protocols within the existing lifecycle** (AK.A1, A2, E1, E4, F1, F5) - high level
-- Submit (`DRAFT` -> `ANALYSIS_STARTED`): for test methods with integrated protocol (`GOLD_CUPELLATION`, `ED_XRF_ANALYSIS`) the protocol is initialised with the series data that today goes into the CSV; legacy methods keep the CSV export
+- Submit (`DRAFT` -> `ANALYSIS_STARTED`): for test methods with integrated protocol (`GOLD_CUPELLATION`, `ED_XRF_ANALYSIS`) the protocol is initialised with the series data that today goes into the CSV; the CSV export and the legacy result import stay available for all methods as fallback (B4) - both paths lead to `RESULT_AVAILABLE`
 - `ANALYSIS_STARTED`: protocol data entry, calculation, result confirmation ("OK", averages), selection of methods/remarks and validator
-- Validation by the designated validator = transition `ANALYSIS_STARTED` -> `RESULT_AVAILABLE`: results are written to the position analyses and test reports/protocol PDF are generated (#3) and stored (#4) - same outcome as the legacy result import; protocol read-only afterwards (B5)
+- Validation by the designated validator = transition `ANALYSIS_STARTED` -> `RESULT_AVAILABLE`: results are written to the position analyses and test reports/protocol PDF are generated (see F) and stored (#3) - same outcome as the legacy result import; the protocol is read-only afterwards, no reopening (B5) - corrections via abort and a new series
 - Calculation rules, protocol structure (tests, samples, repetitions, XRF CSV import, Q-check) are specified with the lab during development
 
-**F) Lab master data** (AK.B1-B3, C1-C8, F2, F3) - high level
+**F) Test report generation** (AK.C1, C2, D6, E4, F5) - high level (D5)
+- Generated inside the service from fixed, business-approved templates for EMKA BAZG and EMKA NE (up to 20 results, validator signature, STS logo switchable, customer language); no template editor
+- Publication to the business partner unchanged (document-service at position finishing)
+
+**G) Lab master data** (AK.B1-B3, C3-C8, F2, F3) - high level
 - Lab users (name, e-mail, lab location, Windows user ID, validator flag, signature image in S3); validator check against the logged-in user
-- Report configuration per accredited lab (EMKA BAZG / EMKA NE): fixed template field mapping, STS logo on/off; methods and standard remarks (DE/FR/IT/EN); XRF reference alloys and devices
+- Methods and standard remarks (DE/FR/IT/EN); XRF reference alloys and devices
 - Scope of the admin pages according to B3
 
-**G) Manual test reports** (AK.D1-D7) - high level, scope according to B3
+**H) Manual test reports** (AK.D1-D7) - high level, scope according to B3
 - Report data from the position/order, chosen examiner, methods, remarks and 1-12 results; preview with signature and validation by the designated validator
 
 ## #2 prezius-analysis-ui - FF: Yes (same flags as #1)
@@ -58,23 +62,17 @@ defined by devs with the lab). Not yet approved.
 - Protocol screens for "Kupellation Au" and "ED-XRF" incl. efficient scale input (Mettler micro-balances, interface defined with the lab; scope per B3) and XRF CSV import
 - Lab admin pages (users, report configuration, catalogues, reference alloys, devices) and manual report modal according to B3
 
-## #3 prezius-document-service - FF: No (only called when #1 flag active)
-
-**A) Generate test reports** (AK.C1, C2, D6, E4, F5) - high level, D5
-- Fixed, business-approved templates for EMKA BAZG and EMKA NE (up to 20 results, signature of the validator, STS logo switchable, customer language)
-- Interface (synchronous preview vs. generation at validation) defined by the dev team
-
-## #4 prezius-input-service - FF: No
+## #3 prezius-input-service - FF: No
 
 **A) Store generated documents** (AK.A2, E4, F5) - high level
 - Generated test reports and protocol PDF are stored in the existing `ANALYSIS_SERIES` / position document contexts (existing document types `TEST_REPORT`, `ANALYSIS_PROTOCOL`), replacing the presigned-URL upload for integrated methods; publication to the business partner remains at position finishing (unchanged)
 
-## #5 PAMS - FF: No
+## #4 PAMS - FF: No
 
 - New operation on `analysis` (e.g. `analysis:delete`, analogous to `order:delete` for order "Stornierung") for abort; granted to the EMK admin profiles BAZG and NE (B2) (AK.G2)
 - Write access to the lab admin pages for `dbgr_emk_fachadmin`; read for all EMK profiles BAZG/NE (AK.B1, C3, C6, F2, F3)
 
-## #6 Release - FF: Yes
+## #5 Release - FF: Yes
 
 - Feature flag per integrated test method (progressive replacement of the legacy tool, legacy path remains for other methods)
 - Separate feature flag for abort (G0-G5), so it can be released independently of the lab protocols

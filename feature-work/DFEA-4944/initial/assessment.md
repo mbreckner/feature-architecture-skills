@@ -38,14 +38,13 @@ specified by the developers together with the lab during implementation).
 
 | Component | Business-level change | AKs |
 |---|---|---|
-| 1 - prezius-analysis-service | **G:** new terminal series status "Analyse abgebrochen", manual abort by admins, automatic abort when a series ends with all positions deferred, status filter. **A/E/F (high level):** integrated lab protocols for "Kupellation Au" and "ED-XRF" fed with the series data, calculation, validation by an authorised validator, results/reports flow back into the existing series lifecycle. **B/C/D/F (high level):** lab user management incl. signature, report template configuration (EMKA BAZG/NE, STS logo), methods/remarks catalogues, manual test reports, reference alloys/devices. | G0-G5, A1-A3, B1-B3, C1-C8, D1-D7, E1-E4, F1-F5 |
+| 1 - prezius-analysis-service | **G:** new terminal series status "Analyse abgebrochen", manual abort by admins, automatic abort when a series ends with all positions deferred, status filter. **A/E/F (high level):** integrated lab protocols for "Kupellation Au" and "ED-XRF" fed with the series data, calculation, validation by an authorised validator, results/reports flow back into the existing series lifecycle. **B/C/D/F (high level):** test report generation (D5), lab user management incl. signature, report template configuration (EMKA BAZG/NE, STS logo), methods/remarks catalogues, manual test reports, reference alloys/devices. | G0-G5, A1-A3, B1-B3, C1-C8, D1-D7, E1-E4, F1-F5 |
 | 2 - prezius-analysis-ui | **G:** "Öffnen"/"Löschen" in the protocol overview menu, new status label/filter, "select all" and selection-order preservation, sticky dialog buttons. **A-F (high level):** protocol screens, lab admin pages, manual report modal, scale input. | G1-G8, A-F |
-| 3 - prezius-document-service | High level: generate test reports from the fixed EMKA BAZG / EMKA NE templates (signature, STS logo, up to 20 results) - depends on D5. | C1, C2, D6, D7, E4, F5 |
-| 4 - prezius-input-service | High level: store generated test reports and protocol PDFs in the existing analysis-series/position document contexts instead of the presigned-URL legacy upload; no new document type expected. | A2, E4, F5 |
-| 5 - PAMS | New `analysis` operation for abort (admin profiles BAZG + NE); write permission for the lab admin pages (`dbgr_emk_fachadmin`); validator authorisation from lab user management. | G2, B1, C3, C6, F2, F3 |
-| 6 - Release | Feature flag per integrated test method (progressive replacement of the legacy tool); separate flag for the abort functionality (G0-G5). | - |
+| 3 - prezius-input-service | High level: store generated test reports and protocol PDFs in the existing analysis-series/position document contexts instead of the presigned-URL legacy upload; no new document type expected. | A2, E4, F5 |
+| 4 - PAMS | New `analysis` operation for abort (admin profiles BAZG + NE); write permission for the lab admin pages (`dbgr_emk_fachadmin`); validator authorisation from lab user management. | G2, B1, C3, C6, F2, F3 |
+| 5 - Release | Feature flag per integrated test method (progressive replacement of the legacy tool); separate flag for the abort functionality (G0-G5). | - |
 
-No change expected in prezius-order-scs and Kafka contracts (see D3).
+No change expected in prezius-order-scs, prezius-document-service (publication at position finishing unchanged) and Kafka contracts (see D3, D5).
 
 ## Target status model `AnalysisSeries` (AK G + lab flow)
 
@@ -55,9 +54,9 @@ No change expected in prezius-order-scs and Kafka contracts (see D3).
 
 | From | To | Trigger | Guard / effect | New? |
 |---|---|---|---|---|
-| `DRAFT` | `ANALYSIS_STARTED` | Submit protocol | Integrated methods: protocol initialised with the series data (A1); legacy methods: CSV export as today | Trigger extended |
+| `DRAFT` | `ANALYSIS_STARTED` | Submit protocol | Integrated methods: protocol initialised with the series data (A1); CSV export stays available for all methods (B4) | Trigger extended |
 | `DRAFT` | `ANALYSIS_ABORTED` | "Löschen" (admin) | All position analyses -> `DEFERRED` | **New** |
-| `ANALYSIS_STARTED` | `RESULT_AVAILABLE` | a) Result import from legacy tool (existing) / b) **validation of the integrated protocol** by the designated validator | b) generates test reports, transfers results (A2, E4, F5); protocol read-only afterwards | Trigger b) new |
+| `ANALYSIS_STARTED` | `RESULT_AVAILABLE` | a) Result import from legacy tool (existing, also fallback for integrated methods, B4) / b) **validation of the integrated protocol** by the designated validator | b) generates test reports, transfers results (A2, E4, F5); protocol read-only afterwards | Trigger b) new |
 | `ANALYSIS_STARTED` | `ANALYSIS_ABORTED` | "Löschen" (admin) | All position analyses -> `DEFERRED` | **New** |
 | `RESULT_AVAILABLE` | `DONE` | Finish series / last position finished (existing) | At least one position `DONE` | Guard refined |
 | `RESULT_AVAILABLE` | `ANALYSIS_ABORTED` | a) "Löschen" (admin) / b) **automatic** when finishing the series leaves all positions `DEFERRED` (G4) | a) only if no position is `DONE` (B1); open positions -> `DEFERRED` | **New** |
@@ -74,7 +73,7 @@ No change expected in prezius-order-scs and Kafka contracts (see D3).
 | C) Separate protocol lifecycle (own status) next to the series status | Decoupled lab model | Two status models for one business object; synchronisation rules needed |
 
 **Recommendation:** A. A "ready for validation" indication can be added inside the protocol screen if the lab asks for it during development.
-**Decision/status:** Open.
+**Decision/status:** Agreed 2026-12-01 (A).
 
 ### D2 - Scope of the automatic abort (G4)
 
@@ -83,7 +82,7 @@ No change expected in prezius-order-scs and Kafka contracts (see D3).
 | A) Evaluated only when the series is finished ("am Ende der Analyse"): if all positions end `DEFERRED` -> `ANALYSIS_ABORTED`, else `DONE` | Explicit user action; matches AK wording; small change in the existing finish use case | A series whose positions were all deferred by another series stays open until someone finishes or aborts it |
 | B) Also evaluated whenever a position is deferred and no open position remains (incl. cross-series deferral when the same order position is finished in another series) | Series never stays "orphaned" | Series in "Analyse in Bearbeitung" may switch to aborted without lab action; more trigger points |
 
-**Recommendation:** A.  **Decision/status:** Open.
+**Recommendation:** A.  **Decision/status:** Agreed 2026-12-01 (A).
 
 ### D3 - Inform other services about an aborted series (G3)
 
@@ -92,7 +91,7 @@ No change expected in prezius-order-scs and Kafka contracts (see D3).
 | A) **No new event**: abort is internal to analysis-scs, like today's deferral at finishing | No contract change; order-scs references are overwritten when the position is submitted in a new series | Order detail keeps showing the protocol/test-report reference of the aborted series until resubmission |
 | B) New event `PreziusAnalysisSeriesAborted` consumed by order-scs (clear references) and input-scs (lock protocol documents) | Order view always consistent | New Avro contract, two new consumers, rollout ordering |
 
-**Recommendation:** A (consistent with the existing deferral behaviour).  **Decision/status:** Open.
+**Recommendation:** A (consistent with the existing deferral behaviour).  **Decision/status:** Agreed 2026-12-01 (A).
 
 ### D4 - Placement of the lab functionality (NAK.B1)
 
@@ -101,7 +100,7 @@ No change expected in prezius-order-scs and Kafka contracts (see D3).
 | A) Integrate into prezius-analysis-scs (service + UI) | Protocol is part of the series lifecycle (D1) - no cross-service status sync; AKs already name analysis-scs; one team/deployment | analysis-scs grows (lab admin pages, catalogues, devices) |
 | B) New SCS (e.g. lab/protocol service) | Clear separation, own release cycle | Status coupling via events/API with analysis-scs; new infrastructure (DB, S3, PAMS, pipeline) for a small user group |
 
-**Recommendation:** A.  **Decision/status:** Open.
+**Recommendation:** A.  **Decision/status:** Agreed 2026-12-01 (A).
 
 ### D5 - Where test reports are generated (C1, C2, D6, E4, F5)
 
@@ -110,14 +109,14 @@ No change expected in prezius-order-scs and Kafka contracts (see D3).
 | A) prezius-document-service (Docbox/Chartera templates for EMKA BAZG / NE) | Existing Prezius document generation pattern; templates stay centrally managed (C1 MVP note: no template editor, templates remain at BBL) | document-service is event-driven today; preview (D6) needs a synchronous call |
 | B) In prezius-analysis-service | Synchronous preview trivial; no cross-service call | New PDF/template capability in a domain service; templates outside the central template management |
 
-**Recommendation:** A, final interface (sync preview vs. async generation) defined by the dev team.  **Decision/status:** Open.
+**Recommendation (initial):** A.  **Decision/status:** Agreed 2026-12-01: **B** - test reports are not generated by an external Prezius service today (the legacy tool generates them; document-service only publishes them at position finishing), so generation stays in prezius-analysis-service.
 
 ## Business questions
 
 | ID | AK/page | Question or inconsistency | Impact | Status |
 |---|---|---|---|---|
-| B1 | G1, G3 | G1 allows "Löschen" for every not-finished series, incl. "Resultat vorhanden". If positions there are already individually finished (`DONE`, already reported to order-scs), they cannot be deferred. Proposal: "Löschen" only while no position is `DONE`; otherwise use "Protokoll abschliessen" with "Zurückstellen". | Abort guard | Open |
-| B2 | G2, B1, C3, C6, F2, F3 | Which PAMS profiles are the "Admin-Profile (MA BAZG und NE)" for G2 - the same as `dbgr_emk_fachadmin` used for the lab admin pages, or separate BAZG/NE admin groups? | PAMS row | Open |
-| B3 | Page column "Behalten für MVP?" | Is the MVP column binding for this package? It removes B3, C3-C8 (catalogue pages), D (manual reports), F (ED-XRF, although listed in "Scope"), possibly E2 scale integration, and proposes G0-G5 as a "separate Abbruchpaket". | Scope of rows 1-4 | Open |
-| B4 | A3, MVP note A3 | For methods with integrated protocol: does the legacy CSV export/result import stay available as fallback (special cases)? Both paths end in `RESULT_AVAILABLE`, so no status impact, but the submit step must know whether to export the CSV. | Submit / import behaviour | Open |
-| B5 | E4, F5 | May a validated protocol be reopened for corrections? Proposal: no (ISO 17025 traceability); correction via abort (if no position `DONE`) and a new series. | Back-transition `RESULT_AVAILABLE` -> `ANALYSIS_STARTED` | Open |
+| B1 | G1, G3 | G1 allows "Löschen" for every not-finished series, incl. "Resultat vorhanden". If positions there are already individually finished (`DONE`, already reported to order-scs), they cannot be deferred. Proposal: "Löschen" only while no position is `DONE`; otherwise use "Protokoll abschliessen" with "Zurückstellen". | Abort guard | Open - to be clarified with the business (user, 2026-12-01) |
+| B2 | G2, B1, C3, C6, F2, F3 | Which PAMS profiles are the "Admin-Profile (MA BAZG und NE)" for G2 - the same as `dbgr_emk_fachadmin` used for the lab admin pages, or separate BAZG/NE admin groups? | PAMS row | Open - business |
+| B3 | Page column "Behalten für MVP?" | Is the MVP column binding for this package? It removes B3, C3-C8 (catalogue pages), D (manual reports), F (ED-XRF, although listed in "Scope"), possibly E2 scale integration, and proposes G0-G5 as a "separate Abbruchpaket". | Scope of rows 1-2 | Open - business |
+| B4 | A3, MVP note A3 | For methods with integrated protocol: does the legacy CSV export/result import stay available as fallback (special cases)? Both paths end in `RESULT_AVAILABLE`, so no status impact, but the submit step must know whether to export the CSV. | Submit / import behaviour | Resolved 2026-12-01: yes, legacy path stays available |
+| B5 | E4, F5 | May a validated protocol be reopened for corrections? Proposal: no (ISO 17025 traceability); correction via abort (if no position `DONE`) and a new series. | Back-transition `RESULT_AVAILABLE` -> `ANALYSIS_STARTED` | Resolved 2026-12-01: no reopening |
