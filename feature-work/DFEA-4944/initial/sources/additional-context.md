@@ -26,3 +26,10 @@ Interpretation for this workflow:
   user/template management details are specified by the developers together
   with the lab staff during implementation.
 - First deliverable: assessment + draft architecture rows **without diagram**.
+
+## 2026-12-01 16:16 - Markus Breckner - resolves B2/B3, does not override AKs
+
+- B2: abort ("Löschen", AK.G2) is allowed for the PAMS profiles
+  `dbgr_emk_experte` and `NE_emk_admin`.
+- B3: the "Behalten für MVP?" table was deleted from the feature page by the
+  user (page revision 46). All AKs A1-G8 remain in scope as written.

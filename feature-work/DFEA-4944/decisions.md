@@ -13,7 +13,6 @@
 | ID | Topic | Clarification | Status |
 |---|---|---|---|
 | B1 | Abort when position analyses are already `DONE` (G1, G3) | Proposal: not allowed; use "Protokoll abschliessen" | Open - business (user, 2026-12-01) |
-| B2 | Admin profiles for abort (G2) | Same as `dbgr_emk_fachadmin` or separate BAZG/NE admin groups? | Open - business |
-| B3 | "Behalten für MVP?" column binding? | Scope of B3, C3-C8, D, E2 scale, F, G0-G5 | Open - business |
+| B2 | Admin profiles for abort (G2) | `dbgr_emk_experte` (BAZG) and `NE_emk_admin` (NE); lab admin pages keep `dbgr_emk_fachadmin` (AKs) | Resolved 2026-12-01 (user) |
 | B4 | Legacy CSV path as fallback for integrated methods (A3) | Yes - legacy CSV export and result import remain available | Resolved 2026-12-01 (user) |
 | B5 | Reopen a validated protocol (E4, F5) | No - protocol read-only after validation; correction via abort and new series | Resolved 2026-12-01 (user) |

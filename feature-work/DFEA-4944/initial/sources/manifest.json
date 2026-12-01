@@ -8,8 +8,30 @@
       "page_id": "1931633070",
       "title": "DFEA-4944 EMK - Analysen / Expertisen – Implementierung Laboranalytik Paket 1",
       "space": "EMK",
-      "revision": 45,
-      "revision_source": "REST GET /rest/api/content/1931633070?expand=version -> version.number=45, version.when=2026-11-27T16:58:59.551+01:00, version.by=Terörde Frederic BAZG (live API value, not inferred)",
+      "revision": 46,
+      "revision_source": "REST GET /rest/api/content/1931633070?expand=body.storage,version -> version.number=46, version.when=2026-12-01T16:14:44.095+01:00, version.by=Breckner Markus BIT (live API value, not inferred)",
+      "previous_revisions": [
+        {
+          "revision": 45,
+          "revision_source": "REST GET /rest/api/content/1931633070?expand=version -> version.number=45, version.when=2026-11-27T16:58:59.551+01:00, version.by=Terörde Frederic BAZG (live API value, not inferred)",
+          "captured_at": "2026-12-01T09:11:40+01:00",
+          "files": [
+            {
+              "file": "page-1931633070.rev45.html",
+              "sha256": "384368b1c2a43ed584a699137838497f57225c5564955f8155a3165283557162"
+            },
+            {
+              "file": "page-1931633070.rev45.json",
+              "sha256": "371565081df62ebc740f4b19e3f79b01568067f0d1063e34c380cca6deca1f57"
+            },
+            {
+              "file": "page-1931633070.rev45.md",
+              "sha256": "db68e464e884dda8b6444a06acfa98fc58519c9e3a2eec22905adfa433bcc9c5"
+            }
+          ],
+          "diff_to_next": "page-1931633070.rev45-to-rev46.diff"
+        }
+      ],
       "ancestors": [
         "252423787 Value Stream Einnahmen - Service Edelmetallkontrolle",
         "257287406 EMK Geschäftsvorfälle",
@@ -24,12 +46,12 @@
       },
       "readable_md_note": "Derived locally with Python stdlib html.parser from the storage HTML (no external renderer). Convenience view only; storage HTML is the verbatim source.",
       "sha256": {
-        "page-1931633070.html": "384368b1c2a43ed584a699137838497f57225c5564955f8155a3165283557162",
-        "page-1931633070.json": "371565081df62ebc740f4b19e3f79b01568067f0d1063e34c380cca6deca1f57",
-        "page-1931633070.md": "db68e464e884dda8b6444a06acfa98fc58519c9e3a2eec22905adfa433bcc9c5"
+        "page-1931633070.html": "29f21f042d09b837f12343f2900179c83b404ef5a487d5096aca0a2f1f313a08",
+        "page-1931633070.json": "8a71d69c2acf5b9ecca48874c2ee8ed17667fa0fafe57f0e89e735bbf0077a41",
+        "page-1931633070.md": "73e07f8a7e2b509e6ab09d5051b992eaab1c6cabeb5f6ec53ff44274adc10f9e"
       },
       "fetch_method": "bash fallback, live REST API (curl with jira-ca.pem and PAT from env; PAT not stored)",
-      "captured_at": "2026-12-01T09:11:40+01:00",
+      "captured_at": "2026-12-01T16:19:05+01:00",
       "status": "captured"
     },
     {
@@ -704,6 +726,12 @@
       "file": "additional-context.md",
       "date": "2026-12-01",
       "effect": "clarifies treatment (G detailed, A-F high level, first draft without diagram); does not override any AK"
+    },
+    {
+      "type": "user_context",
+      "file": "additional-context.md",
+      "date": "2026-12-01",
+      "effect": "B2 resolved (dbgr_emk_experte, NE_emk_admin); B3 withdrawn - MVP table removed in page rev 46; clarifies, no AK override"
     }
   ],
   "missing": [
@@ -726,5 +754,5 @@
       "impact": "None"
     }
   ],
-  "status_note": "Feature page (rev 45), all 32 attachments, linked PROV page (rev 52) and Status Transition Diagrams page (rev 71, no analysis section) captured. Non-Confluence resources listed under missing; none blocks the architecture decisions."
+  "status_note": "Refreshed 2026-12-01: feature page revision 45 -> 46 (version.by Breckner Markus BIT, when 2026-12-01T16:14:44.095+01:00); rev45 files kept as page-1931633070.rev45.*, diff in page-1931633070.rev45-to-rev46.diff; the 32 attachments are unchanged (all version 1, no downloads needed). Previous status: Feature page (rev 45), all 32 attachments, linked PROV page (rev 52) and Status Transition Diagrams page (rev 71, no analysis section) captured. Non-Confluence resources listed under missing; none blocks the architecture decisions."
 }

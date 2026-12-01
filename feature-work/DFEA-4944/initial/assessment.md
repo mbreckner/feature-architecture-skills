@@ -1,6 +1,7 @@
 # DFEA-4944 - Initial assessment
 
-Baseline: DFEA-4944 page revision **45** (2026-11-27), linked PROV page
+Baseline: DFEA-4944 page revision **46** (2026-12-01; rev 45 of 2026-11-27 kept,
+rev 46 only removes the "Behalten für MVP?" table - all AKs unchanged), linked PROV page
 936336029 revision **52**, captured 2026-12-01. Code baseline: all inspected
 repositories on `master` = `origin/master`, clean (see
 `initial/sources/manifest.json`; analysis-scs @ `3a6ead9`).
@@ -41,7 +42,7 @@ specified by the developers together with the lab during implementation).
 | 1 - prezius-analysis-service | **G:** new terminal series status "Analyse abgebrochen", manual abort by admins, automatic abort when a series ends with all positions deferred, status filter. **A/E/F (high level):** integrated lab protocols for "Kupellation Au" and "ED-XRF" fed with the series data, calculation, validation by an authorised validator, results/reports flow back into the existing series lifecycle. **B/C/D/F (high level):** test report generation (D5), lab user management incl. signature, report template configuration (EMKA BAZG/NE, STS logo), methods/remarks catalogues, manual test reports, reference alloys/devices. | G0-G5, A1-A3, B1-B3, C1-C8, D1-D7, E1-E4, F1-F5 |
 | 2 - prezius-analysis-ui | **G:** "Öffnen"/"Löschen" in the protocol overview menu, new status label/filter, "select all" and selection-order preservation, sticky dialog buttons. **A-F (high level):** protocol screens, lab admin pages, manual report modal, scale input. | G1-G8, A-F |
 | 3 - prezius-input-service | High level: store generated test reports and protocol PDFs in the existing analysis-series/position document contexts instead of the presigned-URL legacy upload; no new document type expected. | A2, E4, F5 |
-| 4 - PAMS | New `analysis` operation for abort (admin profiles BAZG + NE); write permission for the lab admin pages (`dbgr_emk_fachadmin`); validator authorisation from lab user management. | G2, B1, C3, C6, F2, F3 |
+| 4 - PAMS | New `analysis` operation for abort (`dbgr_emk_experte`, `NE_emk_admin`); write permission for the lab admin pages (`dbgr_emk_fachadmin`); validator authorisation from lab user management. | G2, B1, C3, C6, F2, F3 |
 | 5 - Release | Feature flag per integrated test method (progressive replacement of the legacy tool); separate flag for the abort functionality (G0-G5). | - |
 
 No change expected in prezius-order-scs, prezius-document-service (publication at position finishing unchanged) and Kafka contracts (see D3, D5).
@@ -116,7 +117,7 @@ No change expected in prezius-order-scs, prezius-document-service (publication a
 | ID | AK/page | Question or inconsistency | Impact | Status |
 |---|---|---|---|---|
 | B1 | G1, G3 | G1 allows "Löschen" for every not-finished series, incl. "Resultat vorhanden". If positions there are already individually finished (`DONE`, already reported to order-scs), they cannot be deferred. Proposal: "Löschen" only while no position is `DONE`; otherwise use "Protokoll abschliessen" with "Zurückstellen". | Abort guard | Open - to be clarified with the business (user, 2026-12-01) |
-| B2 | G2, B1, C3, C6, F2, F3 | Which PAMS profiles are the "Admin-Profile (MA BAZG und NE)" for G2 - the same as `dbgr_emk_fachadmin` used for the lab admin pages, or separate BAZG/NE admin groups? | PAMS row | Open - business |
-| B3 | Page column "Behalten für MVP?" | Is the MVP column binding for this package? It removes B3, C3-C8 (catalogue pages), D (manual reports), F (ED-XRF, although listed in "Scope"), possibly E2 scale integration, and proposes G0-G5 as a "separate Abbruchpaket". | Scope of rows 1-2 | Open - business |
+| B2 | G2 | Which PAMS profiles are the "Admin-Profile (MA BAZG und NE)" for G2 - the same as `dbgr_emk_fachadmin` used for the lab admin pages, or separate BAZG/NE admin groups? | PAMS row | Resolved 2026-12-01: `dbgr_emk_experte` (BAZG) and `NE_emk_admin` (NE); lab admin pages keep `dbgr_emk_fachadmin` as per AKs |
+| B3 | Page column "Behalten für MVP?" | Is the MVP column binding for this package? | Scope | Withdrawn 2026-12-01: column removed from the page (rev 46); all AKs A1-G8 in scope as written |
 | B4 | A3, MVP note A3 | For methods with integrated protocol: does the legacy CSV export/result import stay available as fallback (special cases)? Both paths end in `RESULT_AVAILABLE`, so no status impact, but the submit step must know whether to export the CSV. | Submit / import behaviour | Resolved 2026-12-01: yes, legacy path stays available |
 | B5 | E4, F5 | May a validated protocol be reopened for corrections? Proposal: no (ISO 17025 traceability); correction via abort (if no position `DONE`) and a new series. | Back-transition `RESULT_AVAILABLE` -> `ANALYSIS_STARTED` | Resolved 2026-12-01: no reopening |

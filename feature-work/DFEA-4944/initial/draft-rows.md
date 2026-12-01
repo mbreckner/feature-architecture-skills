@@ -1,7 +1,8 @@
 # DFEA-4944 - Draft architecture rows (for review, no diagram)
 
 Draft based on the agreed decisions (D1-D4 = A, D5 = B, 2026-12-01), the
-resolved B4/B5 and the open proposal B1 (B2/B3 open with the business). Rows 1-2 are detailed for AK G and the status model;
+resolved B2/B4/B5 and the open proposal B1 (open with the business). Page rev 46:
+MVP column removed, all AKs A1-G8 in scope. Rows 1-2 are detailed for AK G and the status model;
 everything else is intentionally high level ("shadow architecture", details
 defined by devs with the lab). Not yet approved.
 
@@ -39,9 +40,8 @@ defined by devs with the lab). Not yet approved.
 **G) Lab master data** (AK.B1-B3, C3-C8, F2, F3) - high level
 - Lab users (name, e-mail, lab location, Windows user ID, validator flag, signature image in S3); validator check against the logged-in user
 - Methods and standard remarks (DE/FR/IT/EN); XRF reference alloys and devices
-- Scope of the admin pages according to B3
 
-**H) Manual test reports** (AK.D1-D7) - high level, scope according to B3
+**H) Manual test reports** (AK.D1-D7) - high level
 - Report data from the position/order, chosen examiner, methods, remarks and 1-12 results; preview with signature and validation by the designated validator
 
 ## #2 prezius-analysis-ui - FF: Yes (same flags as #1)
@@ -59,8 +59,8 @@ defined by devs with the lab). Not yet approved.
 - Confirm/cancel buttons always visible at the bottom of the dialog
 
 **D) Lab screens** (AK.A, B-F) - high level
-- Protocol screens for "Kupellation Au" and "ED-XRF" incl. efficient scale input (Mettler micro-balances, interface defined with the lab; scope per B3) and XRF CSV import
-- Lab admin pages (users, report configuration, catalogues, reference alloys, devices) and manual report modal according to B3
+- Protocol screens for "Kupellation Au" and "ED-XRF" incl. efficient scale input (Mettler micro-balances, interface defined with the lab) and XRF CSV import
+- Lab admin pages (users, report configuration, catalogues, reference alloys, devices) and manual report modal
 
 ## #3 prezius-input-service - FF: No
 
@@ -69,7 +69,7 @@ defined by devs with the lab). Not yet approved.
 
 ## #4 PAMS - FF: No
 
-- New operation on `analysis` (e.g. `analysis:delete`, analogous to `order:delete` for order "Stornierung") for abort; granted to the EMK admin profiles BAZG and NE (B2) (AK.G2)
+- New operation on `analysis` (e.g. `analysis:delete`, analogous to `order:delete` for order "Stornierung") for abort; granted to `dbgr_emk_experte` (BAZG) and `NE_emk_admin` (NE) (AK.G2)
 - Write access to the lab admin pages for `dbgr_emk_fachadmin`; read for all EMK profiles BAZG/NE (AK.B1, C3, C6, F2, F3)
 
 ## #5 Release - FF: Yes
