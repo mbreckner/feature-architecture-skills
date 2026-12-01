@@ -249,6 +249,23 @@ class FeatureWorkflowTest(unittest.TestCase):
         self.assertEqual(context.read_text(encoding="utf-8"), "Preserve this discussion.")
         self.assertEqual(self.state()["phase"], "review")
 
+    def test_correction_with_update_decisions_curates_decisions_in_place(self):
+        first = self.ready()
+        old_input = self.state()["versions"][0]["input_sha256"]
+        WORK.correct_version(
+            self.feature, self.state(),
+            "User requested curating decisions.md in v1.", update_decisions=True,
+        )
+        curated = "# DFEA-901 - Architecture Decisions\n\n| ID | Topic & scope | Decision | Alternatives considered | Rationale / trade-off | Status |\n|---|---|---|---|---|---|\n| D1 | Flow | Reuse existing lifecycle | Separate flow | Less duplication | Agreed |\n"
+        (self.feature / "decisions.md").write_text(curated, encoding="utf-8")
+        (first / "decisions.md").write_text(curated, encoding="utf-8")
+        WORK.mark_ready(self.repo, self.feature, self.state(), "fixture", "Curated decisions in v1.")
+        state = self.state()
+        self.assertEqual(state["phase"], "ready")
+        self.assertNotEqual(state["versions"][0]["input_sha256"], old_input)
+        self.assertEqual(state["versions"][0]["corrections"][-1]["previous_input_sha256"], old_input)
+        WORK.verify_ready_versions(self.feature, state)
+
     def test_changed_draft_requires_explicit_supersession_and_new_approval(self):
         first = self.draft()
         snapshot = WORK.digest_files(WORK.directory_files(first))

@@ -2,12 +2,12 @@
   "schema_version": 1,
   "feature_key": "DFEA-4758",
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen",
-  "phase": "ready",
+  "phase": "draft",
   "latest_version": 1,
   "review_dir": "v1",
   "approval": {
-    "note": "Explicit output-only correction: User requested in-place v1 arrow color correction: orange (#ff9c51) for changed event-version/REST edges, blue (#518ad6) for new publish/consume/call edges, grey (#666666) for unchanged edges.",
-    "recorded_at": "2026-11-26T09:34:02+01:00",
+    "note": "Explicit in-place correction (including decisions.md): User reviewed all decisions one by one and requested keeping only the 7 genuine architecture decisions (renumbered D1-D7) and removing non-decisions and B1-B6 in v1.",
+    "recorded_at": "2026-11-26T14:16:36+01:00",
     "input_sha256": "3f5a176bf8ff3e17ac5580e49cbc5a66bfb823c515052a636d737317b9c1d88d"
   },
   "versions": [
@@ -17,7 +17,7 @@
       "changes": "Initial diagram and decision documentation for the approved published architecture at revision 352; preserve markers 1-14, add minimal Register UI caller adaptation 15 and Release 16; incorporate confirmed B1/B2/B6 corrections and exclude DFEA-4916 and ignored B3/B5 review concerns.",
       "input_sha256": "3f5a176bf8ff3e17ac5580e49cbc5a66bfb823c515052a636d737317b9c1d88d",
       "approval": "2026-11-25: user explicitly selected approve-and-generate-v1: Approve the completed assessment and decisions; generate v1 draw.io, rendered PNG and matching documentation. Approval covers D1-D16, source revision 352, confirmed markers 15/16, B1/B2/B4/B6 resolved and B3/B5 explicitly ignored; DFEA-4916 excluded.",
-      "status": "Ready",
+      "status": "Draft",
       "snapshot_sha256": "803fe3064d658de6df5ef5509b38a07e0a018228f890e308f1420e9bec074696",
       "renderer": "Local Python + headless Chrome 156.0.8078.47 with mxGraph 4.2.2 and official draw.io stencils",
       "visual_review": "Updated v1 edge stroke colors in place (25 orange #ff9c51 changed version/API flows, 5 blue #518ad6 new publish/consume/call flows, 3 grey #666666 unchanged flows); geometry, bounds (2261x1831), external PAMS, absence of legend, and all 10 changed event nodes unchanged from prior verified layout.",
@@ -37,6 +37,15 @@
           "status": "Ready",
           "completed_at": "2026-11-26T13:34:11+01:00",
           "snapshot_sha256": "803fe3064d658de6df5ef5509b38a07e0a018228f890e308f1420e9bec074696"
+        },
+        {
+          "started_at": "2026-11-26T14:16:36+01:00",
+          "authorization": "User reviewed all decisions one by one and requested keeping only the 7 genuine architecture decisions (renumbered D1-D7) and removing non-decisions and B1-B6 in v1.",
+          "previous_snapshot_sha256": "803fe3064d658de6df5ef5509b38a07e0a018228f890e308f1420e9bec074696",
+          "status": "Draft",
+          "update_decisions": true,
+          "previous_input_sha256": "3f5a176bf8ff3e17ac5580e49cbc5a66bfb823c515052a636d737317b9c1d88d",
+          "non_decision_input_sha256": "c6b8dfaece95eeabc35c551ebc868d6f9f8314b6b0da5d65991b9d6137b5e4b6"
         }
       ]
     }
