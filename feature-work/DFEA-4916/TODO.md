@@ -6,7 +6,7 @@ Status: 2026-11-27. Draft rows #1-#9 approved (`initial/draft-rows.md`); v1 (dia
 
 | # | TODO | Owner | Reference |
 |---|---|---|---|
-| T1 | DFEA-4758 #7a: set the invoice office from `controlOffice` of `PreziusApplicationAcceptedEvent` v1.4.0 instead of hardcoded BAZG (field already in event, not used by billing yet) | Architect (DFEA-4758) | B9, #3 B |
+| T1 | DFEA-4758 #7a: set the invoice office from `controlOffice` of `PreziusApplicationAcceptedEvent` v1.4.0 instead of hardcoded BAZG (field already in event, not used by billing yet). Affected: `CreateInvoiceItemForApplicationUseCase` only - add input `controlOffice` (mapped from the event), use it for the `InvoiceItem` office and for the `Invoice` office (today hardcoded in invoice creation for applications, also used for the invoice business ID). Side effects without further change: SAP sales group KH0/KH1 by office; SAP command only for BAZG tenant. `CreateInvoiceItemForRegistrationUseCase` (periodic registration billing) is also hardcoded BAZG - not relevant for agreements | Architect (DFEA-4758) | B9, #3 B |
 | T2 | `PreziusInvoiceCreatedEvent` has no `billableReferences`/`billableKind` today; new version required (FORWARD, producer first) - prerequisite for #1 A and #5 F | Implementation | #8 C |
 | T3 | `DFEA_4758_AGREEMENTS` currently does not gate manual audits; audit-ui must interpret it for #6 A (#6 FF = Yes) | Implementation | #6 A, #9 |
 | T4 | Update Confluence page "ResolveInfoBannerUseCase" (new banner keys INVOICE_DRAFT / INVOICE_SENT / INVOICE_PAID) | User (manual) | #5 G |
