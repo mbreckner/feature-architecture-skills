@@ -56,7 +56,7 @@ An audit therefore references *either* its application's invoice (via
 | B) Add a second `ManualBilling` item to the application invoice for extra costs | Reuses existing model | Mixed items per invoice; ownership/cancel logic per item gets complex |
 | C) Generic position-based billing reused for APPLICATION drafts and AUDIT | One model for all drafts | Larger refactoring of `ApplicationBilling` and SAP mapping |
 
-**Recommendation:** A (reuse the `ManualBillingPosition` structure: fee rubric, cost, VAT).  **Decision/status:** Agreed 2026-11-27.
+**Recommendation:** A (reuse the `ManualBillingPosition` structure: fee rubric, cost, VAT).  **Decision/status:** Superseded 2026-11-30 - AK6.2 clarified: only the initially created costs are editable; no position model.
 
 ### D3 - Trigger for manual-audit invoices (AK6.8, AK5.9)
 
@@ -95,7 +95,7 @@ audit-scs publishes no created/deleted event today; cancel publishes `PreziusAud
 | ID | AK/page | Question or inconsistency | Impact | Status |
 |---|---|---|---|---|
 | B1 | AK4.1, AK4.1.A, AK4.7 | Inline comments: move Prezius-Info / "Meine Vereinbarungen" to DFEA-4758? | Scope of rows 2 and register-ui | Open |
-| B2 | AK4.10 | Meaning unclear (inline comment). | Scope | Open |
+| B2 | AK4.10 | Meaning unclear (inline comment). | Scope | Resolved 2026-11-30: other tenants' agreements still count for order eligibility; covered by DFEA-4758 #11 |
 | B3 | AK5.6 | Application-audit document logic reverts DFEA-4727; agreement audit form URL missing. | Rows 5, 7 | Open |
 | B4 | AK5.8 | Invoice deeplink for all audits or only agreement audits? | Row 6 | Open |
 | B5 | AK6.2 | Where are draft positions edited and released (billing-ui invoice detail?); no Figma. | Row 4 | Open |

@@ -3,7 +3,7 @@
 | ID | Topic & scope | Decision | Alternatives considered | Rationale / trade-off | Status |
 |---|---|---|---|---|---|
 | D1 | Billable kind for manual-audit invoices | New `BillableKind.AUDIT` (`billableId = auditCaseId`) for manual audits only; application audits are billed on the application invoice (`APPLICATION`, `billableId = applicationId`), so an audit references exactly one invoice | Reuse `MANUAL`; only `APPLICATION` | Clean owner per invoice and direct source filter, at the cost of an Avro enum change in invoice events | Agreed 2026-11-27 |
-| D2 | Editable draft positions | Positions on `ApplicationBilling` and new `AuditBilling`, reusing the `ManualBillingPosition` structure | Second ManualBilling item; generic draft billing | Clear ownership per billing type vs migration of existing application billings | Agreed 2026-11-27 |
+| D2 | Editable draft positions | Positions on `ApplicationBilling` and new `AuditBilling`, reusing the `ManualBillingPosition` structure | Second ManualBilling item; generic draft billing | Clear ownership per billing type vs migration of existing application billings | Superseded 2026-11-30: AK6.2 clarified - only the initially created costs (`registrationCosts` / `auditCosts`) are editable, no position model |
 | D3 | Manual-audit invoice trigger | New `PreziusAuditCaseCreatedEvent` (auditCaseId, origin, legalBasis, businessPartnerId, controlOffice) and `PreziusAuditCaseDeletedEvent` + existing `PreziusAuditCaseCanceledEvent`; no new public audit API (audit-scs has none today) | Synchronous REST audit-scs -> billing | Loose coupling vs two new events; identifiers/enums in the event avoid a new public API | Agreed 2026-11-27 |
 | D4 | Paid invoice on cancellation | No `REFUNDED` status; cancelling a PAID invoice stays `CANCELED` (existing ZKP5 correction) | New status `REFUNDED` | Consumers only need to know that the invoice is cancelled; no enum/event change | Agreed 2026-11-27 |
 | D5 | Invoice state in application/audit | Consume existing invoice events (`Created` on release, `Paid`) and derive DRAFT from own lifecycle | New draft events; UI API reads | No new billing events vs small projection in audit-scs | Agreed 2026-11-27 |
@@ -24,5 +24,6 @@
 | B14 | controlOffice of manual agreement audits | Set by the employee in the create form; only offices of the employee's tenant | Resolved |
 | B15 | Correction of AUDIT/APPLICATION invoices | Not correctable (unchanged) | Resolved |
 | B16 | Gating of NE upload = PAID (#3 F) | Not gated; no effect for orders (payment not tracked) | Resolved |
-| B17 | AK6.2 prefilled default fee editable? | Waiting for BA (comment on feature page) | Open |
-| B1-B3, B5 | AK4.x scope, AK4.10, AK5.6 application-audit documents, AK6.2 UI location | See `initial/assessment.md`; B3/B5 waiting for BA | Open |
+| B17 | AK6.2 prefilled default fee editable? | Only the initially created costs can be edited (e.g. 2000 CHF -> x CHF); no positions added/removed. Manual audit invoice: `auditCosts` 0 CHF, feeRubric HALLMARKING | Resolved 2026-11-30 |
+| B2 | AK4.10 agreements EMK-wide | Agreements of another tenant's controlOffice still count for order eligibility (certified material / hallmarking at location); covered by DFEA-4758 #11 (no tenant filter) | Resolved 2026-11-30 |
+| B1, B3, B5 | AK4.x scope, AK4.10, AK5.6 application-audit documents, AK6.2 UI location | See `initial/assessment.md`; B3/B5 waiting for BA | Open |

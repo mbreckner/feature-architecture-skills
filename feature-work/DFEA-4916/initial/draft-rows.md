@@ -2,7 +2,7 @@
 
 Style rules (user, 2026-11-27): do not mention items without change; no code-level details such as component/file names (e.g. `invoices.component`); do not repeat what a prerequisite feature already delivers (e.g. generic deeplink parameters from DFEA-4758 #7b). AUDIT and APPLICATION invoices are not correctable (no change, not mentioned).
 
-Decisions: D1=A, D2=A, D3=A, D4=B (no REFUNDED), D5=A (see decisions.md).
+Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDED), D5=A (see decisions.md).
 
 ## #1 prezius-application-service - FF: No - APPROVED 2026-11-27
 
@@ -30,13 +30,13 @@ Decisions: D1=A, D2=A, D3=A, D4=B (no REFUNDED), D5=A (see decisions.md).
 - applies to all application types (mark/licence invoices are released immediately, so their behaviour does not change)
 - no link back from invoice to application (decided 2026-11-27)
 
-## #3 prezius-billing-service - FF: No - APPROVED 2026-11-27
+## #3 prezius-billing-service - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2)
 
 **A) Extend domain model**
 - Add `InvoiceStatus.DRAFT`; transitions DRAFT -> REQUESTED (release) and DRAFT -> deleted (physical delete of invoice and items). Cancelling a PAID invoice stays `CANCELED` with ZKP5 correction
 - Add `BillableKind.AUDIT` and new Billing subtype `AuditBilling` (discriminator AUDIT, `BillingType.AUDIT` -> `BillableKind.AUDIT`)
-- Generalize `ManualBillingPosition`: `@ManyToOne` from `ManualBilling` to `Billing` (FK `BILLING_ID` already references the single billing table, no table migration); add `List<ManualBillingPosition>` to `ApplicationBilling` and `AuditBilling`
-- `ApplicationBilling`: total = `registrationCosts` + sum(positions); existing application billings get an empty list
+- `AuditBilling` has a single cost field `auditCosts` (feeRubric HALLMARKING), initially 0 CHF
+- `registrationCosts` (`ApplicationBilling`) and `auditCosts` (`AuditBilling`) can only be changed while the invoice is DRAFT; totals and VAT are recalculated
 - `paymentDueOn` stays null for DRAFT and is set on release (30 days for agreements); expiry and payment-reminder queries use `paymentDueOn`, so they ignore drafts without change
 
 **B) Adapt `CreateInvoiceItemForApplicationUseCase`** (trigger `PreziusApplicationAcceptedEvent` v1.4.0)
@@ -45,13 +45,12 @@ Decisions: D1=A, D2=A, D3=A, D4=B (no REFUNDED), D5=A (see decisions.md).
 - other types: unchanged (REQUESTED + immediate publishing)
 
 **C) New functionality: draft invoice handling** (AK6.2) - use cases need to be defined
-- add / edit / remove positions of a DRAFT invoice (`feeRubric`, `costNoVat`; VAT from `feeRubric`)
+- edit the initially created costs of a DRAFT invoice (`registrationCosts` / `auditCosts`); no positions are added or removed
 - release a DRAFT: DRAFT -> REQUESTED, set `paymentDueOn`, publish `PreziusInvoiceCreatedEvent`, send SAP command (BAZG only, existing `PublishSalesOrderCommandService`)
 - delete a DRAFT invoice
-- SAP mapping: one sales-order line per position (`feeRubric` material number) plus the registration fee line
 
 **D) New functionality: manual audit invoices** (AK6.8, AK5.9) - use cases need to be defined
-- consume new `PreziusAuditCaseCreatedEvent` (origin MANUAL, legalBasis AGREEMENT): take `businessPartnerId` and `controlOffice` from the event, create DRAFT invoice with `AuditBilling` (`billableId` = auditCaseId, no initial position)
+- consume new `PreziusAuditCaseCreatedEvent` (origin MANUAL, legalBasis AGREEMENT): take `businessPartnerId` and `controlOffice` from the event, create DRAFT invoice with `AuditBilling` (`billableId` = auditCaseId, `auditCosts` = 0 CHF)
 - consume new `PreziusAuditCaseDeletedEvent`: delete the DRAFT invoice
 - consume existing `PreziusAuditCaseCanceledEvent` (MANUAL): DRAFT -> delete, otherwise cancel invoice (existing cancel logic)
 
@@ -66,9 +65,8 @@ Decisions: D1=A, D2=A, D3=A, D4=B (no REFUNDED), D5=A (see decisions.md).
 - business partners never see DRAFT invoices
 - tenant authorization stays `office.tenant` based (works once office = `controlOffice`)
 
-**Open (waiting for BA, comment on feature page):** AK6.2 - may the prefilled default fee be changed/removed, or only additional positions be added? Determines whether the default fee is stored as `registrationCosts` or as a prefilled `ManualBillingPosition`.
 
-## #4 prezius-billing-ui - FF: No - APPROVED 2026-11-27
+## #4 prezius-billing-ui - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2)
 
 **A) Adapt invoice overview `/prezius-billing/views/invoices`**
 - add status DRAFT ("Entwurf") to status filter and labels (AK6.11)
@@ -76,7 +74,7 @@ Decisions: D1=A, D2=A, D3=A, D4=B (no REFUNDED), D5=A (see decisions.md).
 - show the reference ID (`billableBusinessId` of application / audit case) to business partners (AK6.12)
 
 **B) New functionality: complete and release DRAFT invoices** (AK6.2) - UI flow needs to be defined (no Figma yet, B5)
-- add / edit / remove positions of a DRAFT invoice (reuse the manual invoice position form)
+- edit the initially created costs of a DRAFT invoice
 - action "Rechnung freigeben" with confirmation dialog (DRAFT -> SENT)
 - action "Entwurf löschen" (AK6.3)
 - actions only for roles per AK6.13

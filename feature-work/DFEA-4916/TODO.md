@@ -17,10 +17,8 @@ Status: 2026-11-27. Draft rows #1-#9 approved (`initial/draft-rows.md`); v1 (dia
 | ID | Question | Waiting for | Affects |
 |---|---|---|---|
 | B1 | AK4.1 / 4.1.A / 4.7 ("Meine Vereinbarungen", detail actions): move to DFEA-4758? | BA | register-ui scope |
-| B2 | AK4.10 (agreement valid EMK-wide for order eligibility): meaning / move to DFEA-4758? | BA | order scope |
 | B3 | AK5.6: no document check for application audits reverts DFEA-4727 logic; should "Dokumente verwalten" show application documents? Agreement audit form URLs (DE/FR/IT/EN) missing | BA / EMK | #5 E, #6, #7b |
 | B5 | AK6.2: where are draft positions edited and released (no Figma) | BA / UX | #4 B |
-| B17 | AK6.2: may the prefilled default fee be changed/removed, or only additional positions added? (`registrationCosts` vs prefilled `ManualBillingPosition`) | BA (comment on feature page) | #3 A/B |
 | - | AK6.3: status INVOICE_REFUNDED to be changed to INVOICE_CANCELED | BA (comment on feature page) | #3 A |
 
 ## Skill updates done (2026-11-27)
@@ -28,3 +26,8 @@ Status: 2026-11-27. Draft rows #1-#9 approved (`initial/draft-rows.md`); v1 (dia
 - `~/.copilot/skills/dazit-feature-architecture-html/references/description-style.md`: section "Row conventions agreed in the DFEA-4916 review" (DFEA-4758 style, omit no-change items, no code-level names, no prerequisite repetition, roles instead of profiles, Kafka migration with compatibilityMode and `1.x` wildcards, Release row content, manual Confluence TODOs, `7a`/`7b` split).
 - `~/.copilot/skills/create-feature-architecture/SKILL.md`: reference to the new row conventions and row-by-row review.
 - `~/.copilot/skills/feature-architecture-workflow/SKILL.md`: section 3, "Row-by-row draft table review" (full row text and "what changed" inside the question form, verify in code/registries first, persist approved rows in `initial/draft-rows.md`, re-approval of changed rows).
+
+## Resolved 2026-11-30
+
+- B2 (AK4.10): agreements of another tenant still count for order eligibility; covered by DFEA-4758 #11, no FA change.
+- B17 (AK6.2): only the initially created costs are editable, no positions; D2 superseded; rows #3 A/C/D and #4 B updated (no version yet, so no V2).
