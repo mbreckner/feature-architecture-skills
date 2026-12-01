@@ -42,6 +42,11 @@ topology, integration pattern or release strategy.
   `download_confluence_page_with_attachments` to obtain the page, embedded
   draw.io source and exported PNG. **View the reference PNG**, not just its
   XML or page text. Reuse already downloaded reference files when available.
+- Feature-flag reference: the pink `DFEA-4758` markers on
+  [DFEA-4758](https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809).
+  They identify **Feature Flag**, not **Last Deployment**. Use the distinct
+  library styles in the shape catalog below; magenta alone does not identify
+  the release mechanism.
 
 ![DaziT architecture visual example (DFEA-3319)](assets/DFEA-3319-architecture-example.png)
 
@@ -75,9 +80,10 @@ topology, integration pattern or release strategy.
   inside its SCS boundary where practical, and circles on providing backends
   for synchronous APIs. Use rounded orthogonal connectors with filled
   `classic` arrowheads as in the reference.
-- Attach compact magenta release arrows to the component that actually
+- Attach compact magenta release markers to the component that actually
   interprets the release mechanism. For a UI-only flag, attach them to the
-  **UI boxes**, not banners over every backend or the whole SCS.
+  **UI boxes**, not banners over every backend or the whole SCS. Use the
+  Feature Flag ribbon, not the Last Deployment arrow.
 - Match proportions, spacing, typography, icons and connector style across
   the whole drawing. Keep correct feature-specific lifecycle colors: a
   service that was new/blue in a reference may now be existing/changed/orange.
@@ -161,7 +167,8 @@ Other fixed colors:
 - Application canvas / external system container: `fillColor=#d9d9d9` (neutral structural background, not a lifecycle state)
 - Deleted element: red cross `fillColor=#cc0000`, `strokeColor=#cc0000`
 - Change number marker: `fillColor=#ffff00` ellipse, `strokeColor=#000000`
-- Release / feature flag: `fillColor=#ff00ff` arrow, white label (`fontColor=#ffffff`)
+- Feature Flag: `fillColor=#ff00ff` notched ribbon, white Jira-key label (`fontColor=#ffffff`)
+- Last Deployment: `fillColor=#ff00ff` deployment arrow, distinct from the feature-flag ribbon
 
 For the default visual format, use `#d9d9d9` for the neutral application
 canvas and foreign-system containers, with transparent (`fillColor=none`)
@@ -246,16 +253,27 @@ touching the border or slightly overlapping it; default child
 shape=ellipse;perimeter=ellipsePerimeter;shadow=0;strokeWidth=1;fillColor=#ffff00;strokeColor=#000000;opacity=100.0;html=1;nl2Br=0;verticalAlign=middle;align=center;whiteSpace=wrap;fontStyle=1;fontSize=11;
 ```
 
-Release / feature-flag marker (compact magenta arrow, typically 90 x 30 px;
-label = the feature's Jira key, or widen for `Last Deployment`):
+Feature Flag marker (compact magenta notched ribbon, typically 100 x 30 px;
+white label = the feature's Jira key, as on DFEA-4758):
 ```
-shape=mxgraph.arrows2.arrow;dy=0;dx=18;notch=13;shadow=0;strokeWidth=1;fillColor=#ff00ff;strokeColor=#333333;opacity=100.0;html=1;nl2Br=0;verticalAlign=middle;align=center;whiteSpace=wrap;fontColor=#ffffff;fontStyle=0;fontSize=10;
+shape=mxgraph.arrows2.arrow;dy=0;dx=0;notch=15;shadow=0;strokeWidth=1;fillColor=#ff00ff;strokeColor=#333333;opacity=100.0;html=1;nl2Br=0;verticalAlign=middle;align=center;spacingLeft=1.6666666;spacingRight=0;whiteSpace=wrap;fontColor=#ffffff;fontStyle=0;fontSize=10;
 ```
 
 Mount it at the interpreting component's lower-right corner, partially
 overlapping its border (for a 180 x 80 UI: child `x=130`, `y=60`).
-Keep its label, numbered release marker and arrow tip clear of nearby boxes
-and connectors. Do not use full-width magenta banners.
+Keep its label, numbered release marker and ribbon tip clear of nearby boxes
+and connectors. Do not use full-width magenta banners. Preserve `dx=0` and
+`notch=15`; do not substitute the Last Deployment arrow and merely relabel it.
+
+Last Deployment marker (separate magenta arrow, library size 60 x 30 px;
+widen if displaying the `Last Deployment` label):
+```
+shape=mxgraph.arrows2.arrow;dy=0;dx=18.05;notch=13.22;shadow=0;strokeWidth=1;fillColor=#ff00ff;strokeColor=#333333;opacity=100.0;html=1;nl2Br=0;verticalAlign=middle;align=center;whiteSpace=wrap;fontColor=#ffffff;fontStyle=0;fontSize=10;
+```
+
+Mount this arrow only on the component deployed last when **Last Deployment**
+is the agreed release mechanism. Both symbols use `mxgraph.arrows2.arrow`,
+but their `dx` and `notch` parameters differ; they are not interchangeable.
 
 UI person glyph: two outlined children in the upper-left. Body at
 `x=10`, `y=20`, width 10, height 20:
@@ -358,8 +376,9 @@ frequent review finding. Follow these rules:
 
 Show how the feature is released; exactly one of:
 
-- **Feature Flag** — compact magenta arrow with the Jira key on every
-  interpreting component; use the full flag name in the separate Release row.
+- **Feature Flag** — compact magenta notched ribbon with the Jira key
+  (`dx=0;notch=15`) on every interpreting component; use the full flag name
+  in the separate Release row. Never use the Last Deployment arrow for a flag.
   For a UI-only flag, place it on each affected UI box, set those table rows'
   `FF?` to `Yes`, and leave background/backend rows `No`. If a backend also
   interprets the flag, mark it too. Gate only explicitly agreed functionality;
@@ -368,8 +387,9 @@ Show how the feature is released; exactly one of:
   document shape for the `App Role` / `BP Role` / `User Profile` and an edge
   from the authorizing microservice.
 - **API Gateway** — magenta flag on the API Gateway configuration.
-- **Last Deployment** — magenta arrow labelled `Last Deployment` on the
-  component deployed last.
+- **Last Deployment** — separate magenta deployment arrow
+  (`dx=18.05;notch=13.22`) labelled `Last Deployment` on the component deployed
+  last, not a feature-flag ribbon.
 
 ## Validation
 
@@ -398,7 +418,8 @@ python3 scripts/check_markers.py path/to/FEATURE-architecture.drawio path/to/FEA
 - View the rendered output next to the reference PNG. Check gray canvas,
   dashed SCS boundaries, backend/UI separation, compact box proportions,
   regular text, database/person glyphs, interface circles, filled arrowheads,
-  release arrows, readable labels and uncrossed routes.
+  the correct release symbol (Feature Flag ribbon versus Last Deployment
+  arrow), readable labels and uncrossed routes.
 - Ensure all required stencil libraries are loaded, especially
   `mxgraph.flowchart.database`; an unknown-stencil fallback is not a successful
   render. When using a browser preview, bypass file-response caching or verify
@@ -440,7 +461,9 @@ python3 scripts/check_markers.py path/to/FEATURE-architecture.drawio path/to/FEA
       `#ff9c51` (orange), unchanged ones `#666666` (grey).
 - [ ] Edge directions correct; no unintended bidirectional arrows.
 - [ ] Compact magenta release markers on the actual interpreting components;
-      UI-only flags on UI boxes, with full names/coverage in the Release row.
+      Feature Flag ribbons use `dx=0;notch=15`, not the Last Deployment arrow
+      (`dx=18.05;notch=13.22`). UI-only flags are on UI boxes, with full
+      names/coverage in the Release row.
 - [ ] No Config-Service internals, no `N:N` concentrator.
 - [ ] Validator reports no errors and no routing warnings.
 - [ ] Latest rendered diagram visually compared with the reference; current
