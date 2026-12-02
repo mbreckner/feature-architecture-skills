@@ -1,0 +1,902 @@
+{
+  "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1931633070/DFEA-4944+EMK+-+Analysen+Expertisen+%E2%80%93+Implementierung+Laboranalytik+Paket+1",
+  "captured_at": "2026-12-02T15:45:00+01:00",
+  "status": "complete",
+  "pages": [
+    {
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1931633070/DFEA-4944+EMK+-+Analysen+Expertisen+%E2%80%93+Implementierung+Laboranalytik+Paket+1",
+      "page_id": "1931633070",
+      "title": "DFEA-4944 EMK - Analysen / Expertisen – Implementierung Laboranalytik Paket 1",
+      "space": "EMK",
+      "revision": 55,
+      "revision_source": "REST GET /rest/api/content/1931633070?expand=body.storage,version -> version.number=55, version.when=2026-12-02T12:53:26.659+01:00, version.by=Breckner Markus BIT (live API value, not inferred)",
+      "previous_revisions": [
+        {
+          "revision": 45,
+          "revision_source": "REST GET /rest/api/content/1931633070?expand=version -> version.number=45, version.when=2026-11-27T16:58:59.551+01:00, version.by=Terörde Frederic BAZG (live API value, not inferred)",
+          "captured_at": "2026-12-01T09:11:40+01:00",
+          "files": [
+            {
+              "file": "page-1931633070.rev45.html",
+              "sha256": "384368b1c2a43ed584a699137838497f57225c5564955f8155a3165283557162"
+            },
+            {
+              "file": "page-1931633070.rev45.json",
+              "sha256": "371565081df62ebc740f4b19e3f79b01568067f0d1063e34c380cca6deca1f57"
+            },
+            {
+              "file": "page-1931633070.rev45.md",
+              "sha256": "db68e464e884dda8b6444a06acfa98fc58519c9e3a2eec22905adfa433bcc9c5"
+            }
+          ],
+          "diff_to_next": "page-1931633070.rev45-to-rev46.diff"
+        },
+        {
+          "revision": 46,
+          "revision_source": "REST GET /rest/api/content/1931633070?expand=body.storage,version -> version.number=46, version.when=2026-12-01T16:14:44.095+01:00, version.by=Breckner Markus BIT (live API value, not inferred)",
+          "captured_at": "2026-12-01T16:19:05+01:00",
+          "files": [
+            {
+              "file": "page-1931633070.rev46.html",
+              "sha256": "29f21f042d09b837f12343f2900179c83b404ef5a487d5096aca0a2f1f313a08"
+            },
+            {
+              "file": "page-1931633070.rev46.json",
+              "sha256": "8a71d69c2acf5b9ecca48874c2ee8ed17667fa0fafe57f0e89e735bbf0077a41"
+            },
+            {
+              "file": "page-1931633070.rev46.md",
+              "sha256": "73e07f8a7e2b509e6ab09d5051b992eaab1c6cabeb5f6ec53ff44274adc10f9e"
+            }
+          ],
+          "diff_to_next": "page-1931633070.rev46-to-rev55.diff"
+        }
+      ],
+      "ancestors": [
+        "252423787 Value Stream Einnahmen - Service Edelmetallkontrolle",
+        "257287406 EMK Geschäftsvorfälle",
+        "261234499 Features, Enablers (Umsetzungsartefakte)",
+        "284758079 Feature-Übersicht Analyse & Expertise (Story Map)"
+      ],
+      "format": "storage",
+      "local_files": {
+        "storage_html": "page-1931633070.html",
+        "rest_json": "page-1931633070.json",
+        "readable_md": "page-1931633070.md"
+      },
+      "readable_md_note": "rev55 .md derived locally with stdlib html.parser by a different converter than rev46 .md; use the storage HTML or the .diff (tag-stripped storage text) for comparison.",
+      "sha256": {
+        "page-1931633070.html": "ff497ab87ef26e6b239287266b9850ddc3ccbdcc289cd8da9cc86ac72964be60",
+        "page-1931633070.json": "8ee00724e9ba53f86cb13e18c12878a068d7edffbecae23ddee48034d2e3b9db",
+        "page-1931633070.md": "dd38b4f79eb8411735541ac9a7f953a63ca09c115d50cbf3f96751191fd48478"
+      },
+      "fetch_method": "bash fallback, live REST API (curl with jira-ca.pem and PAT from env; PAT not stored)",
+      "captured_at": "2026-12-02T13:05:00+01:00",
+      "status": "captured",
+      "change_note": "rev46->rev55: only the architecture cell changed (user pasted v1 and edited it: ANALYSIS_ABORTED renamed ABORTED, links to new pages 1967691435 'Status Diagram anaylsis', 2043388034 'Abort AnalysisSeries' and existing 786984843 'Finish analysis series', use case name AbortAnalysisSeriesUseCase, endpoint GET /api/ui/analysis-series, 'Needed?' column in the status table, AK mapping table removed, review emoticons). AK text and attachment references are identical to rev46."
+    },
+    {
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/936336029/PROV+-+Prezius+2.0+Analysen+Expertisen+Optimierungen+nach+ersten+Erfahrungen",
+      "page_id": "936336029",
+      "title": "PROV - Prezius 2.0 Analysen / Expertisen, Optimierungen nach ersten Erfahrungen",
+      "space": "VSESYS1",
+      "role": "linked",
+      "revision": 52,
+      "revision_source": "REST GET /rest/api/content/936336029?expand=body.storage,version -> version.number=52, version.when=2025-12-30T15:04:35.336+01:00, version.by=Humbert Steeve BAZG (live API value, not inferred)",
+      "ancestors": [
+        "268100390 System Prezius"
+      ],
+      "format": "storage",
+      "local_files": {
+        "storage_html": "linked/936336029/page-936336029.html",
+        "rest_json": "linked/936336029/page-936336029.json",
+        "readable_md": "linked/936336029/page-936336029.md",
+        "attachments_list_json": "linked/936336029/attachments-list.json"
+      },
+      "readable_md_note": "Derived locally with Python stdlib html.parser from the storage HTML (no external renderer). Convenience view only; storage HTML is the verbatim source.",
+      "sha256": {
+        "page-936336029.html": "3fcdd26aba719619c4ff936ff1da37169427bea23d037de2b2c85c80ea92e794",
+        "page-936336029.json": "33278c443979de1ed836b14a7ebcfe57dcc74ee873508a169de6887aceb22da3",
+        "page-936336029.md": "484672789e3146ca771faca7903ca6531fe293651a2f269a44dc7affccf42ed5",
+        "attachments-list.json": "b8b2fd938fcfef65ed25d06e93ac13119fab6f3b7fbf9b3bf93ce3bc91ce7c93"
+      },
+      "attachments_total": 0,
+      "attachments_note": "REST child attachment list returned size 0 (no attachments); no ri:attachment or ac:image references in the body.",
+      "fetch_method": "bash fallback, live REST API (curl with jira-ca.pem and PAT from env; PAT not stored)",
+      "captured_at": "2026-12-01T09:15:27+01:00",
+      "status": "captured"
+    },
+    {
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982865385",
+      "page_id": "982865385",
+      "title": "Status Transition Diagrams",
+      "space": "VSESYS1",
+      "role": "linked",
+      "revision": 71,
+      "revision_source": "REST GET /rest/api/content/982865385?expand=body.storage,version -> version.number=71, version.when=2026-11-20T12:58:15.918+01:00, version.by=Breckner Markus BIT (live API value, not inferred)",
+      "ancestors": [
+        "268100390 System Prezius",
+        "268100393 Systemarchitektur",
+        "268100407 Datensicht",
+        "887580024 Domain models",
+        "1069428283 application Domain Model"
+      ],
+      "format": "storage",
+      "local_files": {
+        "storage_html": "linked/982865385/page-982865385.html",
+        "rest_json": "linked/982865385/page-982865385.json",
+        "readable_md": "linked/982865385/page-982865385.md",
+        "attachments_list_json": "linked/982865385/attachments-list.json"
+      },
+      "readable_md_note": "Derived locally with Python stdlib html.parser from the storage HTML (no external renderer). Convenience view only; storage HTML is the verbatim source.",
+      "sha256": {
+        "page-982865385.html": "05356ec50ad7689b1637c6a3a0194676bbe25058e98521ca1928d0ea2c7b395e",
+        "page-982865385.json": "7e9848759460c552dcf74e5f6c8f479e0247414a87c01a12be601bb33dd9c8e7",
+        "page-982865385.md": "ba1a75e8c52d91a49b45ca79c044a36133fe903cf8f95c320d1c839290f54928",
+        "attachments-list.json": "eb3fb1c9a56ef48941b618ce61fd3f63808316de70b88f58445665e053147d8b"
+      },
+      "analysis_section_check": "No heading, text or macro in the storage body matches Analys*, AnalysisSeries, PositionAnalysis, Analysenserie or Protokoll (case-insensitive). Headings present: ApplicationStatus, Transitions, Conditions for changing to certain status. Page body references 0 attachments (no ri:attachment, no ac:image).",
+      "attachments_total": 7,
+      "attachments_downloaded": 0,
+      "fetch_method": "bash fallback, live REST API (curl with jira-ca.pem and PAT from env; PAT not stored)",
+      "captured_at": "2026-12-01T09:15:27+01:00",
+      "status": "captured"
+    },
+    {
+      "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/1005379499",
+      "page_id": "1005379499",
+      "title": "Benutzerprofil \"dbgr_emk_fachadmin\"",
+      "space": "DPORTPAMS",
+      "role": "linked (PAMS profile, #3)",
+      "revision": 27,
+      "revision_source": "REST version.number=27, version.when=2026-11-02T11:38:56.532+01:00 (live API value)",
+      "format": "storage",
+      "local_files": {
+        "storage_html": "linked/1005379499/page-1005379499.html",
+        "rest_json": "linked/1005379499/page-1005379499.json",
+        "readable_md": "linked/1005379499/page-1005379499.md"
+      },
+      "sha256": {
+        "page-1005379499.html": "ec49d11be280560ea8d148ae431c91a4663ac82c8e55f36bd1d73774bf74a916",
+        "page-1005379499.json": "c8e7ec5ed25be07269dcdb9dec54b3203b84eacb33c9185bbc5a8a5ad38caea6",
+        "page-1005379499.md": "22875f3233f682f3b0f11ca812be4bda9c463ec22a685268c7cfafa981ecccf8"
+      },
+      "captured_at": "2026-12-02T13:00:00+01:00",
+      "status": "captured"
+    },
+    {
+      "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/282018622",
+      "page_id": "282018622",
+      "title": "Benutzerprofil \"dbgr_emk_experte\"",
+      "space": "DPORTPAMS",
+      "role": "linked (PAMS profile, #3)",
+      "revision": 41,
+      "revision_source": "REST version.number=41, version.when=2026-11-02T12:05:09.304+01:00 (live API value)",
+      "format": "storage",
+      "local_files": {
+        "storage_html": "linked/282018622/page-282018622.html",
+        "rest_json": "linked/282018622/page-282018622.json",
+        "readable_md": "linked/282018622/page-282018622.md"
+      },
+      "sha256": {
+        "page-282018622.html": "e0b0641fb89337c559928d060c64ca2ed56c85f40a30b5c8c8f8e9bf97021979",
+        "page-282018622.json": "aca5ba374e8e67b25372ddc9de932703a6b8164c75de85db81beed96bcf0caf4",
+        "page-282018622.md": "fd4a7256f76bb111dde2503350e79da5cd0b477b1eeda317a837955950788263"
+      },
+      "captured_at": "2026-12-02T13:00:00+01:00",
+      "status": "captured"
+    },
+    {
+      "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/506773518",
+      "page_id": "506773518",
+      "title": "Benutzerprofil \"dbgr_emk_basis\"",
+      "space": "DPORTPAMS",
+      "role": "linked (PAMS profile, #3)",
+      "revision": 26,
+      "revision_source": "REST version.number=26, version.when=2026-01-07T17:31:42.884+01:00 (live API value)",
+      "format": "storage",
+      "local_files": {
+        "storage_html": "linked/506773518/page-506773518.html",
+        "rest_json": "linked/506773518/page-506773518.json",
+        "readable_md": "linked/506773518/page-506773518.md"
+      },
+      "sha256": {
+        "page-506773518.html": "d078bf5889f9b75c42231b9a95206a5a26419f70b315d99f3dc991475866e083",
+        "page-506773518.json": "165f2262901aaa2ed131c3add2d2b5f1ce7b0c90dbb656b9c3207ef7b2293dc6",
+        "page-506773518.md": "3809664230b14f319d784dd518e216e2f65f9d77f31be8d38304b9906fd587a2"
+      },
+      "captured_at": "2026-12-02T13:00:00+01:00",
+      "status": "captured"
+    },
+    {
+      "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/503562989",
+      "page_id": "503562989",
+      "title": "Benutzerprofil \"NE_emk_admin\"",
+      "space": "DPORTPAMS",
+      "role": "linked (PAMS profile, #3)",
+      "revision": 27,
+      "revision_source": "REST version.number=27, version.when=2026-11-02T12:05:40.379+01:00 (live API value)",
+      "format": "storage",
+      "local_files": {
+        "storage_html": "linked/503562989/page-503562989.html",
+        "rest_json": "linked/503562989/page-503562989.json",
+        "readable_md": "linked/503562989/page-503562989.md"
+      },
+      "sha256": {
+        "page-503562989.html": "ebfa6d599275668f01f2565fe7768d6cd8af5683f45925ad83cc5f90f9a30646",
+        "page-503562989.json": "2a04ac1d075483727b8359d275e80f244299bcb54aa197236d0f8a7a821c6c77",
+        "page-503562989.md": "220076c39b704f0934ba98ec9c75556a950815c6b63fcc4b01ed759826ff5a63"
+      },
+      "captured_at": "2026-12-02T13:00:00+01:00",
+      "status": "captured"
+    },
+    {
+      "role": "linked (PAMS child lists)",
+      "local_files": {
+        "children_607591514": "linked/pams-children/children-607591514.json",
+        "children_481894869": "linked/pams-children/children-481894869.json"
+      },
+      "note": "Child page lists of DBGR (607591514) and 'Geschäftspartnerrolle EMK NE' (481894869); NE_emk_basis (508353287) listed but not fetched",
+      "status": "captured"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "image-2026-11-10_8-8-27.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-11-10_8-8-27.png",
+      "size_bytes": 39031,
+      "attachment_id": "1949115442",
+      "version": 1,
+      "version_when": "2026-11-10T08:08:27.770+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "61b3c3cc89fbe3996f8ca49019c0ed53e9673db45dc7e1f4b3b8d843b8aa93f7",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-10_8-7-24.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-11-10_8-7-24.png",
+      "size_bytes": 181600,
+      "attachment_id": "1949115398",
+      "version": 1,
+      "version_when": "2026-11-10T08:07:25.392+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "5816ae14205fc6d00c23258f6cd711e7730dbb9b9107bbb367104df390fc7c16",
+      "status": "captured"
+    },
+    {
+      "name": "image-2025-4-28_21-23-16.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2025-4-28_21-23-16.png",
+      "size_bytes": 132244,
+      "attachment_id": "1942680008",
+      "version": 1,
+      "version_when": "2026-11-09T13:05:49.851+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "2b0551120f6b4fcd1801c0e8f7a30e8dd5ee408176ae5bcae2c41874b5d9552f",
+      "status": "captured"
+    },
+    {
+      "name": "image-2025-4-28_21-14-21.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2025-4-28_21-14-21.png",
+      "size_bytes": 45718,
+      "attachment_id": "1942680007",
+      "version": 1,
+      "version_when": "2026-11-09T13:05:49.767+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "309018cffd0bb2f1242f32d0296d84c53f351c48642d5f5ff81967caafa2f9b5",
+      "status": "captured"
+    },
+    {
+      "name": "image-2025-4-28_21-9-14.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2025-4-28_21-9-14.png",
+      "size_bytes": 71094,
+      "attachment_id": "1942680006",
+      "version": 1,
+      "version_when": "2026-11-09T13:05:49.744+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "4cbeacc970aaf73c273a2441691a1156a27d24a67b7821927e7b2cfea3e733a2",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-6_7-16-52-1.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-11-6_7-16-52-1.png",
+      "size_bytes": 15632,
+      "attachment_id": "1938495530",
+      "version": 1,
+      "version_when": "2026-11-06T07:16:52.991+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "89cccddebc77342d4d81a369d6cf9a86d51c674945aed0f0eb15e0dc58ea737d",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-6_7-16-34-1.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-11-6_7-16-34-1.png",
+      "size_bytes": 10140,
+      "attachment_id": "1938495528",
+      "version": 1,
+      "version_when": "2026-11-06T07:16:34.297+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "c0c0fd0c1046c7b53d792ba2e781b8bdaf1abf077a0a807cd9d9443c8860b0c2",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-6_7-15-55.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-11-6_7-15-55.png",
+      "size_bytes": 49037,
+      "attachment_id": "1938495524",
+      "version": 1,
+      "version_when": "2026-11-06T07:15:55.999+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "9bb913f48d4e1fbf85e6cce8ab3b59acb87fd1859e88affe5b421e2173c3b265",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-6_7-13-47.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-11-6_7-13-47.png",
+      "size_bytes": 46173,
+      "attachment_id": "1938495518",
+      "version": 1,
+      "version_when": "2026-11-06T07:13:47.634+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "4d65e87fc3e013ca44c86aade8ea8cc373b1b9402774048733c4e8978eaaf970",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-4_22-41-59.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-11-4_22-41-59.png",
+      "size_bytes": 142577,
+      "attachment_id": "1931633151",
+      "version": 1,
+      "version_when": "2026-11-04T22:41:59.689+01:00",
+      "referenced_in_page_body": true,
+      "sha256": "fc089bdf1c9c64f5430afaeb3acb1099f21932047752bdde92b1683e044a2f33",
+      "status": "captured"
+    },
+    {
+      "name": "Architekturskizze DFEA-4374.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/Architekturskizze DFEA-4374.png",
+      "size_bytes": 74920,
+      "attachment_id": "1931633061",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.242+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "ee3d4c3d6d86bed0c36cd0866f18d4cea9f724c936451290ea2fd674f2e04363",
+      "status": "captured"
+    },
+    {
+      "name": "Architekturskizze DFEA-4374",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "attachments/Architekturskizze DFEA-4374",
+      "size_bytes": 24199,
+      "attachment_id": "1931633060",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.286+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "b526e6a4636b04bb34b6d8a1ac4d96e7e8f39f8e9aec09a7048d4b8a77639318",
+      "status": "captured"
+    },
+    {
+      "name": "~Architekturskizze DFEA-4374.tmp",
+      "mime_type": "application/x-drawio-draft",
+      "local_file": "attachments/~Architekturskizze DFEA-4374.tmp",
+      "size_bytes": 24199,
+      "attachment_id": "1931633059",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.320+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "b526e6a4636b04bb34b6d8a1ac4d96e7e8f39f8e9aec09a7048d4b8a77639318",
+      "status": "captured"
+    },
+    {
+      "name": "DFEA-4475_Fakturierung&Rückerstattungen.pptx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "local_file": "attachments/DFEA-4475_Fakturierung&Rückerstattungen.pptx",
+      "size_bytes": 361694,
+      "attachment_id": "1931633058",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.338+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "21c9e88a611003d23ce7d4b94ae108764f3951225316a4696b98cafa9f6b16ae",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-18_8-4-22-1.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-18_8-4-22-1.png",
+      "size_bytes": 18496,
+      "attachment_id": "1931633057",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.354+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "6324283f36c4605d3e3c42955bf1ab9af2bf5267fd25446eb352e5f8e038562b",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-18_8-6-6.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-18_8-6-6.png",
+      "size_bytes": 77167,
+      "attachment_id": "1931633056",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.376+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "22b99534935cd7bf79cf9d95916ceeb45df4cb67089ba6c9c596b8cd010c89ce",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-18_8-7-3-1.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-18_8-7-3-1.png",
+      "size_bytes": 52060,
+      "attachment_id": "1931633055",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.415+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "09a4968fbf4afb1d5e3a078319dc8f57916a6f36100098131a4dcd07c87ab3ef",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-18_8-47-17-1.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-18_8-47-17-1.png",
+      "size_bytes": 133955,
+      "attachment_id": "1931633054",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.434+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "9b50f96918ee911942c27ce4b179d5e8262af300b7f9d4d1d6850452132f9428",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-18_10-6-0.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-18_10-6-0.png",
+      "size_bytes": 3767,
+      "attachment_id": "1931633053",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.455+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "cffc05ac589d6e3fc4215b11c934f5f54574999c1886461b9edcfa9d53cd6b3f",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-18_10-16-23.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-18_10-16-23.png",
+      "size_bytes": 10544,
+      "attachment_id": "1931633052",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.479+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "9daa4250b31f17101e864ed2743737e29a5b789cf35b03e26e6b98fe5d20e576",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-19_8-23-48.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-19_8-23-48.png",
+      "size_bytes": 9896,
+      "attachment_id": "1931633051",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.498+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "2e5ccf97e631a6fe822e10be53d202dfcb3b6ba113d1e393397b7c22e846c7f4",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-24_8-54-54.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-24_8-54-54.png",
+      "size_bytes": 19374,
+      "attachment_id": "1931633050",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.530+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "a80cbd7910af317dbb61b21683733749efb35afbc671c4db4af97321c75a0b8e",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-24_15-2-46.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-24_15-2-46.png",
+      "size_bytes": 2871,
+      "attachment_id": "1931633049",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.551+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "3bd550892f130830defc5a583804d8c9a269454296bf3a3426dfacc33dc405b3",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-24_15-3-6.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-24_15-3-6.png",
+      "size_bytes": 105199,
+      "attachment_id": "1931633048",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.576+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "275a45c4ccd39a7df9f8c091942f91af79d8d931959e100ac1d9a831a1703594",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-24_15-7-18.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-24_15-7-18.png",
+      "size_bytes": 120067,
+      "attachment_id": "1931633047",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.600+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "05eb492ecc235f590f16b871c1f43a90b7d780afed4816d6e9513cf1e98c145f",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-24_15-10-56.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-24_15-10-56.png",
+      "size_bytes": 1478,
+      "attachment_id": "1931633046",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.620+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "faf8c78b2b07849b68389bbfc81698f27d2b781f3d2d88d2d8309cb51ca78ab6",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-24_15-16-1.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-24_15-16-1.png",
+      "size_bytes": 5656,
+      "attachment_id": "1931633045",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.641+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "daabf701d865104b5f3fec18cf819cf5c94184f635013238e9b865a5078f399b",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-26_8-4-40.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-26_8-4-40.png",
+      "size_bytes": 118599,
+      "attachment_id": "1931633044",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.660+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "ed56d9ceff973ce55f693f450a8fb3dc0cf924b37f54d8c293829fa658aa1be8",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-2-26_8-5-15.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/image-2026-2-26_8-5-15.png",
+      "size_bytes": 3355,
+      "attachment_id": "1931633043",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.679+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "a9744aed197364a8117ec037d8c0bfe4d1265a83fb78a8ebfb3a209ba0df8bb8",
+      "status": "captured"
+    },
+    {
+      "name": "~Architekturskizze DFEA-4475.tmp",
+      "mime_type": "application/x-drawio-draft",
+      "local_file": "attachments/~Architekturskizze DFEA-4475.tmp",
+      "size_bytes": 18040,
+      "attachment_id": "1931633042",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.699+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "1b6c0cf2d4f6b680bddb7827043c6aec96169bab4c237b725fc212d7e1771bd0",
+      "status": "captured"
+    },
+    {
+      "name": "Architekturskizze DFEA-4475",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "attachments/Architekturskizze DFEA-4475",
+      "size_bytes": 18040,
+      "attachment_id": "1931633041",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.715+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "1b6c0cf2d4f6b680bddb7827043c6aec96169bab4c237b725fc212d7e1771bd0",
+      "status": "captured"
+    },
+    {
+      "name": "Architekturskizze DFEA-4475.png",
+      "mime_type": "image/png",
+      "local_file": "attachments/Architekturskizze DFEA-4475.png",
+      "size_bytes": 102242,
+      "attachment_id": "1931633040",
+      "version": 1,
+      "version_when": "2026-11-04T22:30:33.741+01:00",
+      "referenced_in_page_body": false,
+      "sha256": "8e8de53cffd05380f50cf6ce565ff9c5893f6fb1704af1eb66ce77be15f916ba",
+      "status": "captured"
+    },
+    {
+      "page_id": "982865385",
+      "role": "linked",
+      "name": "21-status_model_registration_application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": null,
+      "size_bytes": 99321,
+      "attachment_id": "1151185320",
+      "version": 4,
+      "version_when": "2025-10-15T13:52:25.866+02:00",
+      "referenced_in_page_body": false,
+      "status": "not downloaded – not relevant to analysis"
+    },
+    {
+      "page_id": "982865385",
+      "role": "linked",
+      "name": "21-status_model_registration_application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": null,
+      "size_bytes": 50846,
+      "attachment_id": "1151185319",
+      "version": 4,
+      "version_when": "2025-10-15T13:52:25.835+02:00",
+      "referenced_in_page_body": false,
+      "status": "not downloaded – not relevant to analysis"
+    },
+    {
+      "page_id": "982865385",
+      "role": "linked",
+      "name": "~21-status_model_registration_application.drawio.tmp",
+      "mime_type": "application/x-drawio-draft",
+      "local_file": null,
+      "size_bytes": 50846,
+      "attachment_id": "1194925117",
+      "version": 10,
+      "version_when": "2025-10-15T13:52:25.515+02:00",
+      "referenced_in_page_body": false,
+      "status": "not downloaded – not relevant to analysis"
+    },
+    {
+      "page_id": "982865385",
+      "role": "linked",
+      "name": "status_model_registration_application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": null,
+      "size_bytes": 95175,
+      "attachment_id": "1150901809",
+      "version": 1,
+      "version_when": "2025-09-13T14:21:48.743+02:00",
+      "referenced_in_page_body": false,
+      "status": "not downloaded – not relevant to analysis"
+    },
+    {
+      "page_id": "982865385",
+      "role": "linked",
+      "name": "status_model_registration_application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": null,
+      "size_bytes": 45756,
+      "attachment_id": "1150901808",
+      "version": 1,
+      "version_when": "2025-09-13T14:21:48.708+02:00",
+      "referenced_in_page_body": false,
+      "status": "not downloaded – not relevant to analysis"
+    },
+    {
+      "page_id": "982865385",
+      "role": "linked",
+      "name": "status_model_registration_application.png",
+      "mime_type": "image/png",
+      "local_file": null,
+      "size_bytes": 95175,
+      "attachment_id": "982865417",
+      "version": 21,
+      "version_when": "2025-08-11T16:20:29.475+02:00",
+      "referenced_in_page_body": false,
+      "status": "not downloaded – not relevant to analysis"
+    },
+    {
+      "page_id": "982865385",
+      "role": "linked",
+      "name": "status_model_registration_application",
+      "mime_type": "application/gliffy+json",
+      "local_file": null,
+      "size_bytes": 58651,
+      "attachment_id": "982865416",
+      "version": 21,
+      "version_when": "2025-08-11T16:20:29.448+02:00",
+      "referenced_in_page_body": false,
+      "status": "not downloaded – not relevant to analysis"
+    }
+  ],
+  "repositories": [
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-analysis-scs",
+      "current_branch": "master",
+      "head_sha": "3a6ead9c6ec3691aeaa16abcb9942d7ba76c8933",
+      "head_commit_date": "2026-11-23T13:23:21+01:00",
+      "origin_master_sha": "3a6ead9c6ec3691aeaa16abcb9942d7ba76c8933",
+      "origin_main": "absent",
+      "dirty_entries": 0,
+      "baseline_only": true
+    },
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-order-scs",
+      "current_branch": "master",
+      "head_sha": "101d41fca2c1999514ffaf36a39f6866088ee549",
+      "head_commit_date": "2026-02-12T10:32:46+01:00",
+      "origin_master_sha": "101d41fca2c1999514ffaf36a39f6866088ee549",
+      "origin_main": "absent",
+      "dirty_entries": 0,
+      "baseline_only": true
+    },
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-input-scs",
+      "current_branch": "master",
+      "head_sha": "25e5ef1d577cd5badd982092a4bb90442400eac1",
+      "head_commit_date": "2026-11-25T15:51:30+01:00",
+      "origin_master_sha": "25e5ef1d577cd5badd982092a4bb90442400eac1",
+      "origin_main": "absent",
+      "dirty_entries": 0,
+      "baseline_only": true
+    },
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-common",
+      "current_branch": "master",
+      "head_sha": "bb465e641ad8d19304d99b48694a47b9b1df9103",
+      "head_commit_date": "2026-11-26T13:45:20+01:00",
+      "origin_master_sha": "bb465e641ad8d19304d99b48694a47b9b1df9103",
+      "origin_main": "absent",
+      "dirty_entries": 0,
+      "baseline_only": true
+    },
+    {
+      "path": "/home/markusbreckner/development/projects/prezius-document-service",
+      "current_branch": "master",
+      "head_sha": "4f564e116a7b9a29585cdbebed177d96616d149e",
+      "head_commit_date": "2026-07-29T11:43:29+02:00",
+      "origin_master_sha": "4f564e116a7b9a29585cdbebed177d96616d149e",
+      "origin_main": "absent",
+      "dirty_entries": 0,
+      "baseline_only": true
+    }
+  ],
+  "additional_context": [
+    {
+      "type": "linked_pages_note",
+      "note": "Linked pages 936336029 and 982865385 fetched live via REST (role: linked) into linked/<pageId>/ on 2026-12-01 after the coordinator's request for fresh data. Existing session cache files confluence-936336029.{json,md} (2026-11-24) were NOT reused or overwritten; the cache for 982865385 was not used either. Live versions: 936336029 = v52, 982865385 = v71 (REST version.number, not inferred). Page 936336029 has 0 attachments. Page 982865385: 7 attachments listed, 0 downloaded; none has a filename or page section matching Analys/AnalysisSeries/PositionAnalysis/Analysenserie/Protokoll, so no draw.io/mxfile source was downloaded for analysis purposes."
+    },
+    {
+      "type": "repository_note",
+      "note": "Read-only baselines (git rev-parse HEAD, branch --show-current, log -1 %cI, rev-parse origin/master, git --no-optional-locks status --porcelain). No pull/fetch/checkout. No separate UI repo matching *analysis* or *-ui* exists under projects/; the only match is prezius-analysis-scs (listed above)."
+    },
+    {
+      "type": "session_cache_note",
+      "note": "Session cache ~/.copilot/session-state/08b135e0-bee7-410c-aed8-8275080028c1/files/confluence-1931633070.{md,json} dated 2026-11-24 was NOT reused or overwritten; fresh live fetch was requested. Cached version/revision not recorded in that cache."
+    },
+    {
+      "type": "attachment_note",
+      "note": "The bundled fetch-confluence-attachment-list.sh returns only attachments referenced in the page body (10 of 32). All 32 attachments were downloaded via the unfiltered REST list (/rest/api/content/1931633070/child/attachment). referenced_in_page_body is derived from ri:attachment filenames in the storage body; drawio macro diagramName parameters: none found."
+    },
+    {
+      "type": "links_noticed_not_fetched",
+      "note": "Per contract, linked items below were noticed in the page body and NOT fetched.",
+      "links": [
+        {
+          "kind": "confluence_url",
+          "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/936336029/PROV+-+Prezius+2.0+Analysen+Expertisen+Optimierungen+nach+ersten+Erfahrungen",
+          "title": "PROV - Prezius 2.0 Analysen / Expertisen, Optimierungen nach ersten Erfahrungen - System Prezius"
+        },
+        {
+          "kind": "confluence_page_link",
+          "space": "DAZUIC",
+          "title": "Anforderungen Wizard"
+        },
+        {
+          "kind": "confluence_page_link",
+          "space": "EZVARCH",
+          "title": "Feature - Anforderungen DoR Architektur"
+        },
+        {
+          "kind": "confluence_page_link",
+          "space": "EZVARCH",
+          "title": "Style Guide Prozessartefakte"
+        },
+        {
+          "kind": "jira_macro",
+          "key": "DFEA-4944",
+          "server": "Jira",
+          "serverId": "edb5d89c-a7c0-3ad9-8d19-5c4797a2779f"
+        },
+        {
+          "kind": "jira_macro",
+          "key": "BAZGEPIC-67",
+          "server": "Jira",
+          "serverId": "edb5d89c-a7c0-3ad9-8d19-5c4797a2779f"
+        },
+        {
+          "kind": "external_url",
+          "url": "https://intranet.collab.admin.ch/efd/bazg/fr-ch/kernaufgaben/zoll/nichtzollrechtliche-erlasse/edelmetallkontrolle/PublishingImages/Pages/laborakkreditierung/Manuel%20de%20qualit%c3%a9%20V2026%2801%29.pdf",
+          "title": "QMH EMK V-2026"
+        },
+        {
+          "kind": "local_link",
+          "url": "http://localhost:47933/?ulfitem=... (file-share item: 2025_Gestion_Interface_Analyses\\DemoCMPapp (1).mp4)",
+          "title": "DemoCMPapp (1).mp4"
+        },
+        {
+          "kind": "mailto",
+          "url": "mailto:architektur@bazg.admin.ch",
+          "title": "architektur@bazg.admin.ch"
+        }
+      ]
+    },
+    {
+      "type": "user_context",
+      "file": "additional-context.md",
+      "date": "2026-12-01",
+      "effect": "clarifies treatment (G detailed, A-F high level, first draft without diagram); does not override any AK"
+    },
+    {
+      "type": "user_context",
+      "file": "additional-context.md",
+      "date": "2026-12-01",
+      "effect": "B2 resolved (dbgr_emk_experte, NE_emk_admin); B3 withdrawn - MVP table removed in page rev 46; clarifies, no AK override"
+    },
+    {
+      "type": "user_review",
+      "date": "2026-12-02",
+      "file": "additional-context.md",
+      "note": "Review feedback on v1 draft and answers (B4 superseded, D5 refined, D6, B2 extended)"
+    },
+    {
+      "type": "repository_note",
+      "note": "2026-12-02: repository HEADs re-checked for prezius-analysis-scs (3a6ead9c) and prezius-input-scs (25e5ef1d) - identical to the recorded baselines; read-only inspection of PreziusLegacyFileAvailableEvent producer/consumer and @PreAuthorize usage."
+    },
+    {
+      "type": "user_review",
+      "date": "2026-12-02T15:33",
+      "file": "additional-context.md",
+      "note": "B4 reopened (asked business), PAMS role names agreed, one feature flag for the whole feature"
+    }
+  ],
+  "missing": [
+    {
+      "resource": "2025_Gestion_Interface_Analyses (Bachelor thesis documentation) and DemoCMPapp (1).mp4",
+      "location": "internal file share via localhost ULF link",
+      "reason": "Not a Confluence resource; not reachable from this environment",
+      "impact": "Non-blocking: A-F are described high level; details are specified by devs with the lab"
+    },
+    {
+      "resource": "QMH EMK V-2026 (Manuel de qualite V2026(01).pdf)",
+      "location": "intranet.collab.admin.ch",
+      "reason": "Intranet document outside Confluence, not fetched",
+      "impact": "Non-blocking for the architecture; relevant for validation/signature rules during implementation"
+    },
+    {
+      "resource": "Linked pages 'Anforderungen Wizard', 'Feature - Anforderungen DoR Architektur', 'Style Guide Prozessartefakte'",
+      "location": "Confluence template links",
+      "reason": "Generic page-template links, not feature content",
+      "impact": "None"
+    },
+    {
+      "resource": "PAMS profile NE_emk_basis (508353287)",
+      "reason": "Not fetched",
+      "impact": "Non-blocking: read access to lab master data reuses analysis_#read; verify NE_emk_basis holds it when updating PAMS"
+    },
+    {
+      "resource": "New pages 1967691435 (Status Diagram anaylsis), 2043388034 (Abort AnalysisSeries)",
+      "reason": "Only linked from the architecture cell (created by the user), content not needed for this version",
+      "impact": "None; links preserved"
+    }
+  ],
+  "status_note": "Refreshed 2026-12-01: feature page revision 45 -> 46 (version.by Breckner Markus BIT, when 2026-12-01T16:14:44.095+01:00); rev45 files kept as page-1931633070.rev45.*, diff in page-1931633070.rev45-to-rev46.diff; the 32 attachments are unchanged (all version 1, no downloads needed). Previous status: Feature page (rev 45), all 32 attachments, linked PROV page (rev 52) and Status Transition Diagrams page (rev 71, no analysis section) captured. Non-Confluence resources listed under missing; none blocks the architecture decisions."
+}
