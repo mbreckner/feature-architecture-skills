@@ -2,7 +2,7 @@
 
 Style rules (user, 2026-11-27): do not mention items without change; no code-level details such as component/file names (e.g. `invoices.component`); do not repeat what a prerequisite feature already delivers (e.g. generic deeplink parameters from DFEA-4758 #7b). AUDIT and APPLICATION invoices are not correctable (no change, not mentioned).
 
-Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDED), D5=A (see decisions.md).
+Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDED), D5=A, D6=A (reuse ALVA-286 dialog) (see decisions.md).
 
 ## #1 prezius-application-service - FF: No - APPROVED 2026-11-27
 
@@ -30,7 +30,7 @@ Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDE
 - applies to all application types (mark/licence invoices are released immediately, so their behaviour does not change)
 - no link back from invoice to application (decided 2026-11-27)
 
-## #3 prezius-billing-service - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2)
+## #3 prezius-billing-service - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2), changed 2026-12-02 (B5/D6, pending re-approval)
 
 **A) Extend domain model**
 - Add `InvoiceStatus.DRAFT`; transitions DRAFT -> REQUESTED (release) and DRAFT -> deleted (physical delete of invoice and items). Cancelling a PAID invoice stays `CANCELED` with ZKP5 correction
@@ -44,10 +44,11 @@ Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDE
 - AGREEMENT_TYPE_ONE / AGREEMENT_TYPE_TWO / AGREEMENT_MATERIAL_PREINSPECTION: create invoice with status DRAFT (costs from DFEA-4758 #7a); no SAP command and no `PreziusInvoiceCreatedEvent` yet
 - other types: unchanged (REQUESTED + immediate publishing)
 
-**C) New functionality: draft invoice handling** (AK6.2) - use cases need to be defined
+**C) New functionality: draft invoice handling** (AK6.2, D6) - use cases need to be defined
+- provide the single editable position of a DRAFT APPLICATION / AUDIT invoice (fee rubric, cost without/with VAT) for the edit dialog (#4 B): extend the invoice positions query introduced by ALVA-286 to these invoices
 - edit the initially created costs of a DRAFT invoice (`registrationCosts` / `auditCosts`); no positions are added or removed
 - release a DRAFT: DRAFT -> REQUESTED, set `paymentDueOn`, publish `PreziusInvoiceCreatedEvent`, send SAP command (BAZG only, existing `PublishSalesOrderCommandService`)
-- delete a DRAFT invoice
+- delete a DRAFT invoice: only triggered by #3 D / #3 E, no UI action (AK6.3)
 
 **D) New functionality: manual audit invoices** (AK6.8, AK5.9) - use cases need to be defined
 - consume new `PreziusAuditCaseCreatedEvent` (origin MANUAL, legalBasis AGREEMENT): take `businessPartnerId` and `controlOffice` from the event, create DRAFT invoice with `AuditBilling` (`billableId` = auditCaseId, `auditCosts` = 0 CHF)
@@ -66,20 +67,20 @@ Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDE
 - tenant authorization stays `office.tenant` based (works once office = `controlOffice`)
 
 
-## #4 prezius-billing-ui - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2)
+## #4 prezius-billing-ui - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2), changed 2026-12-02 (B5/D6, pending re-approval)
 
 **A) Adapt invoice overview `/prezius-billing/views/invoices`**
 - add status DRAFT ("Entwurf") to status filter and labels (AK6.11)
 - add AUDIT ("Audit") to service filter (`billableKind`) and labels (AK6.11)
 - show the reference ID (`billableBusinessId` of application / audit case) to business partners (AK6.12)
 
-**B) New functionality: complete and release DRAFT invoices** (AK6.2) - UI flow needs to be defined (no Figma yet, B5)
-- edit the initially created costs of a DRAFT invoice
-- action "Rechnung freigeben" with confirmation dialog (DRAFT -> SENT)
-- action "Entwurf löschen" (AK6.3)
-- actions only for roles per AK6.13
+**B) New functionality: complete and release DRAFT invoices in the 3-dot menu of the invoice overview** (AK6.2, B5, D6)
+- actions only for DRAFT invoices and roles per AK6.13; no invoice detail view for agreement invoices
+- action "Rechnung bearbeiten": opens the dialog "Rechnungspositionen korrigieren" (ALVA-286) in an edit-draft mode - single position with read-only fee rubric, editable amount, VAT and total recalculated, adding/removing positions hidden; saves via #3 C
+- action "Rechnung freigeben" (working label): confirmation dialog (existing confirmation dialog pattern with new texts), then releases the invoice via #3 C (DRAFT -> SENT)
+- no manual "Entwurf löschen": drafts are only deleted on application cancellation or manual audit deletion/cancellation (AK6.3)
 
-## #5 prezius-audit-service - FF: No - APPROVED 2026-11-27
+## #5 prezius-audit-service - FF: No - APPROVED 2026-11-27, changed 2026-12-02 (B3, pending re-approval)
 
 **A) Extend domain model**
 - Add nullable fields `invoiceSentAt` and `invoicePaidAt` to `AuditCase`, set from the invoice events (see F); no migration default
@@ -97,8 +98,10 @@ Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDE
 **D) Adapt `CloseAuditCaseUseCase`** (AK5.7)
 - legalBasis AGREEMENT (manual and application audits) can be closed without uploaded report
 
-**E) Adapt `SubmitAuditDocumentsUseCase`** (AK5.6, pending B3)
-- application audits with legalBasis AGREEMENT: no check whether a new document was uploaded; manual audits keep the check
+**E) Adapt `SubmitAuditDocumentsUseCase`** (AK5.6, B3)
+- application audits with legalBasis AGREEMENT: the first submission after entering REVIEWING_DOCUMENTS needs no uploaded document (documents may already be part of the application)
+- after an employee requests further documents, the existing upload check applies again
+- manual audits keep the check (upload under "Nachweise" required)
 
 **F) Consume `PreziusInvoiceCreatedEvent` and `PreziusInvoicePaidEvent`** (new consumers, D5, AK5.3, AK6.9; new versions with `billableReferences` / `BillableKind.AUDIT`, see #8)
 - `billableKind` AUDIT: match `billableId` = auditCaseId (manual audits)
@@ -166,10 +169,9 @@ Feature flag `DFEA_4758_AGREEMENTS` (reused, defined in DFEA-4758 #16)
 **A) Consume new Kafka event versions**
 - `PreziusInvoiceCreatedEvent`: new version with `BillableKind.AUDIT` (see #8); consumer has to update before billing publishes AUDIT invoices
 
-## #7b prezius-input-ui - FF: No - APPROVED 2026-11-27
+## #7b prezius-input-ui - FF: No - APPROVED 2026-11-27, changed 2026-12-02 (B3 note removed, pending re-approval)
 
 **A) Extend audit document view for legalBasis AGREEMENT** (AK5.6)
 - add AGREEMENT to `LegalBasis` (form link is resolved by the `legalBasis` query parameter from audit-ui)
 - add form download label and URLs (DE/FR/IT/EN) for "Audit Vereinbarungen"; URLs still to be provided by EMK
 
-**Open (B3, waiting for BA):** AK5.6 - for application audits, should "Dokumente verwalten" show the documents of the application instead of the audit?

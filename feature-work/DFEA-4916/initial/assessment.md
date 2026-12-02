@@ -15,7 +15,7 @@ architecture cell; it will be replaced by this feature's own cell.
 | 1 - prezius-application-service | React to invoice payment/expiry for agreement applications and trigger draft/cancel/refund via its existing lifecycle events. | AK6.1, AK6.4, AK6.5, AK6.7 |
 | 2 - prezius-application-ui | Show the application invoice deeplink (EMK from draft, business partner from sent); Prezius-Info items if kept here. | AK6.6, AK4.1, AK4.1.A, AK4.7, AK4.10 |
 | 3 - prezius-billing-service | Draft invoices with editable positions, release, delete, refund; separate invoice for manual agreement audits; NE upload as payment; search/authorization. | AK6.0-AK6.4, AK6.7-AK6.9, AK6.11-AK6.14, AK5.9 |
-| 4 - prezius-billing-ui | Edit/release/delete drafts, new statuses, filter by draft and source, reference ID, deeplink parameters. | AK6.2, AK6.3, AK6.11, AK6.12 |
+| 4 - prezius-billing-ui | Edit and release drafts via the 3-dot menu, new statuses, filter by draft and source, reference ID, deeplink parameters. | AK6.2, AK6.3, AK6.11, AK6.12 |
 | 5 - prezius-audit-service | Manual "Audit Vereinbarungen" for agreement holders in all offices, invoice trigger, payment info, closing without report. | AK5.2, AK5.3, AK5.7, AK5.9, AK6.8, AK6.9 |
 | 6 - prezius-audit-ui | Create agreement audits, invoice info banner and deeplink, close without report. | AK5.2, AK5.3, AK5.7, AK5.8 |
 | 7 - prezius-input-service / -ui | Agreement audit documents and form link; invoice documents for audit invoices. | AK5.6, AK6.14 |
@@ -90,15 +90,28 @@ audit-scs publishes no created/deleted event today; cancel publishes `PreziusAud
 
 **Recommendation:** A.  **Decision/status:** Agreed 2026-11-27 (see `decisions.md`).
 
+### D6 - UI for editing DRAFT costs (AK6.2, B5)
+
+Only the single initially created cost is editable (B17). ALVA-286 (unmerged,
+2026-11-24) introduces "Rechnungspositionen korrigieren" for manual invoices:
+positions table with editable amounts, VAT and total, plus adding positions.
+
+| Option | Pros | Cons |
+|---|---|---|
+| A) Reuse the ALVA-286 dialog in an edit-draft mode (single position, add/remove hidden); extend its positions query to DRAFT APPLICATION/AUDIT invoices; new edit/release endpoints | One cost-editing UI, shared VAT/total logic | Depends on ALVA-286 being merged; mode switch in a shared dialog |
+| B) New small dialog (read-only fee rubric, amount, VAT, total) | Independent of ALVA-286 | Duplicated UI/VAT logic |
+
+**Recommendation:** A.  **Decision/status:** Agreed 2026-12-02 (see `decisions.md`).
+
 ## Business questions
 
 | ID | AK/page | Question or inconsistency | Impact | Status |
 |---|---|---|---|---|
 | B1 | AK4.1, AK4.1.A, AK4.7 | Inline comments: move Prezius-Info / "Meine Vereinbarungen" to DFEA-4758? | Scope of rows 2 and register-ui | Open |
 | B2 | AK4.10 | Meaning unclear (inline comment). | Scope | Resolved 2026-11-30: other tenants' agreements still count for order eligibility; covered by DFEA-4758 #11 |
-| B3 | AK5.6 | Application-audit document logic reverts DFEA-4727; agreement audit form URL missing. | Rows 5, 7 | Open |
-| B4 | AK5.8 | Invoice deeplink for all audits or only agreement audits? | Row 6 | Open |
-| B5 | AK6.2 | Where are draft positions edited and released (billing-ui invoice detail?); no Figma. | Row 4 | Open |
+| B3 | AK5.6 | Application-audit document logic reverts DFEA-4727; agreement audit form URL missing. | Rows 5, 7 | Resolved 2026-12-02: AK kept - first submission of agreement application audits without upload, check applies after a further document request; manual audits unchanged; documents stay in audit context. Form URLs still to be provided by EMK |
+| B4 | AK5.8 | Invoice deeplink for all audits or only agreement audits? | Row 6 | Resolved: only agreement audits |
+| B5 | AK6.2 | Where are draft positions edited and released (billing-ui invoice detail?); no Figma. | Row 4 | Resolved 2026-12-02: 3-dot menu "Rechnung bearbeiten" / "Rechnung freigeben"; no detail view; no manual draft deletion (see D6) |
 | B6 | AK6.0 | V1 fee CHF 2000 (AK, DFEA-4758) vs CHF 2500 (Verrechnungsprinzipien). | Row 3 | Resolved: CHF 2000; 2500 was an assessment error |
 | B7 | AK6.0 | "SAP elements?": fee rubrics / material numbers for audit effort and optional costs. | Row 3, SAP mapping | Resolved: defined in DFEA-4758 |
 | B8 | AK6.13 | `dbgr_emk_fachadmin`: BOTH read vs BAZG update? | Row 9 | Resolved: no change, handled in DFEA-4758 |
