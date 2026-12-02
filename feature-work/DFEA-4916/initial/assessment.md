@@ -13,7 +13,7 @@ architecture cell; it will be replaced by this feature's own cell.
 | Component | Business-level change | AKs |
 |---|---|---|
 | 1 - prezius-application-service | React to invoice payment/expiry for agreement applications and trigger draft/cancel/refund via its existing lifecycle events. | AK6.1, AK6.4, AK6.5, AK6.7 |
-| 2 - prezius-application-ui | Show the application invoice deeplink (EMK from draft, business partner from sent); Prezius-Info items if kept here. | AK6.6, AK4.1, AK4.1.A, AK4.7, AK4.10 |
+| 2 - prezius-application-ui | Show the application invoice deeplink (EMK from draft, business partner from sent). AK4.x (Prezius Info) is covered by DFEA-4758 (B1). | AK6.6 |
 | 3 - prezius-billing-service | Draft invoices with editable positions, release, delete, refund; separate invoice for manual agreement audits; NE upload as payment; search/authorization. | AK6.0-AK6.4, AK6.7-AK6.9, AK6.11-AK6.14, AK5.9 |
 | 4 - prezius-billing-ui | Edit and release drafts via the 3-dot menu, new statuses, filter by draft and source, reference ID, deeplink parameters. | AK6.2, AK6.3, AK6.11, AK6.12 |
 | 5 - prezius-audit-service | Manual "Audit Vereinbarungen" for agreement holders in all offices, invoice trigger, payment info, closing without report. | AK5.2, AK5.3, AK5.7, AK5.9, AK6.8, AK6.9 |
@@ -107,7 +107,7 @@ positions table with editable amounts, VAT and total, plus adding positions.
 
 | ID | AK/page | Question or inconsistency | Impact | Status |
 |---|---|---|---|---|
-| B1 | AK4.1, AK4.1.A, AK4.7 | Inline comments: move Prezius-Info / "Meine Vereinbarungen" to DFEA-4758? | Scope of rows 2 and register-ui | Open |
+| B1 | AK4.1, AK4.1.A, AK4.7 | Inline comments: move Prezius-Info / "Meine Vereinbarungen" to DFEA-4758? | Scope of rows 2 and register-ui | Resolved 2026-12-02: AKs stay on the page but are already covered by DFEA-4758; no DFEA-4916 rows |
 | B2 | AK4.10 | Meaning unclear (inline comment). | Scope | Resolved 2026-11-30: other tenants' agreements still count for order eligibility; covered by DFEA-4758 #11 |
 | B3 | AK5.6 | Application-audit document logic reverts DFEA-4727; agreement audit form URL missing. | Rows 5, 7 | Resolved 2026-12-02: AK kept - first submission of agreement application audits without upload, check applies after a further document request; manual audits unchanged; documents stay in audit context. Form URLs still to be provided by EMK |
 | B4 | AK5.8 | Invoice deeplink for all audits or only agreement audits? | Row 6 | Resolved: only agreement audits |

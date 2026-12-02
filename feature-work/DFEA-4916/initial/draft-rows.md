@@ -30,7 +30,7 @@ Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDE
 - applies to all application types (mark/licence invoices are released immediately, so their behaviour does not change)
 - no link back from invoice to application (decided 2026-11-27)
 
-## #3 prezius-billing-service - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2), changed 2026-12-02 (B5/D6, pending re-approval)
+## #3 prezius-billing-service - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2), changed 2026-12-02 (B5/D6, RE-APPROVED 2026-12-02)
 
 **A) Extend domain model**
 - Add `InvoiceStatus.DRAFT`; transitions DRAFT -> REQUESTED (release) and DRAFT -> deleted (physical delete of invoice and items). Cancelling a PAID invoice stays `CANCELED` with ZKP5 correction
@@ -67,7 +67,7 @@ Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDE
 - tenant authorization stays `office.tenant` based (works once office = `controlOffice`)
 
 
-## #4 prezius-billing-ui - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2), changed 2026-12-02 (B5/D6, pending re-approval)
+## #4 prezius-billing-ui - FF: No - APPROVED 2026-11-27, changed 2026-11-30 (AK6.2), changed 2026-12-02 (B5/D6, RE-APPROVED 2026-12-02)
 
 **A) Adapt invoice overview `/prezius-billing/views/invoices`**
 - add status DRAFT ("Entwurf") to status filter and labels (AK6.11)
@@ -80,7 +80,7 @@ Decisions: D1=A, D2 superseded 2026-11-30 (no positions), D3=A, D4=B (no REFUNDE
 - action "Rechnung freigeben" (working label): confirmation dialog (existing confirmation dialog pattern with new texts), then releases the invoice via #3 C (DRAFT -> SENT)
 - no manual "Entwurf löschen": drafts are only deleted on application cancellation or manual audit deletion/cancellation (AK6.3)
 
-## #5 prezius-audit-service - FF: No - APPROVED 2026-11-27, changed 2026-12-02 (B3, pending re-approval)
+## #5 prezius-audit-service - FF: No - APPROVED 2026-11-27, changed 2026-12-02 (B3, RE-APPROVED 2026-12-02)
 
 **A) Extend domain model**
 - Add nullable fields `invoiceSentAt` and `invoicePaidAt` to `AuditCase`, set from the invoice events (see F); no migration default
@@ -169,7 +169,7 @@ Feature flag `DFEA_4758_AGREEMENTS` (reused, defined in DFEA-4758 #16)
 **A) Consume new Kafka event versions**
 - `PreziusInvoiceCreatedEvent`: new version with `BillableKind.AUDIT` (see #8); consumer has to update before billing publishes AUDIT invoices
 
-## #7b prezius-input-ui - FF: No - APPROVED 2026-11-27, changed 2026-12-02 (B3 note removed, pending re-approval)
+## #7b prezius-input-ui - FF: No - APPROVED 2026-11-27, changed 2026-12-02 (B3 note removed, RE-APPROVED 2026-12-02)
 
 **A) Extend audit document view for legalBasis AGREEMENT** (AK5.6)
 - add AGREEMENT to `LegalBasis` (form link is resolved by the `legalBasis` query parameter from audit-ui)

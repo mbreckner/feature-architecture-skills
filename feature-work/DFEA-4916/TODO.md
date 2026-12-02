@@ -1,6 +1,6 @@
 # DFEA-4916 - TODOs and open points
 
-Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b changed 2026-12-02 (re-approval pending) (`initial/draft-rows.md`); v1 (diagram + HTML) not yet created.
+Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b changed and re-approved 2026-12-02; no open business questions (`initial/draft-rows.md`); v1 (diagram + HTML) not yet created.
 
 ## Before v1
 
@@ -17,7 +17,6 @@ Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b c
 
 | ID | Question | Waiting for | Affects |
 |---|---|---|---|
-| B1 | AK4.1 / 4.1.A / 4.7 ("Meine Vereinbarungen", detail actions): move to DFEA-4758? | BA | register-ui scope |
 | - | AK5.6: agreement audit form URLs (DE/FR/IT/EN) missing | EMK | #7b |
 | - | AK6.3: status INVOICE_REFUNDED to be changed to INVOICE_CANCELED | BA (comment on feature page) | #3 A |
 
@@ -35,4 +34,6 @@ Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b c
 ## Resolved 2026-12-02
 
 - B3 (AK5.6): kept; first submission of agreement application audits without upload, check applies after a further document request; manual audits unchanged; documents stay in audit context. Row #5 E refined, #7b open note removed.
+- B1 (AK4.x): AKs stay on the page, already covered by DFEA-4758; no DFEA-4916 rows.
+- Rows #3 C, #4 B, #5 E, #7b re-approved by the user.
 - B5 (AK6.2): 3-dot menu "Rechnung bearbeiten" (D6: reuse ALVA-286 dialog) and "Rechnung freigeben"; no detail view; "Entwurf löschen" dropped. Rows #3 C and #4 B updated.
