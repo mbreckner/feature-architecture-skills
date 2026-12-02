@@ -3,12 +3,12 @@
   "feature_key": "DFEA-4944",
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1931633070/DFEA-4944+EMK+-+Analysen+Expertisen+%E2%80%93+Implementierung+Laboranalytik+Paket+1",
   "phase": "draft",
-  "latest_version": 1,
-  "review_dir": "initial",
+  "latest_version": 2,
+  "review_dir": "reviews/v2",
   "approval": {
-    "note": "User 2026-12-01 16:25: \"Please create v1 even though B1 is still open. But no diagram, only the html table\". Decisions D1=A, D2=A, D3=A, D4=A, D5=B agreed; B2/B4/B5 resolved, B3 withdrawn (page rev 46), B1 explicitly deferred.",
-    "recorded_at": "2026-12-01T16:25:29+01:00",
-    "input_sha256": "9a9b80b4063e81396dc3d1aac0acfcab6faf14440dff89eba409f3848638f425"
+    "note": "User 2026-12-02 (form): approve next version (\"v1.1\", produced as v2) with rev 55 edits, ABORTED rename, B4 superseded (legacy fallback only for non-integrated methods), D5 refined (in-app Prüfberichtseditor), D6=A (reuse PreziusLegacyFileAvailableEvent), B2 extended (fachadmin may abort); B1 still deferred.",
+    "recorded_at": "2026-12-02T13:36:32+01:00",
+    "input_sha256": "aa1cac2558400d3346c9cbc79ef98d1ee44b37d47e7f41c0801633b6800a5e87"
   },
   "versions": [
     {
@@ -17,6 +17,14 @@
       "changes": "Initial architecture: new terminal AnalysisSeries status ANALYSIS_ABORTED with manual/automatic abort (G), lab protocol flow mapped onto existing statuses (D1), A-F high level in analysis-scs (D4/D5); HTML table only, diagram pending",
       "input_sha256": "9a9b80b4063e81396dc3d1aac0acfcab6faf14440dff89eba409f3848638f425",
       "approval": "User 2026-12-01 16:25: \"Please create v1 even though B1 is still open. But no diagram, only the html table\". Decisions D1=A, D2=A, D3=A, D4=A, D5=B agreed; B2/B4/B5 resolved, B3 withdrawn (page rev 46), B1 explicitly deferred.",
+      "status": "Superseded Draft"
+    },
+    {
+      "number": 2,
+      "created_at": "2026-12-02T13:36:33+01:00",
+      "changes": "v1.1: rev 55 edits taken over (ABORTED, use-case/status links, AbortAnalysisSeriesUseCase, endpoint), #1E concrete protocol use cases, legacy fallback only for non-integrated methods (B4), Prüfberichtseditor (D5), PDF handover via existing event (D6), PAMS roles concretised (fachadmin abort + new lab admin role); HTML only, diagram pending",
+      "input_sha256": "aa1cac2558400d3346c9cbc79ef98d1ee44b37d47e7f41c0801633b6800a5e87",
+      "approval": "User 2026-12-02 (form): approve next version (\"v1.1\", produced as v2) with rev 55 edits, ABORTED rename, B4 superseded (legacy fallback only for non-integrated methods), D5 refined (in-app Prüfberichtseditor), D6=A (reuse PreziusLegacyFileAvailableEvent), B2 extended (fachadmin may abort); B1 still deferred.",
       "status": "Draft"
     }
   ]

@@ -1,0 +1,264 @@
+--- rev46 (storage text)
++++ rev55 (storage text)
+@@ -138,13 +138,248 @@
+ Betroffene Systeme
+ (Feature Architektur)
+ -
+-Prezius
+-Yellow
+-ARCHITEKTUR
++Scope note: AK section G and the mapping of the lab flow onto the
++AnalysisSeries
++status model are described in detail. Sections A-F are described high level on purpose: screens, calculation details, scale interface, user and template management are specified by the development team together with the lab staff during implementation.
+ #
+ Component
+ FF?
+ Description
++1
++prezius-analysis-service
++Domain / use cases
++Yes
++A) Extend status model
++AnalysisSeriesStatus
++(AK.G0)
++see
++status transiton diagram here
++Add terminal status
++ABORTED
++("Analyse abgebrochen")
++New transitions
++DRAFT
++/
++ANALYSIS_STARTED
++/
++RESULT_AVAILABLE
++→
++ABORTED
++Existing transitions unchanged:
++DRAFT
++→
++ANALYSIS_STARTED
++→
++RESULT_AVAILABLE
++→
++DONE
++No new
++PositionAnalysisStatus
++: "zurückgestellt" is the existing
++DEFERRED
++No new status for the integrated lab protocol (see E); no migration of existing series
++B) New use case "AbortAnalysisSeriesUseCase"
++(AK.G1-G3) -
++Use cases
++See
++use case documentation here
++Allowed for series not in
++DONE
++/
++ABORTED
++; requires the abort permission (#3)
++Sets all open position analyses (
++IN_REVIEW
++,
++RESULT_AVAILABLE
++) to
++DEFERRED
++and the series to
++ABORTED
++; deferred positions can be added to a new series as today
++From
++RESULT_AVAILABLE
++only if no position analysis is
++DONE
++(proposal, open question B1)
++Imported results and protocol/test report documents remain as history
++No new event: the abort stays internal to analysis-scs, like today's deferral when finishing a series; the series/test report references in
++prezius-order-scs
++are replaced when the position is submitted in a new series
++C) Modify use case "Finish analysis series"
++(AK.G4)
++See
++use case documentation here
++If, after finishing/deferring the open positions, every position analysis is
++DEFERRED
++, the series moves to
++ABORTED
++instead of
++DONE
++; otherwise
++DONE
++as today
++Evaluated only when the series is finished; a series whose positions were deferred by finishing the same order position in another series stays open until it is finished or aborted
++Automatic
++DONE
++when the last position analysis is finished individually is unchanged
++D) Extend search analysis series
++(AK.G5)
++GET /api/ui/analysis-series
++Status filter accepts
++ABORTED
++E) Integrated lab protocols within the existing lifecycle
++(AK.A1-A3, E1-E4, F1, F4, F5) - high level
++Use cases need to be defined
++for the protocols of the test methods
++GOLD_CUPELLATION
++("Kupellation Au") and
++ED_XRF_ANALYSIS
++("ED-XRF")
++DRAFT
++→
++ANALYSIS_STARTED
++(submit): the protocol is initialised with the series data that is exported to the CSV today
++ANALYSIS_STARTED
++: data entry (weighings, XRF CSV import), calculation, confirmation of valid results ("OK", averages), selection of methods/remarks and of the validating user (changeable until validation)
++Validation by the designated validator (validator flag in lab user management, Windows user ID = logged-in user) = transition
++ANALYSIS_STARTED
++→
++RESULT_AVAILABLE
++: results are written to the position analyses, test reports and protocol PDF are generated (F) and handed over to
++prezius-input-service
++via the existing
++PreziusLegacyFileAvailableEvent
++(no change in input-scs) - same outcome as today's legacy result import
++The protocol is read-only after validation; no reopening - corrections via abort and a new series
++The legacy CSV export and result import remain available for all test methods as fallback (A3 special cases)
++Publication of test reports to the business partner unchanged (when the position analysis is finished)
++F) Test report generation
++(AK.C1, C2, D6, D7, E4, F5) - high level
++Generated inside
++prezius-analysis-service
++(not via
++prezius-document-service
++) from fixed, business-approved templates for EMKA BAZG and EMKA NE; no template editor
++Up to 20 single results, signature image of the validator, STS logo switchable (default on), methods/remarks in the customer language (DE/FR/IT/EN)
++G) Lab master data
++(AK.B1-B3, C3-C8, F2, F3) - high level
++Use cases need to be defined
++for managing lab users (name, e-mail, lab location, Windows user ID, validator flag, signature image stored in S3), methods and standard remarks (DE/FR/IT/EN), XRF reference alloys and devices
++Read for all EMK profiles (BAZG and NE), write for
++dbgr_emk_fachadmin
++(#3)
++H) Manual test reports
++(AK.D1-D7) - high level
++Use cases need to be defined
++for creating a test report for a position analysis via modal: administrative data from order and business partner, authorised examiner, methods, remarks, 1-12 results, preview with signature and validation by the designated validator
++2
++prezius-analysis-ui
++Yes
++A) Protocol overview
++(AK.G1, G2, G5)
++Three-dot menu with "Öffnen" and "Löschen"; "Löschen" only for protocols not in "Analyse abgeschlossen" / "Analyse abgebrochen" and only with the abort permission (#3); confirmation dialog
++New status label and filter value "Analyse abgebrochen" (DE/FR/IT/EN)
++B) Finish protocol modal
++(AK.G4)
++Hint that the protocol becomes "Analyse abgebrochen" if all positions are deferred
++C) New protocol - order and position selection
++(AK.G6-G8)
++Checkbox to select all positions; positions are added in the displayed order
++Positions of several orders are listed in the chronological order in which the orders were selected
++Confirm/cancel buttons always visible at the bottom of the dialogs
++D) Lab screens
++(AK.A-F) - high level
++Protocol screens for "Kupellation Au" (incl. efficient input from Mettler micro-balances, interface defined with the lab) and "ED-XRF" (incl. CSV import of device measurements)
++Lab admin pages (users, methods, remarks, reference alloys, devices), manual test report modal and report preview
++3
++PAMS
++No
++A) Abort permission
++(AK.G2)
++New operation on
++analysis
++for aborting a series (e.g.
++analysis:delete
++, analogous to
++order:delete
++for the order "Stornierung"), granted to
++dbgr_emk_experte
++(BAZG) and
++NE_emk_admin
++(NE)
++B) Lab master data
++(AK.B1, C3, C6, F2, F3)
++Read for all EMK profiles (BAZG and NE); write for
++dbgr_emk_fachadmin
++4
++Release
++Yes
++Feature flag for abort (#1 A-D, #2 A-B), so it can be released independently of the lab protocols
++Feature flag per integrated test method (#1 E-H, #2 D) for the progressive replacement of the legacy tool; the legacy path stays active for all other methods
++#2 C (selection improvements) is released without feature flag
++Flag names to be defined
++Status model AnalysisSeries (target)
++From
++To
++Trigger
++Guard / effect
++New?
++Needed?
++DRAFT
++ANALYSIS_STARTED
++Submit protocol
++Integrated methods: protocol initialised with the series data; CSV export stays available
++Trigger extended
++DRAFT
++ABORTED
++"Löschen"
++Abort permission; all position analyses →
++DEFERRED
++New
++Described in #1B
++ANALYSIS_STARTED
++RESULT_AVAILABLE
++a) legacy result import (existing) / b) validation of the integrated protocol
++b) designated validator only; results, test reports and protocol PDF transferred; protocol read-only
++Trigger b) new
++ANALYSIS_STARTED
++ABORTED
++"Löschen"
++Abort permission; all position analyses →
++DEFERRED
++New
++Described in #1B
++RESULT_AVAILABLE
++DONE
++Finish protocol / last position finished (existing)
++At least one position analysis
++DONE
++Guard refined
++Described in #1C
++RESULT_AVAILABLE
++ABORTED
++a) "Löschen" / b) finish protocol with all positions deferred (automatic)
++a) abort permission, no position analysis
++DONE
++(B1); open positions →
++DEFERRED
++New
++Described in #1B & #1C
++DONE
++,
++ABORTED
++-
++Terminal
++"Öffnen" only (read-only)
++-
++Open questions
++B1
++(AK.G1, G3): May a protocol in "Resultat vorhanden" be aborted when single position analyses are already finished (
++DONE
++, already reported to
++prezius-order-scs
++)? Proposal: no - use "Protokoll abschliessen" with "Zurückstellen" instead. Owner: business (Epic Owner / Fach Labor).
+ Datenarchitektur
+ Betrifft dieses Feature eines der folgenden Themen:
+ Prozessartefakte (
+@@ -205,7 +440,8 @@
+ ...
+ art_akzeptanz
+ Akzeptanzkriterien
+-Funktionale Akzeptanzkriterien
++Funktionale
++Akzeptanzkriterien
+ Id
+ Funktionales Akzeptanzkriterium
+ Ergebnis Testing

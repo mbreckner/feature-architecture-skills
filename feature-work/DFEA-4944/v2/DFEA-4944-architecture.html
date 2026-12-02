@@ -1,0 +1,123 @@
+<div class="content-wrapper">
+<p><em>Scope note: AK section G and the mapping of the lab flow onto the <code>AnalysisSeries</code> status model are described in detail. Sections A-F are described high level on purpose: screens, calculation details, scale interface, user and template management are specified by the development team together with the lab staff during implementation.</em></p>
+<table class="wrapped" data-mce-resize="false"><colgroup><col style="width: 60.0px;" /><col style="width: 230.0px;" /><col style="width: 60.0px;" /><col /></colgroup><tbody><tr><th>#</th><th>Component</th><th>FF?</th><th>Description</th></tr>
+<tr><td><strong>1</strong></td><td><code>prezius-analysis-service</code><br />Domain / use cases</td><td>Yes</td><td>
+<p><strong>A) Extend status model <code>AnalysisSeriesStatus</code></strong> (AK.G0)</p>
+<ul>
+<li>see <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1967691435/Status+Diagram+anaylsis">status transiton diagram here</a></li>
+<li>Add terminal status <code>ABORTED</code> (&quot;Analyse abgebrochen&quot;)</li>
+<li>New transitions <code>DRAFT</code> / <code>ANALYSIS_STARTED</code> / <code>RESULT_AVAILABLE</code> → <code>ABORTED</code></li>
+<li>Existing transitions unchanged: <code>DRAFT</code> → <code>ANALYSIS_STARTED</code> → <code>RESULT_AVAILABLE</code> → <code>DONE</code></li>
+<li>No new <code>PositionAnalysisStatus</code>: &quot;zurückgestellt&quot; is the existing <code>DEFERRED</code></li>
+<li>No new status for the integrated lab protocol (see E); no migration of existing series</li>
+</ul>
+<p><strong>B) New use case &quot;AbortAnalysisSeriesUseCase&quot;</strong> (AK.G1-G3) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/892451972" rel="nofollow">Use cases</a></p>
+<ul>
+<li>See <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2043388034/Abort+AnalysisSeries">use case documentation here</a></li>
+<li>Allowed for series not in <code>DONE</code> / <code>ABORTED</code>; requires the abort permission (#3)</li>
+<li>Sets all open position analyses (<code>IN_REVIEW</code>, <code>RESULT_AVAILABLE</code>) to <code>DEFERRED</code> and the series to <code>ABORTED</code>; deferred positions can be added to a new series as today</li>
+<li>From <code>RESULT_AVAILABLE</code> only if no position analysis is <code>DONE</code> (proposal, open question B1)</li>
+<li>Imported results and protocol/test report documents remain as history</li>
+<li>No new event: the abort stays internal to analysis-scs, like today's deferral when finishing a series; the series/test report references in <code>prezius-order-scs</code> are replaced when the position is submitted in a new series</li>
+</ul>
+<p><strong>C) Modify use case &quot;Finish analysis series&quot;</strong> (AK.G4)</p>
+<ul>
+<li>See <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786984843/Finish+analysis+series">use case documentation here</a></li>
+<li>If, after finishing/deferring the open positions, every position analysis is <code>DEFERRED</code>, the series moves to <code>ABORTED</code> instead of <code>DONE</code>; otherwise <code>DONE</code> as today</li>
+<li>Evaluated only when the series is finished; a series whose positions were deferred by finishing the same order position in another series stays open until it is finished or aborted</li>
+<li>Automatic <code>DONE</code> when the last position analysis is finished individually is unchanged</li>
+</ul>
+<p><strong>D) Extend search analysis series</strong> (AK.G5)</p>
+<ul>
+<li><code>GET /api/ui/analysis-series</code></li>
+<li>Status filter accepts <code>ABORTED</code></li>
+</ul>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>E) Integrated lab protocols within the existing lifecycle</strong> (AK.A1-A3, E1-E4, F1, F4, F5) - high level</p>
+<ul>
+<li>Applies to series with test method <code>GOLD_CUPELLATION</code> (&quot;Kupellation Au&quot;) or <code>ED_XRF_ANALYSIS</code> (&quot;ED-XRF&quot;) while the flag of that method is active (#4)</li>
+<li><strong>Modify <code>SubmitAnalysisSeriesUseCase</code></strong> (<code>DRAFT</code> → <code>ANALYSIS_STARTED</code>): initialises the protocol with the series data that is exported to the CSV today; no CSV export for these methods</li>
+<li><strong>New use cases to save protocol data</strong> in <code>ANALYSIS_STARTED</code> (no status change): weighings or imported XRF measurement CSV, calculated results, &quot;OK&quot; and average selection, methods/remarks, designated validator (changeable until validation); names and data structure are defined with the lab</li>
+<li><strong>New use case to validate the protocol</strong> (<code>ANALYSIS_STARTED</code> → <code>RESULT_AVAILABLE</code>), only by the designated validator (validator flag in G, Windows user ID = logged-in user): writes the results to the position analyses, generates the test reports and the protocol PDF (F) and hands them over to <code>prezius-input-service</code> - same effect as today's <code>ExtractAnalysisResultsUseCase</code></li>
+<li>Handover via the existing <code>PreziusLegacyFileAvailableEvent</code> (<code>TEST_REPORT</code> per position, <code>ANALYSIS_PROTOCOL</code> per series); no contract change and no change in input-scs</li>
+<li>The protocol is read-only after validation; no reopening - corrections via abort and a new series</li>
+<li>Legacy CSV export and result import (<code>ExtractAnalysisResultsUseCase</code>) remain only for the other test methods; non-standard cases of the integrated methods are recorded via the manual test report modal (AK.A3, see H)</li>
+<li>Publication of test reports to the business partner unchanged (when the position analysis is finished)</li>
+</ul>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>F) Test report generation and Prüfberichtseditor</strong> (AK.C1, C2, D6, D7, E4, F5) - high level</p>
+<ul>
+<li>Test reports are generated inside <code>prezius-analysis-service</code> (not via <code>prezius-document-service</code>)</li>
+<li><strong>Use cases need to be defined</strong> for the &quot;Prüfberichtseditor&quot;: one editable layout per accredited lab (EMKA BAZG, EMKA NE) with field placeholders that are filled by the protocols (E) and by the manual test report modal (H)</li>
+<li>Up to 20 single results, signature image of the validator, STS logo switchable (default on), methods/remarks in the customer language (DE/FR/IT/EN)</li>
+<li>Read for all EMK profiles, write with the lab admin role (#3 B)</li>
+</ul>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>G) Lab master data</strong> (AK.B1-B3, C3-C8, F2, F3) - high level</p>
+<ul>
+<li>Use cases to list, create and delete (via modal, no edit according to the AKs): lab users (name, e-mail, lab location, Windows user ID, validator flag, signature image stored in S3), methods and standard remarks (DE/FR/IT/EN), XRF reference alloys and devices</li>
+<li>Read for all EMK profiles (BAZG and NE) with the existing analysis read role, write only with the new lab admin role for <code>dbgr_emk_fachadmin</code> (#3 B)</li>
+</ul>
+<p><strong>H) Manual test reports</strong> (AK.D1-D7) - high level</p>
+<ul>
+<li><strong>Use cases need to be defined</strong> for creating a test report for a position analysis via modal: administrative data from order and business partner, authorised examiner, methods, remarks, 1-12 results, preview with signature and validation by the designated validator</li>
+</ul>
+</td></tr>
+<tr><td><strong>2</strong></td><td><code>prezius-analysis-ui</code></td><td>Yes</td><td>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>A) Protocol overview</strong> (AK.G1, G2, G5)</p>
+<ul>
+<li>Three-dot menu with &quot;Öffnen&quot; and &quot;Löschen&quot;; &quot;Löschen&quot; only for protocols not in &quot;Analyse abgeschlossen&quot; / &quot;Analyse abgebrochen&quot; and only with the abort permission (#3); confirmation dialog</li>
+<li>New status label and filter value &quot;Analyse abgebrochen&quot; (DE/FR/IT/EN)</li>
+</ul>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>B) Finish protocol modal</strong> (AK.G4)</p>
+<ul>
+<li>Hint that the protocol becomes &quot;Analyse abgebrochen&quot; if all positions are deferred</li>
+</ul>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>C) New protocol - order and position selection</strong> (AK.G6-G8)</p>
+<ul>
+<li>Checkbox to select all positions; positions are added in the displayed order</li>
+<li>Positions of several orders are listed in the chronological order in which the orders were selected</li>
+<li>Confirm/cancel buttons always visible at the bottom of the dialogs</li>
+</ul>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>D) Lab screens</strong> (AK.A-F) - high level</p>
+<ul>
+<li>Protocol screens for &quot;Kupellation Au&quot; (incl. efficient input from Mettler micro-balances, interface defined with the lab) and &quot;ED-XRF&quot; (incl. CSV import of device measurements)</li>
+<li>CSV export and &quot;csv importieren&quot; only for series of the non-integrated test methods</li>
+<li>Lab admin pages (users, methods, remarks, reference alloys, devices, Prüfberichtseditor), manual test report modal and report preview</li>
+</ul>
+</td></tr>
+<tr><td><strong>3</strong></td><td>PAMS</td><td>No</td><td>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>A) Abort permission</strong> (AK.G2)</p>
+<ul>
+<li>New role <code>prezius_%BAZG_@analysis_#delete</code> for <a href="https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/282018622/Benutzerprofil+dbgr_emk_experte" rel="nofollow">dbgr_emk_experte</a> and <a href="https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/1005379499/Benutzerprofil+dbgr_emk_fachadmin" rel="nofollow">dbgr_emk_fachadmin</a></li>
+<li>New role <code>prezius_%NE_@analysis_#delete</code> for <a href="https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/503562989/Benutzerprofil+NE_emk_admin" rel="nofollow">NE_emk_admin</a></li>
+<li>Analogous to <code>order_#delete</code> for the order &quot;Stornierung&quot;; not for <code>dbgr_emk_basis</code></li>
+</ul>
+<p><strong><strong><ac:emoticon ac:name="warning" /> </strong>B) Lab master data and Prüfberichtseditor</strong> (AK.B1, C1, C3, C6, F2, F3)</p>
+<ul>
+<li>Read: existing <code>prezius_%BAZG_@analysis_#read</code> / <code>prezius_%NE_@analysis_#read</code>, already assigned to all EMK profiles - no new role</li>
+<li>Write: new role (e.g. <code>prezius_@analysis-labadmin</code>, name to be defined) only for <a href="https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/1005379499/Benutzerprofil+dbgr_emk_fachadmin" rel="nofollow">dbgr_emk_fachadmin</a>; <code>analysis_#update</code> cannot be reused because every EMK profile holds it</li>
+</ul>
+</td></tr>
+<tr><td><strong>4</strong></td><td>Release</td><td>Yes</td><td>
+<ul>
+<li>Feature flag for abort (#1 A-D, #2 A-B), so it can be released independently of the lab protocols</li>
+<li>Feature flag per integrated test method (#1 E-H, #2 D) for the progressive replacement of the legacy tool; while the flag of a method is off, its series use the legacy CSV path as today; the legacy path stays active for all other methods</li>
+<li>#2 C (selection improvements) is released without feature flag</li>
+<li>Flag names to be defined</li>
+</ul>
+</td></tr>
+</tbody></table>
+<h3>Status model AnalysisSeries (target)</h3>
+<p><ac:emoticon ac:name="warning" /> </p>
+<table class="wrapped" data-mce-resize="false"><tbody><tr><th>From</th><th>To</th><th>Trigger</th><th>Guard / effect</th><th>New?</th><th>Needed?</th></tr>
+<tr><td><code>DRAFT</code></td><td><code>ANALYSIS_STARTED</code></td><td>Submit protocol</td><td>Integrated methods (flag on): protocol initialised with the series data, no CSV export; other methods: CSV export as today</td><td>Trigger extended</td><td>Described in #1E</td></tr>
+<tr><td><code>DRAFT</code></td><td><code>ABORTED</code></td><td>&quot;Löschen&quot;</td><td>Abort permission; all position analyses → <code>DEFERRED</code></td><td>New</td><td>Described in #1B</td></tr>
+<tr><td><code>ANALYSIS_STARTED</code></td><td><code>RESULT_AVAILABLE</code></td><td>a) legacy result import (existing, non-integrated methods) / b) validation of the integrated protocol</td><td>b) designated validator only; results, test reports and protocol PDF transferred; protocol read-only</td><td>Trigger b) new</td><td>Described in #1E</td></tr>
+<tr><td><code>ANALYSIS_STARTED</code></td><td><code>ABORTED</code></td><td>&quot;Löschen&quot;</td><td>Abort permission; all position analyses → <code>DEFERRED</code></td><td>New</td><td>Described in #1B</td></tr>
+<tr><td><code>RESULT_AVAILABLE</code></td><td><code>DONE</code></td><td>Finish protocol / last position finished (existing)</td><td>At least one position analysis <code>DONE</code></td><td>Guard refined</td><td>Described in #1C</td></tr>
+<tr><td><code>RESULT_AVAILABLE</code></td><td><code>ABORTED</code></td><td>a) &quot;Löschen&quot; / b) finish protocol with all positions deferred (automatic)</td><td>a) abort permission, no position analysis <code>DONE</code> (B1); open positions → <code>DEFERRED</code></td><td>New</td><td>Described in #1B &amp; #1C</td></tr>
+<tr><td><code>DONE</code>, <code>ABORTED</code></td><td>-</td><td>Terminal</td><td>&quot;Öffnen&quot; only (read-only)</td><td>-</td><td><br /></td></tr>
+</tbody></table>
+<h3>Open questions</h3>
+<ul>
+<li><strong><ac:emoticon ac:name="cross" /> B1</strong> (AK.G1, G3): May a protocol in &quot;Resultat vorhanden&quot; be aborted when single position analyses are already finished (<code>DONE</code>, already reported to <code>prezius-order-scs</code>)? Proposal: no - use &quot;Protokoll abschliessen&quot; with &quot;Zurückstellen&quot; instead. Owner: business (Epic Owner / Fach Labor).</li>
+</ul>
+</div>
