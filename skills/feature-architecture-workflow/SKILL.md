@@ -245,6 +245,17 @@ preserve manual notes outside them.
 4. Follow the same explicit approval gate and create the next version.
    Record the differences in its `changes.md` and root `versions.md`.
 
+**Review feedback on the published cell.** The architect may edit the
+architecture cell on Confluence and then ask for an update. Fetch the current
+page revision and diff it against the snapshot to check whether only the
+cell changed or AKs changed too. Use the edited cell as the baseline for the
+next version and learn the style rules from those edits (see the HTML
+skill). Answer every review question with evidence from the AK text and the
+code. If an answer would change a decision or clarification, ask the user
+first. The helper has only integer versions: a requested "v1.1" becomes the
+next version (with `--supersede-draft` from a Draft), labelled as such in
+`changes.md`.
+
 If a ready snapshot has been manually changed, the helper refuses a new review.
 Inspect the Git diff with the user and preserve those changes; do not restore
 or overwrite them automatically. Establish the intended baseline explicitly.

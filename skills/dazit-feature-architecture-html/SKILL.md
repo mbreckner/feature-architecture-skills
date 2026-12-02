@@ -39,6 +39,12 @@ required platform integrations.
   specifications. Link existing detail pages instead of copying their content.
 - Read an existing published architecture cell before replacing it; preserve
   manual additions and attachment metadata as described below.
+- **Learn from the architect's edits.** When the published cell differs from
+  the last local version, treat the published cell as the baseline: keep
+  renamed identifiers, added links, endpoints and columns, and removed
+  sections removed. Keep `ac:emoticon` review markers (warning/cross) that
+  the architect placed. They are review markers: never add, move or remove
+  them yourself. List the taken-over edits in the version's change log.
 
 ![DaziT architecture visual example (DFEA-3319)](../dazit-architecture-drawio/assets/DFEA-3319-architecture-example.png)
 
@@ -96,9 +102,12 @@ feature-page fragment in place of that feature's own diagram.
 1. **Diagram** — the drawio macro, inside the `content-wrapper`.
 2. **Component change table** — `class="wrapped"`, header row
    `# | Component | FF? | Description`.
-3. **Short detail sections** — dependencies/open questions, authorization
-   matrix and acceptance-criteria mapping where useful. Include schemas,
-   OpenAPI or configuration only when already defined and relevant.
+3. **Short detail sections** — status model (target), dependencies/open
+   questions and authorization matrix where useful. Include schemas,
+   OpenAPI or configuration only when already defined and relevant. Do **not**
+   add a separate acceptance-criteria mapping table: the AK IDs in the
+   section headings are enough. Do not add placeholder notes such as
+   "Diagram pending"; report a missing diagram to the user instead.
 
 ## Components and use-case scope
 
@@ -123,6 +132,17 @@ feature-page fragment in place of that feature's own diagram.
   config, trigger or guard; group cases sharing a policy or lifecycle change.
   Mention agreed endpoint request/response changes under their own section
   where useful, without duplicating the complete OpenAPI specification.
+- **First bullet = concrete reference.** Start each lettered section with
+  its most specific reference as the first bullet. Use the specific detail
+  page ("See <a>use case documentation here</a>", "see <a>status transition
+  diagram here</a>"), not only a parent page. For an endpoint section, use
+  the actual verified endpoint (`GET /api/ui/analysis-series`). If no
+  specific page exists yet, list it in `documentation-updates.md`.
+- **New use-case names** follow the service's existing port naming
+  (e.g. `AbortAnalysisSeriesUseCase` next to `FinishAnalysisSeriesUseCase`).
+  Use such a name once it is agreed or documented.
+- **New enum values:** prefer short names consistent with existing values
+  (e.g. `ABORTED`, not a prefixed variant) and let the architect confirm them.
 - **Domain model:** link its Confluence page and state agreed fields/types,
   enum/relationship changes and migration/default implications. Explicitly
   identify documentation changes for manual updates; do not update the pages.
@@ -139,6 +159,23 @@ feature-page fragment in place of that feature's own diagram.
       business capability and its required API or event integrations.</li>
   </ul>
   ```
+
+  Before using "Use cases need to be defined", check whether the function
+  maps onto the existing lifecycle. If it is mainly "save data" plus an
+  existing status transition, write it concretely instead: **Modify
+  `<existing use case>`** (the changed trigger) plus "new use cases to save
+  X (no status change)" and "new use case to Y (`FROM` → `TO`)". Name the
+  existing use case whose effect it reproduces. Reserve the phrase for
+  genuinely unspecified capabilities (e.g. an editor whose screens the lab
+  still has to define).
+- **Check AK wording before stating limitations.** Do not write "no editor",
+  "fixed templates" or "fallback for all X" unless the AKs or an agreed
+  decision say so. Also check the feature scope list (e.g. "Integration des
+  Prüfberichteditors"). Map each "Bei Nicht-Standardfällen …" AK to the
+  mechanism it names (e.g. a manual modal), not to a legacy path.
+- **Existing events with legacy names:** when a new internal producer reuses
+  an event such as `PreziusLegacyFileAvailableEvent`, say what it carries
+  (document types) and that the contract is unchanged.
 
 - Still identify required new consumers/producers or API capabilities:
   service, purpose, known event/topic and trigger. A new consumer of an
@@ -263,9 +300,14 @@ Use `<h3>` / `<h4>` inside the column for:
   storage protection and per-environment differences.
 - **Open questions** — a short `<ul>` or table; never omit them.
 
+- **Status model (target)** — when a lifecycle changes, a table
+  `From | To | Trigger | Guard / effect | New? | Needed?`. The last column
+  references the change section that describes the transition
+  (e.g. "Described in #1B & #1C"); leave it empty for unchanged rows.
+
 Do not inflate a scope-only description with speculative schemas, generated
-configuration or a restatement of all acceptance criteria. Map criterion IDs
-to architecture numbers in a compact table without rewriting the feature page.
+configuration or a restatement of all acceptance criteria. Do not add an
+AK-to-architecture mapping table; AK IDs belong in the section headings.
 If there are no unresolved architecture questions, state that explicitly.
 
 ## Validation
