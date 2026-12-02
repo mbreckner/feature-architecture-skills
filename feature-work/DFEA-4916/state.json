@@ -2,9 +2,25 @@
   "schema_version": 1,
   "feature_key": "DFEA-4916",
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
-  "phase": "initial",
-  "latest_version": 0,
+  "phase": "ready",
+  "latest_version": 1,
   "review_dir": "initial",
-  "approval": null,
-  "versions": []
+  "approval": {
+    "note": "User approved the initial assessment and requested v1 on 2026-12-02 (question form: \"Approve the assessment and create v1\" = true). Decisions D1, D3, D4, D5, D6 agreed; D2 superseded; B1-B17 resolved; rows #1-#9 approved 2026-11-27, #3 C/#4 B/#5 E/#7b re-approved 2026-12-02.",
+    "recorded_at": "2026-12-02T17:00:25+01:00",
+    "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234"
+  },
+  "versions": [
+    {
+      "number": 1,
+      "created_at": "2026-12-02T17:00:25+01:00",
+      "changes": "Initial version: draft invoices for agreement applications and manual agreement audits (BillableKind AUDIT), edit/release via billing-ui 3-dot menu (D6), audit invoice banners/deeplinks, new audit events, invoice event versions, NE upload as payment",
+      "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234",
+      "approval": "User approved the initial assessment and requested v1 on 2026-12-02 (question form: \"Approve the assessment and create v1\" = true). Decisions D1, D3, D4, D5, D6 agreed; D2 superseded; B1-B17 resolved; rows #1-#9 approved 2026-11-27, #3 C/#4 B/#5 E/#7b re-approved 2026-12-02.",
+      "status": "Ready",
+      "snapshot_sha256": "133a1a10a2b8196a2d712bc7e9e5f949e76d4071cd237f6d108a14abd0c4f3c7",
+      "renderer": "mxGraph 4.2.2 + official draw.io Shapes.js/mxArrows.js/flowchart stencils in local headless Google Chrome (network disabled); see v1/rendering.json",
+      "visual_review": "Viewed rendered PNG against the DFEA-3319 reference: grey canvas, dashed audit-/billing-/application-/input-scs boundaries, separate orange backend/UI boxes with DB/person glyphs, orange REST circles with straight UI->API connectors, blue new audit event hexagons, orange invoice event hexagons (#8), grey existing application/audit-cancel events, blue/orange/grey edges per lifecycle, DFEA-4758 feature-flag ribbon (dx=0, notch=15) with marker 9 on audit-ui only; labels readable, no legend; one accepted crossing (PaidEvent->audit-service edge over the producer bus into CreatedEvent); HTML macro 2041x1261 from model bounds"
+    }
+  ]
 }

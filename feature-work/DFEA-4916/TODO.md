@@ -1,6 +1,6 @@
 # DFEA-4916 - TODOs and open points
 
-Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b changed and re-approved 2026-12-02; no open business questions (`initial/draft-rows.md`); v1 (diagram + HTML) not yet created.
+Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b changed and re-approved 2026-12-02; no open business questions (`initial/draft-rows.md`); v1 Ready (2026-12-02), not yet published.
 
 ## Before v1
 
@@ -10,7 +10,7 @@ Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b c
 | T2 | `PreziusInvoiceCreatedEvent` has no `billableReferences`/`billableKind` today; new version required (FORWARD, producer first) - prerequisite for #1 A and #5 F | Implementation | #8 C |
 | T3 | `DFEA_4758_AGREEMENTS` currently does not gate manual audits; audit-ui must interpret it for #6 A (#6 FF = Yes) | Implementation | #6 A, #9 |
 | T4 | Update Confluence page "ResolveInfoBannerUseCase" (new banner keys INVOICE_DRAFT / INVOICE_SENT / INVOICE_PAID) | User (manual) | #5 G |
-| T5 | Approve assessment and request v1 (diagram + HTML) | User | workflow step 3 |
+| T5 | Publish v1: upload `v1/DFEA-4916-architecture.drawio` as attachment `dfea-4916-architecture`, replace the architecture cell with `v1/DFEA-4916-architecture.html`, apply `v1/documentation-updates.md` | User (manual) | v1 |
 | T6 | ALVA-286 (partial correction of manual invoices, incl. dialog "Rechnungspositionen korrigieren" and positions query) must be merged before #3 C / #4 B are implemented | Implementation | D6 |
 
 ## Open business questions

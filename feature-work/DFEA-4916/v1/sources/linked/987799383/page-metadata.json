@@ -1,0 +1,18 @@
+{
+  "id": "987799383",
+  "title": "Verrechnungsprinzipien (Automatische Rechnungen)",
+  "version": {
+    "number": 89,
+    "when": "2026-10-28T12:42:44.894+01:00"
+  },
+  "children": [
+    {
+      "id": "1483491244",
+      "title": "ARCHIV_ Verrechnungsprinzipien"
+    },
+    {
+      "id": "954991345",
+      "title": "Gebührenübersicht Marken Bewilligungen"
+    }
+  ]
+}

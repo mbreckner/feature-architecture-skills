@@ -1,0 +1,173 @@
+[
+  {
+    "id": "2022386756",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 2,
+    "resolution": "resolved",
+    "selection": "Sichtbarkeit",
+    "ref": "4c26d7fd-1dfb-4425-8537-275055e4cdc1",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Damit ist gemeint in dem neuen Tab &quot;Meine Vereinbarungen&quot;. Denn alle Registrierungen sind ja öffentlich und können von jedem eingesehen werden.</p>"
+  },
+  {
+    "id": "2022386793",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "Vereinbarungen",
+    "ref": "9694e78f-d27c-4627-bd0d-cdf2f6256790",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Bedeutet dass, dass in DFEA-4758 noch gar keine Vereinbarungen sichtbar sind in prezius-register? Wenn ja, sollten wir dieses AK nicht nach 4758 verschieben?</p>"
+  },
+  {
+    "id": "2022386838",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 2,
+    "resolution": "resolved",
+    "selection": "AK4.4",
+    "ref": "c5f3135b-518d-4b98-a3fd-2cb6e7cb2006",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Daran ändert sich ja nichts, das besteht schon für alle Registrierungen. AK kann somit gelöscht werden</p>"
+  },
+  {
+    "id": "2022393545",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "Detailansicht",
+    "ref": "7168ae7f-f8f8-4c17-b2cf-b48c32ec66db",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Zwei Punkte:<br />1) Dieses AK sollte auch in 4758 verschoben werden, denn dort wollen wir ja schon eine Detailansicht für Vereinbarungen öffnen können.<br />2) Ich würde nur Änderungen beschreiben zu den anderen Typen (z.b. Zuständiges Kontrollamt anzeigen). Aktionen sollten ja auch unverändert sein, also zb sollte &quot;Löschung beantragen&quot; auch sichtbar sein</p>"
+  },
+  {
+    "id": "2022393566",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 2,
+    "resolution": "resolved",
+    "selection": "AK4.6",
+    "ref": "dea0df30-e5ba-4909-97b3-2e639473814b",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Funktionalität steht bereits, AK kann entfernt werden</p>"
+  },
+  {
+    "id": "2022393586",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "resolved",
+    "selection": "AK4.7",
+    "ref": "05efeb21-303e-4c8c-9ee9-14f12464583a",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> <span style=\"color:var(--ds-text,#172B4D);\">Funktionalität steht bereits, AK kann entfernt werden</span></p>"
+  },
+  {
+    "id": "2022393592",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "AK4.7.1",
+    "ref": "500e2abf-3011-4336-b136-518606d21464",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> <span style=\"color:var(--ds-text,#172B4D);\">Funktionalität steht bereits, AK kann entfernt werden</span></p>"
+  },
+  {
+    "id": "2022393632",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "open",
+    "selection": "AK4.10",
+    "ref": "5a002e43-4d7b-466f-b29a-fa20fa09684d",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Ich verstehe nicht ganz was dieses AK aussagen soll.</p>"
+  },
+  {
+    "id": "2022393711",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "resolved",
+    "selection": "AK5.1",
+    "ref": "811a91ad-ccd9-4515-ab53-c18cb245ae72",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Das haben wir doch bereits in DFEA-4758 beschrieben (AK2.6)</p>"
+  },
+  {
+    "id": "2022393739",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "Mit „Audit anlegen“ erstellt Prezius den Rechnungsentwurf.",
+    "ref": "e4f0f313-d79b-4eb7-bec2-0a4341492625",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Das passiert ja nichtmehr</p>"
+  },
+  {
+    "id": "2022393958",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "open",
+    "selection": "Für Gesuch-Audits: Es muss nicht geprüft werden, ob der GP bereits Dokumente hochgeladen hat, da dies ggf. bereits im Gesuch geschieht. Der GP kann somit sein Audit auch direkt einreichen",
+    "ref": "7da47eee-d135-46a6-9a5c-cc671d56b3f3",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Das revidiert ja wieder die Logik, die wir erst mit 4727 eingeführt haben. Wenn Audit Nachweise verlangt sind sollten diese ja hier, und nicht im Gesuch hochgeladen werden</p>"
+  },
+  {
+    "id": "2022394281",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "resolved",
+    "selection": "Audit-Typ ist mit \"Audit Vereinbarungen\" read-only vorausgefüllt",
+    "ref": "773b19b1-d988-4c9e-9566-11efc4654da1",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Ich bin verwirrt. Wir haben doch aktuell zwei Quellen für Gesuche: Gesuche und Manuell. Hier wird dann beides miteinander vermischt? Also wir haben ein Gesuch für ein Vereinbarungsgesuch aber es ist manuell?</p>"
+  },
+  {
+    "id": "2022394576",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "dann wird im Header ein Flag (Chip) „Zahlung“ mit dem Status der zugehörigen Rechnung (Entwurf, versendet, bezahlt, storniert)",
+    "ref": "571cf4c4-5371-45ef-a03f-c0de10ccf0f3",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Bei manuellen Audits haben wir ja keine verknüpfte Rechnungen.<br />Und brauchen wir den Status der Rechnung hier wirklich? Haben wir im Gesuch ja auch nicht. Wir müssen doch nur wissen, ob der Entwurf noch offen ist</p>"
+  },
+  {
+    "id": "2022394686",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "open",
+    "selection": "Audit-Details ein Deeplink auf die Rechnung angezeigt. Bei Gesuch-Audits ist es die Rechnung des Gesuchs.",
+    "ref": "4ee8d2f5-a636-4ddf-9d4b-0906299df32d",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Gleiches wie in 4758, wohin soll der Deeplink zeigen?</p>"
+  },
+  {
+    "id": "2022395184",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "open",
+    "selection": "(Stornierung und Löschung manuelles Audit)",
+    "ref": "e93fa078-d5be-4f3d-bd66-bbaba20fafb6",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Gleiches hier: Wir haben bei manuellen Audits keine Rechnung</p>"
+  },
+  {
+    "id": "2022395336",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "(Audit-Flag im Gesuch)",
+    "ref": "9fa7cb20-e29a-4745-a716-699b3af9b0f8",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Funktionalität besteht bereits, AK kann gelöscht werden</p>"
+  },
+  {
+    "id": "2027241226",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "AK4.1",
+    "ref": "26476bc5-960a-4770-9ca0-892407e39bd7",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Muss auch nach 4758 verschoben werden</p>"
+  },
+  {
+    "id": "2027241321",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "eines Vereinbarungs-Audits",
+    "ref": "97e05f2e-c9f6-4cb9-9406-818abfe2d01f",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Soll das dann nicht für alle Audits gelten?</p>"
+  },
+  {
+    "id": "2027241354",
+    "title": "Re: DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+    "version": 1,
+    "resolution": "dangling",
+    "selection": "können berechtigte Mitarbeitende EMK (AK6.13)",
+    "ref": "fdb6f4b3-84cb-4012-b312-8a4c9af9e192",
+    "body": "<p><ac:link><ri:user ri:userkey=\"8a3be0b18e27d9b3018e611ec40400ef\" /></ac:link> Diese Bearbeitung soll man in der Kostenzusammenstellung durchführen können oder? Genauso wie das freigeben. Gibt es dazu ein Figma? Ich habe nichts gefunden</p>"
+  }
+]

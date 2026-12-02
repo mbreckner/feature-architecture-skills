@@ -1,0 +1,22 @@
+{
+  "id": "786624546",
+  "title": "billing-scs - Use Cases",
+  "version": {
+    "number": 2,
+    "when": "2025-02-10T14:27:44.412+01:00"
+  },
+  "children": [
+    {
+      "id": "1241044130",
+      "title": "InvoiceItem & cost calculation"
+    },
+    {
+      "id": "1241044007",
+      "title": "Invoicing & Payment"
+    },
+    {
+      "id": "1241044119",
+      "title": "Manual fees"
+    }
+  ]
+}

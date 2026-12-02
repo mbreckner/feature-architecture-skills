@@ -1,0 +1,34 @@
+{
+  "status": "ready",
+  "renderer": "mxGraph 4.2.2 with official draw.io base/arrow shapes and flowchart stencils",
+  "source_sha256": "46ad780b71fe84d1241020d15455aef2b431421491243b0b9dfae510dbd76d75",
+  "model_bounds": {
+    "x": 19.5,
+    "y": 19.5,
+    "width": 2041,
+    "height": 1261
+  },
+  "screenshot": {
+    "width": 2081,
+    "height": 1301,
+    "padding": 20
+  },
+  "required_shapes": [
+    "connector",
+    "delay",
+    "ellipse",
+    "hexagon",
+    "mxgraph.arrows2.arrow",
+    "mxgraph.flowchart.database",
+    "rect"
+  ],
+  "database_stencil_registered": true,
+  "missing_rendered_cells": [],
+  "errors": [],
+  "library_sha256": {
+    "mxClient.min.js": "776997760826fa8352f3935ebe5a7be90337bc33972861530f160f47948ea43f",
+    "Shapes.js": "1dd4c2112b0eb31a90f326a27baef3d2a4ee8cae6f70530fc66455541a18915f",
+    "mxArrows.js": "7a6231fe9ae7e0be22418a69671a2d428d81553b34a49dc482b8d247fc1a26d3",
+    "flowchart.xml": "115a5652f35ccc5def4ac8e3a47a13389e35e92971c9c77bf98a95abceb1d3c0"
+  }
+}
