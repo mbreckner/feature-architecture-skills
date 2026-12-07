@@ -1,6 +1,6 @@
 # DFEA-4916 - Validation of v1
 
-Reviewed: 2026-12-02T17:08:12+01:00
+Reviewed: 2026-12-07T15:30:23+01:00
 
 ## Automated checks
 
@@ -30,7 +30,7 @@ OK - markers and table rows match
 
 Renderer: mxGraph 4.2.2 + official draw.io Shapes.js/mxArrows.js/flowchart stencils in local headless Google Chrome (network disabled); see v1/rendering.json
 
-Viewed rendered PNG against the DFEA-3319 reference: grey canvas, dashed audit-/billing-/application-/input-scs boundaries, separate orange backend/UI boxes with DB/person glyphs, orange REST circles with straight UI->API connectors, blue new audit event hexagons, orange invoice event hexagons (#8), grey existing application/audit-cancel events, blue/orange/grey edges per lifecycle, DFEA-4758 feature-flag ribbon (dx=0, notch=15) with marker 9 on audit-ui only; labels readable, no legend; one accepted crossing (PaidEvent->audit-service edge over the producer bus into CreatedEvent); HTML macro 2041x1261 from model bounds
+Correction 2026-12-07 changed only HTML text (#3 B/C/D/E/G, dependencies). Draw.io source unchanged (sha256 46ad780b...); re-rendered PNG byte-identical to the previously viewed one (sha256 74e72fcf...), visual review of 2026-12-02 still applies; HTML macro 2041x1261 unchanged
 
 Draw.io SHA-256: `46ad780b71fe84d1241020d15455aef2b431421491243b0b9dfae510dbd76d75`
 

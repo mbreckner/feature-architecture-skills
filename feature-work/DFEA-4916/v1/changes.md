@@ -44,3 +44,18 @@ content.
 
 - No open architecture questions.
 - AK5.6 form URLs (EMK) and AK6.3 page wording (INVOICE REFUNDED -> INVOICE CANCELLED) are non-blocking.
+
+## Correction 2026-12-07 (output-only, same version)
+
+Requested by the user: name the use cases and endpoints of #3 C. Approved
+inputs, decisions and diagram unchanged.
+
+| # | Section | Change |
+|---|---|---|
+| 3 | C | Rewritten as three use cases: new `UpdateDraftInvoiceCostsUseCase` (`PUT /ui-api/invoices/{invoiceId}/draft-costs`), new `ReleaseDraftInvoiceUseCase` (`POST /ui-api/invoices/{invoiceId}/release-transition`), reused `DeleteInvoiceItemUseCase` extended by a DRAFT rule (no endpoint) |
+| 3 | D, E | Draft deletion references `DeleteInvoiceItemUseCase` (C) |
+| 3 | B, G, Dependencies | DFEA-4758 #7a (office from `controlOffice`) now stated as defined there (T1 done) |
+| - | documentation-updates.md | #3 C rows updated; "Delete Order Invoice Item" page added |
+
+Republish: replace the architecture cell again with the corrected HTML; the
+diagram attachment is unchanged.

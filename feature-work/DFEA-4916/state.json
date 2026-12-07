@@ -4,10 +4,10 @@
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
   "phase": "ready",
   "latest_version": 1,
-  "review_dir": "initial",
+  "review_dir": "v1",
   "approval": {
-    "note": "User approved the initial assessment and requested v1 on 2026-12-02 (question form: \"Approve the assessment and create v1\" = true). Decisions D1, D3, D4, D5, D6 agreed; D2 superseded; B1-B17 resolved; rows #1-#9 approved 2026-11-27, #3 C/#4 B/#5 E/#7b re-approved 2026-12-02.",
-    "recorded_at": "2026-12-02T17:00:25+01:00",
+    "note": "Explicit output-only correction: User request 2026-12-07: \"in #3C we have three different use cases, can you rewrite this point by also naming the usecase and endpoint? ... Update this in v1 directly and show me here how it looks\". Output-only: name use cases/endpoints in #3 C; sync prerequisite wording after T1 (DFEA-4758 #7a) was reported done.",
+    "recorded_at": "2026-12-07T15:29:18+01:00",
     "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234"
   },
   "versions": [
@@ -18,9 +18,19 @@
       "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234",
       "approval": "User approved the initial assessment and requested v1 on 2026-12-02 (question form: \"Approve the assessment and create v1\" = true). Decisions D1, D3, D4, D5, D6 agreed; D2 superseded; B1-B17 resolved; rows #1-#9 approved 2026-11-27, #3 C/#4 B/#5 E/#7b re-approved 2026-12-02.",
       "status": "Ready",
-      "snapshot_sha256": "133a1a10a2b8196a2d712bc7e9e5f949e76d4071cd237f6d108a14abd0c4f3c7",
+      "snapshot_sha256": "310f18af07f4478af4d71d26b4a10b8a5ba2bc80bf0f4a4d1c57ca8e78e25cd5",
       "renderer": "mxGraph 4.2.2 + official draw.io Shapes.js/mxArrows.js/flowchart stencils in local headless Google Chrome (network disabled); see v1/rendering.json",
-      "visual_review": "Viewed rendered PNG against the DFEA-3319 reference: grey canvas, dashed audit-/billing-/application-/input-scs boundaries, separate orange backend/UI boxes with DB/person glyphs, orange REST circles with straight UI->API connectors, blue new audit event hexagons, orange invoice event hexagons (#8), grey existing application/audit-cancel events, blue/orange/grey edges per lifecycle, DFEA-4758 feature-flag ribbon (dx=0, notch=15) with marker 9 on audit-ui only; labels readable, no legend; one accepted crossing (PaidEvent->audit-service edge over the producer bus into CreatedEvent); HTML macro 2041x1261 from model bounds"
+      "visual_review": "Correction 2026-12-07 changed only HTML text (#3 B/C/D/E/G, dependencies). Draw.io source unchanged (sha256 46ad780b...); re-rendered PNG byte-identical to the previously viewed one (sha256 74e72fcf...), visual review of 2026-12-02 still applies; HTML macro 2041x1261 unchanged",
+      "corrections": [
+        {
+          "started_at": "2026-12-07T15:29:18+01:00",
+          "authorization": "User request 2026-12-07: \"in #3C we have three different use cases, can you rewrite this point by also naming the usecase and endpoint? ... Update this in v1 directly and show me here how it looks\". Output-only: name use cases/endpoints in #3 C; sync prerequisite wording after T1 (DFEA-4758 #7a) was reported done.",
+          "previous_snapshot_sha256": "133a1a10a2b8196a2d712bc7e9e5f949e76d4071cd237f6d108a14abd0c4f3c7",
+          "status": "Ready",
+          "completed_at": "2026-12-07T15:30:23+01:00",
+          "snapshot_sha256": "310f18af07f4478af4d71d26b4a10b8a5ba2bc80bf0f4a4d1c57ca8e78e25cd5"
+        }
+      ]
     }
   ]
 }

@@ -3,7 +3,7 @@
 <!-- feature-work:versions:start -->
 | Version | Created | Input snapshot | Changes | Approval | Status |
 |---|---|---|---|---|---|
-| [v1](v1/) | 2026-12-02T17:00:25+01:00 | [8fe09914517e](v1/sources/manifest.json) | Initial version: draft invoices for agreement applications and manual agreement audits (BillableKind AUDIT), edit/release via billing-ui 3-dot menu (D6), audit invoice banners/deeplinks, new audit events, invoice event versions, NE upload as payment | User approved the initial assessment and requested v1 on 2026-12-02 (question form: "Approve the assessment and create v1" = true). Decisions D1, D3, D4, D5, D6 agreed; D2 superseded; B1-B17 resolved; rows #1-#9 approved 2026-11-27, #3 C/#4 B/#5 E/#7b re-approved 2026-12-02. | Ready |
+| [v1](v1/) | 2026-12-02T17:00:25+01:00 | [8fe09914517e](v1/sources/manifest.json) | Initial version: draft invoices for agreement applications and manual agreement audits (BillableKind AUDIT), edit/release via billing-ui 3-dot menu (D6), audit invoice banners/deeplinks, new audit events, invoice event versions, NE upload as payment<br/>In-place correction 1: User request 2026-12-07: "in #3C we have three different use cases, can you rewrite this point by also naming the usecase and endpoint? ... Update this in v1 directly and show me here how it looks". Output-only: name use cases/endpoints in #3 C; sync prerequisite wording after T1 (DFEA-4758 #7a) was reported done. | User approved the initial assessment and requested v1 on 2026-12-02 (question form: "Approve the assessment and create v1" = true). Decisions D1, D3, D4, D5, D6 agreed; D2 superseded; B1-B17 resolved; rows #1-#9 approved 2026-11-27, #3 C/#4 B/#5 E/#7b re-approved 2026-12-02. | Ready |
 <!-- feature-work:versions:end -->
 
 ## Notes

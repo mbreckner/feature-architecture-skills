@@ -45,28 +45,44 @@
 <p><strong>B) Modify <code>CreateInvoiceItemForApplicationUseCase</code></strong> (AK6.1) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786624554" rel="nofollow">Create invoice item for application</a></p>
 <ul>
 <li>Trigger <code>PreziusApplicationAcceptedEvent</code> (version from <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #13)</li>
-<li>Set the invoice office from the event&#39;s <code>controlOffice</code> instead of the hardcoded BAZG (prerequisite, to be added to <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #7a); tenant filter and SAP sales group follow the office</li>
+<li>Set the invoice office from the event&#39;s <code>controlOffice</code> instead of the hardcoded BAZG (defined in <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #7a); tenant filter and SAP sales group follow the office</li>
 <li>AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO, AGREEMENT_MATERIAL_PREINSPECTION: create the invoice with status DRAFT (costs from DFEA-4758 #7a); no SAP command and no <code>PreziusInvoiceCreatedEvent</code> yet</li>
 <li>Other types: unchanged (REQUESTED and immediate publishing)</li>
 </ul>
-<p><strong>C) New functionality: draft invoice handling</strong> (AK6.2, AK6.3)</p>
+<p><strong>C) Draft invoice handling</strong> (AK6.2, AK6.3, D6)</p>
 <ul>
-<li><strong>Use cases need to be defined</strong></li>
-<li>Provide the single editable position of a DRAFT APPLICATION / AUDIT invoice (fee rubric, cost without/with VAT) for the edit dialog (#4 B): extend the invoice positions query introduced by ALVA-286 to these invoices (D6)</li>
-<li>Edit the initially created cost of a DRAFT invoice (<code>registrationCosts</code> / <code>auditCosts</code>); no positions are added or removed</li>
-<li>Release a DRAFT: DRAFT → REQUESTED, set <code>paymentDueOn</code>, publish <code>PreziusInvoiceCreatedEvent</code>, send the existing SAP sales order command (BAZG only); the business partner receives the existing invoice notification</li>
-<li>Delete a DRAFT invoice: only triggered by D and E, no UI action</li>
+<li><strong>New <code>UpdateDraftInvoiceCostsUseCase</code></strong>
+<ul>
+<li>Endpoint: <code>PUT /ui-api/invoices/{invoiceId}/draft-costs</code> (new); request: cost without VAT and invoice version (optimistic locking)</li>
+<li>Only for invoices in status DRAFT with <code>billableKind</code> APPLICATION or AUDIT; roles per AK6.13</li>
+<li>Replaces the initially created cost (<code>registrationCosts</code> of <code>ApplicationBilling</code> / <code>auditCosts</code> of <code>AuditBilling</code>); fee rubric unchanged, no positions added or removed</li>
+<li>Recalculates VAT and totals of the invoice item and the invoice</li>
+<li>The edit dialog (#4 B) loads the current position via <code>GET /ui-api/invoices/{invoiceId}/positions</code> (ALVA-286), extended to DRAFT APPLICATION / AUDIT invoices</li>
+</ul></li>
+<li><strong>New <code>ReleaseDraftInvoiceUseCase</code></strong>
+<ul>
+<li>Endpoint: <code>POST /ui-api/invoices/{invoiceId}/release-transition</code> (new, analogous to the existing <code>cancel-transition</code>)</li>
+<li>Only for invoices in status DRAFT; roles per AK6.13</li>
+<li>DRAFT → REQUESTED and sets <code>paymentDueOn</code> (30 days for agreements); payment period, reminders and expiry start from here (AK6.4)</li>
+<li>Publishes <code>PreziusInvoiceCreatedEvent</code> (#8 C) and, for BAZG offices, the existing SAP sales order command (<code>PublishCreateSalesOrderEventUseCase</code>); the business partner receives the existing invoice notification</li>
+</ul></li>
+<li><strong>Extend <code>DeleteInvoiceItemUseCase</code></strong> (reused) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1865368644/Delete+Order+Invoice+Item" rel="nofollow">Delete Order Invoice Item</a>
+<ul>
+<li>No endpoint; called by D (<code>PreziusAuditCaseDeletedEvent</code>, <code>PreziusAuditCaseCanceledEvent</code>) and E (<code>PreziusApplicationCanceledEvent</code>) with <code>billableId</code> / <code>billableKind</code> APPLICATION or AUDIT when the invoice is DRAFT</li>
+<li>New rule: for a DRAFT invoice, the invoice item and the invoice are deleted physically; no correction and no SAP command (nothing was sent yet)</li>
+<li>Reused instead of a new use case: it already deletes by <code>billableId</code> / <code>billableKind</code> and removes the invoice once it has no items; only the DRAFT rule is added, the behaviour for order invoices is unchanged</li>
+</ul></li>
 </ul>
 <p><strong>D) New functionality: manual audit invoices</strong> (AK5.9, AK6.8)</p>
 <ul>
 <li><strong>Use cases need to be defined</strong></li>
 <li>Consume new <code>PreziusAuditCaseCreatedEvent</code> (origin MANUAL, legalBasis AGREEMENT): create a DRAFT invoice with <code>AuditBilling</code> for the <code>businessPartnerId</code> and <code>controlOffice</code> of the event (<code>auditCosts</code> = 0 CHF)</li>
-<li>Consume new <code>PreziusAuditCaseDeletedEvent</code>: delete the DRAFT invoice</li>
-<li>New consumer of the existing <code>PreziusAuditCaseCanceledEvent</code> (origin MANUAL): DRAFT → delete, otherwise cancel the invoice (existing cancel logic)</li>
+<li>Consume new <code>PreziusAuditCaseDeletedEvent</code>: delete the DRAFT invoice (<code>DeleteInvoiceItemUseCase</code>, C)</li>
+<li>New consumer of the existing <code>PreziusAuditCaseCanceledEvent</code> (origin MANUAL): DRAFT → delete (C), otherwise cancel the invoice (existing cancel logic)</li>
 </ul>
 <p><strong>E) Adapt cancellation on <code>PreziusApplicationCanceledEvent</code></strong> (AK6.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089" rel="nofollow">Cancel one invoice</a></p>
 <ul>
-<li>DRAFT → delete; REQUESTED / SALES_ORDER_CREATED → cancel; PAID → cancel with ZKP5 correction (existing)</li>
+<li>DRAFT → delete (C); REQUESTED / SALES_ORDER_CREATED → cancel; PAID → cancel with ZKP5 correction (existing)</li>
 </ul>
 <p><strong>F) Modify <code>Finish Invoicing</code> for NE invoice uploads</strong> (AK6.14) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/805235817" rel="nofollow">Finish Invoicing</a></p>
 <ul>
@@ -77,7 +93,7 @@
 <ul>
 <li>Filter by status DRAFT and by <code>billableKind</code> AUDIT</li>
 <li>Business partners never see DRAFT invoices</li>
-<li>Tenant authorization stays office based (works once the office is the <code>controlOffice</code>, B)</li>
+<li>Tenant authorization stays office based (office = <code>controlOffice</code>, B)</li>
 </ul>
 </td></tr>
 <tr><td><strong>4</strong></td><td><code>prezius-billing-ui</code></td><td>No</td><td>
@@ -203,7 +219,7 @@
 <h3>Dependencies</h3>
 <ul>
 <li><a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> (Part 1) is the planned baseline (agreement applications, audits, billing costs, deeplink parameters, <code>DFEA_4758_AGREEMENTS</code>).</li>
-<li><a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #7a has to set the invoice office from <code>controlOffice</code> of <code>PreziusApplicationAcceptedEvent</code> instead of the hardcoded BAZG (#3 B).</li>
+<li><a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #7a sets the invoice office from <code>controlOffice</code> of <code>PreziusApplicationAcceptedEvent</code> instead of the hardcoded BAZG (#3 B).</li>
 <li>ALVA-286 (partial correction of manual invoices, dialog &quot;Rechnungspositionen korrigieren&quot; and invoice positions query) must be merged before #3 C and #4 B are implemented (D6).</li>
 </ul>
 <h3>Open questions</h3>
