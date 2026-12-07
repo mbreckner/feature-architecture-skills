@@ -77,6 +77,9 @@ feature-work/DFEA-<number>/
     ...
 ```
 
+See [`feature-work/README.md`](feature-work/README.md) for the purpose of each
+file and what to do with it when publishing.
+
 All sources and feature outputs are tracked; only Python caches and disposable
 environment files are ignored. Review what you commit: never store credentials
 or authentication headers in captured sources. The coordinator commits completed
