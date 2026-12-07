@@ -6,8 +6,8 @@
   "latest_version": 1,
   "review_dir": "v1",
   "approval": {
-    "note": "Explicit output-only correction: User request 2026-12-07: \"in #3C we have three different use cases, can you rewrite this point by also naming the usecase and endpoint? ... Update this in v1 directly and show me here how it looks\". Output-only: name use cases/endpoints in #3 C; sync prerequisite wording after T1 (DFEA-4758 #7a) was reported done.",
-    "recorded_at": "2026-12-07T15:29:18+01:00",
+    "note": "Explicit output-only correction: User request 2026-12-07 (question form: matching=billingId, apply=true): #3 C update use case takes positions instead of a single cost - UpdateDraftInvoicePositionsUseCase, PUT /ui-api/invoices/{invoiceId}/draft-positions, input invoiceVersion + updatedPositions [{positionId, costNoVat}], positionId = billing id, APPLICATION/AUDIT exactly one matching position. Output-only; decisions unchanged.",
+    "recorded_at": "2026-12-07T16:46:15+01:00",
     "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234"
   },
   "versions": [
@@ -18,9 +18,9 @@
       "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234",
       "approval": "User approved the initial assessment and requested v1 on 2026-12-02 (question form: \"Approve the assessment and create v1\" = true). Decisions D1, D3, D4, D5, D6 agreed; D2 superseded; B1-B17 resolved; rows #1-#9 approved 2026-11-27, #3 C/#4 B/#5 E/#7b re-approved 2026-12-02.",
       "status": "Ready",
-      "snapshot_sha256": "310f18af07f4478af4d71d26b4a10b8a5ba2bc80bf0f4a4d1c57ca8e78e25cd5",
+      "snapshot_sha256": "5c1bcc4abb267ce31a2a762f2493635fe7c949a36ff789ee87e84f2b03019d16",
       "renderer": "mxGraph 4.2.2 + official draw.io Shapes.js/mxArrows.js/flowchart stencils in local headless Google Chrome (network disabled); see v1/rendering.json",
-      "visual_review": "Correction 2026-12-07 changed only HTML text (#3 B/C/D/E/G, dependencies). Draw.io source unchanged (sha256 46ad780b...); re-rendered PNG byte-identical to the previously viewed one (sha256 74e72fcf...), visual review of 2026-12-02 still applies; HTML macro 2041x1261 unchanged",
+      "visual_review": "Correction 2026-12-07 (2) changed only HTML text (#3 C update use case). Draw.io source unchanged (sha256 46ad780b...); re-rendered PNG byte-identical (sha256 74e72fcf...), visual review of 2026-12-02 still applies; HTML macro 2041x1261 unchanged",
       "corrections": [
         {
           "started_at": "2026-12-07T15:29:18+01:00",
@@ -29,6 +29,14 @@
           "status": "Ready",
           "completed_at": "2026-12-07T15:30:23+01:00",
           "snapshot_sha256": "310f18af07f4478af4d71d26b4a10b8a5ba2bc80bf0f4a4d1c57ca8e78e25cd5"
+        },
+        {
+          "started_at": "2026-12-07T16:46:15+01:00",
+          "authorization": "User request 2026-12-07 (question form: matching=billingId, apply=true): #3 C update use case takes positions instead of a single cost - UpdateDraftInvoicePositionsUseCase, PUT /ui-api/invoices/{invoiceId}/draft-positions, input invoiceVersion + updatedPositions [{positionId, costNoVat}], positionId = billing id, APPLICATION/AUDIT exactly one matching position. Output-only; decisions unchanged.",
+          "previous_snapshot_sha256": "310f18af07f4478af4d71d26b4a10b8a5ba2bc80bf0f4a4d1c57ca8e78e25cd5",
+          "status": "Ready",
+          "completed_at": "2026-12-07T16:46:39+01:00",
+          "snapshot_sha256": "5c1bcc4abb267ce31a2a762f2493635fe7c949a36ff789ee87e84f2b03019d16"
         }
       ]
     }

@@ -59,3 +59,16 @@ inputs, decisions and diagram unchanged.
 
 Republish: replace the architecture cell again with the corrected HTML; the
 diagram attachment is unchanged.
+
+## Correction 2026-12-07 (2) (output-only, same version)
+
+Requested by the user: the update use case takes positions instead of a
+single cost, so it can be extended to other billing types without an API
+change. Decisions unchanged.
+
+| # | Section | Change |
+|---|---|---|
+| 3 | C | `UpdateDraftInvoiceCostsUseCase` (`PUT .../draft-costs`) renamed to `UpdateDraftInvoicePositionsUseCase` (`PUT /ui-api/invoices/{invoiceId}/draft-positions`); input `invoiceVersion` + `updatedPositions` [`positionId`, `costNoVat`] like the ALVA-286 correction; APPLICATION/AUDIT expose and accept exactly one position with `positionId` = billing id (no matching by fee rubric) |
+| - | documentation-updates.md | #3 C row updated |
+
+Republish: replace the architecture cell again; diagram unchanged.

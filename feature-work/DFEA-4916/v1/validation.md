@@ -1,6 +1,6 @@
 # DFEA-4916 - Validation of v1
 
-Reviewed: 2026-12-07T15:30:23+01:00
+Reviewed: 2026-12-07T16:46:39+01:00
 
 ## Automated checks
 
@@ -30,7 +30,7 @@ OK - markers and table rows match
 
 Renderer: mxGraph 4.2.2 + official draw.io Shapes.js/mxArrows.js/flowchart stencils in local headless Google Chrome (network disabled); see v1/rendering.json
 
-Correction 2026-12-07 changed only HTML text (#3 B/C/D/E/G, dependencies). Draw.io source unchanged (sha256 46ad780b...); re-rendered PNG byte-identical to the previously viewed one (sha256 74e72fcf...), visual review of 2026-12-02 still applies; HTML macro 2041x1261 unchanged
+Correction 2026-12-07 (2) changed only HTML text (#3 C update use case). Draw.io source unchanged (sha256 46ad780b...); re-rendered PNG byte-identical (sha256 74e72fcf...), visual review of 2026-12-02 still applies; HTML macro 2041x1261 unchanged
 
 Draw.io SHA-256: `46ad780b71fe84d1241020d15455aef2b431421491243b0b9dfae510dbd76d75`
 

@@ -1,6 +1,6 @@
 # DFEA-4916 - TODOs and open points
 
-Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b changed and re-approved 2026-12-02; no open business questions (`initial/draft-rows.md`); v1 Ready (2026-12-02), published; corrected in place 2026-12-07 (#3 C use cases/endpoints), republish pending (T7).
+Status: 2026-12-02. Draft rows #1-#9 approved 2026-11-27, rows #3, #4, #5, #7b changed and re-approved 2026-12-02; no open business questions (`initial/draft-rows.md`); v1 Ready (2026-12-02), published; corrected in place 2026-12-07 (#3 C use cases/endpoints, positions-based draft update), republish pending (T7).
 
 ## Open TODOs
 

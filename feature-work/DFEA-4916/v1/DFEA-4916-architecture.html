@@ -51,13 +51,13 @@
 </ul>
 <p><strong>C) Draft invoice handling</strong> (AK6.2, AK6.3, D6)</p>
 <ul>
-<li><strong>New <code>UpdateDraftInvoiceCostsUseCase</code></strong>
+<li><strong>New <code>UpdateDraftInvoicePositionsUseCase</code></strong>
 <ul>
-<li>Endpoint: <code>PUT /ui-api/invoices/{invoiceId}/draft-costs</code> (new); request: cost without VAT and invoice version (optimistic locking)</li>
+<li>Endpoint: <code>PUT /ui-api/invoices/{invoiceId}/draft-positions</code> (new); request: <code>invoiceVersion</code> (optimistic locking) and <code>updatedPositions</code> [<code>positionId</code>, <code>costNoVat</code>], same structure as the ALVA-286 correction request; no new positions</li>
 <li>Only for invoices in status DRAFT with <code>billableKind</code> APPLICATION or AUDIT; roles per AK6.13</li>
-<li>Replaces the initially created cost (<code>registrationCosts</code> of <code>ApplicationBilling</code> / <code>auditCosts</code> of <code>AuditBilling</code>); fee rubric unchanged, no positions added or removed</li>
-<li>Recalculates VAT and totals of the invoice item and the invoice</li>
-<li>The edit dialog (#4 B) loads the current position via <code>GET /ui-api/invoices/{invoiceId}/positions</code> (ALVA-286), extended to DRAFT APPLICATION / AUDIT invoices</li>
+<li>APPLICATION / AUDIT: exactly one position, whose <code>positionId</code> is the billing id; it replaces <code>registrationCosts</code> of <code>ApplicationBilling</code> / <code>auditCosts</code> of <code>AuditBilling</code>; the fee rubric is read-only and not used for matching</li>
+<li>Each billing type applies the change itself and recalculates VAT and totals of the invoice item and the invoice; other billing types reject the change (DRAFT exists only for APPLICATION / AUDIT)</li>
+<li>The edit dialog (#4 B) loads the position via <code>GET /ui-api/invoices/{invoiceId}/positions</code> (ALVA-286), extended to DRAFT APPLICATION / AUDIT invoices: one position with <code>positionId</code> = billing id, fee rubric and cost without/with VAT</li>
 </ul></li>
 <li><strong>New <code>ReleaseDraftInvoiceUseCase</code></strong>
 <ul>
