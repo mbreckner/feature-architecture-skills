@@ -1,13 +1,13 @@
 # DFEA-4916 - Validation of v1
 
-Reviewed: 2026-12-07T16:46:39+01:00
+Reviewed: 2026-12-08T14:03:03+01:00
 
 ## Automated checks
 
 ### validate_confluence_html.py
 
 ```text
-/home/markusbreckner/development/projects/others/prezius-feature-work-mb/feature-work/DFEA-4916/v1/DFEA-4916-architecture.html: 2 tables, 10 numbered change rows, 1 macros (drawio)
+/home/markusbreckner/development/projects/others/prezius-feature-work-mb/feature-work/DFEA-4916/v1/DFEA-4916-architecture.html: 2 tables, 10 numbered change rows, 3 macros (code, drawio)
 OK - no findings
 ```
 
@@ -28,9 +28,9 @@ OK - markers and table rows match
 
 ## Recorded visual review
 
-Renderer: mxGraph 4.2.2 + official draw.io Shapes.js/mxArrows.js/flowchart stencils in local headless Google Chrome (network disabled); see v1/rendering.json
+Renderer: Existing local mxGraph 4.2.2 rendering with official draw.io Shapes.js/mxArrows.js/flowchart stencils; v1/rendering.json verified against current XML. No re-render: diagram source and PNG are byte-unchanged.
 
-Correction 2026-12-07 (2) changed only HTML text (#3 C update use case). Draw.io source unchanged (sha256 46ad780b...); re-rendered PNG byte-identical (sha256 74e72fcf...), visual review of 2026-12-02 still applies; HTML macro 2041x1261 unchanged
+2026-12-08 publication synchronization from Confluence revision 86. Viewed the existing PNG again: component separation, labels, event inventory, colors and flag remain as previously reviewed. Draw.io, PNG and rendering report match their previous committed bytes; source hash matches rendering.json and bounds remain 2041 x 1261. Published HTML diagram macro metadata is preserved (dfea-4758-architecture, attachment revision 2). The synchronized component table is identical to the captured published table; one redundant content-wrapper is flattened. Open questions and schema text were preserved, not resolved or semantically validated.
 
 Draw.io SHA-256: `46ad780b71fe84d1241020d15455aef2b431421491243b0b9dfae510dbd76d75`
 

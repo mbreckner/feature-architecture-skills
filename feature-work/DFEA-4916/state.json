@@ -6,8 +6,8 @@
   "latest_version": 1,
   "review_dir": "v1",
   "approval": {
-    "note": "Explicit output-only correction: User request 2026-12-07 (question form: matching=billingId, apply=true): #3 C update use case takes positions instead of a single cost - UpdateDraftInvoicePositionsUseCase, PUT /ui-api/invoices/{invoiceId}/draft-positions, input invoiceVersion + updatedPositions [{positionId, costNoVat}], positionId = billing id, APPLICATION/AUDIT exactly one matching position. Output-only; decisions unchanged.",
-    "recorded_at": "2026-12-07T16:46:15+01:00",
+    "note": "Explicit output-only correction: User 2026-12-08 requested synchronization from the manually updated Confluence FA table, with Confluence the master and no additional edits. Confirmed question form: sync_scope=v1, open_question=preserve. Mirror publication revision 86 in v1, align documentation-updates.md and record sync/validation history; keep original approved input snapshots, decisions and local diagram/PNG unchanged. Preserve open questions verbatim, without resolving them.",
+    "recorded_at": "2026-12-08T14:00:34+01:00",
     "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234"
   },
   "versions": [
@@ -18,9 +18,9 @@
       "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234",
       "approval": "User approved the initial assessment and requested v1 on 2026-12-02 (question form: \"Approve the assessment and create v1\" = true). Decisions D1, D3, D4, D5, D6 agreed; D2 superseded; B1-B17 resolved; rows #1-#9 approved 2026-11-27, #3 C/#4 B/#5 E/#7b re-approved 2026-12-02.",
       "status": "Ready",
-      "snapshot_sha256": "5c1bcc4abb267ce31a2a762f2493635fe7c949a36ff789ee87e84f2b03019d16",
-      "renderer": "mxGraph 4.2.2 + official draw.io Shapes.js/mxArrows.js/flowchart stencils in local headless Google Chrome (network disabled); see v1/rendering.json",
-      "visual_review": "Correction 2026-12-07 (2) changed only HTML text (#3 C update use case). Draw.io source unchanged (sha256 46ad780b...); re-rendered PNG byte-identical (sha256 74e72fcf...), visual review of 2026-12-02 still applies; HTML macro 2041x1261 unchanged",
+      "snapshot_sha256": "bb23f62fb53d897892f9f3e663872a709afd41de398a75e01252c37b04ca71b6",
+      "renderer": "Existing local mxGraph 4.2.2 rendering with official draw.io Shapes.js/mxArrows.js/flowchart stencils; v1/rendering.json verified against current XML. No re-render: diagram source and PNG are byte-unchanged.",
+      "visual_review": "2026-12-08 publication synchronization from Confluence revision 86. Viewed the existing PNG again: component separation, labels, event inventory, colors and flag remain as previously reviewed. Draw.io, PNG and rendering report match their previous committed bytes; source hash matches rendering.json and bounds remain 2041 x 1261. Published HTML diagram macro metadata is preserved (dfea-4758-architecture, attachment revision 2). The synchronized component table is identical to the captured published table; one redundant content-wrapper is flattened. Open questions and schema text were preserved, not resolved or semantically validated.",
       "corrections": [
         {
           "started_at": "2026-12-07T15:29:18+01:00",
@@ -37,6 +37,14 @@
           "status": "Ready",
           "completed_at": "2026-12-07T16:46:39+01:00",
           "snapshot_sha256": "5c1bcc4abb267ce31a2a762f2493635fe7c949a36ff789ee87e84f2b03019d16"
+        },
+        {
+          "started_at": "2026-12-08T14:00:34+01:00",
+          "authorization": "User 2026-12-08 requested synchronization from the manually updated Confluence FA table, with Confluence the master and no additional edits. Confirmed question form: sync_scope=v1, open_question=preserve. Mirror publication revision 86 in v1, align documentation-updates.md and record sync/validation history; keep original approved input snapshots, decisions and local diagram/PNG unchanged. Preserve open questions verbatim, without resolving them.",
+          "previous_snapshot_sha256": "5c1bcc4abb267ce31a2a762f2493635fe7c949a36ff789ee87e84f2b03019d16",
+          "status": "Ready",
+          "completed_at": "2026-12-08T14:03:03+01:00",
+          "snapshot_sha256": "bb23f62fb53d897892f9f3e663872a709afd41de398a75e01252c37b04ca71b6"
         }
       ]
     }

@@ -1,255 +1,87 @@
 <div class="content-wrapper">
-<p><ac:structured-macro ac:name="drawio" ac:schema-version="1" ac:macro-id="7a9004b0-f2b0-4065-abf1-5071625002e5"><ac:parameter ac:name="border">true</ac:parameter><ac:parameter ac:name="diagramName">dfea-4916-architecture</ac:parameter><ac:parameter ac:name="simpleViewer">false</ac:parameter><ac:parameter ac:name="width"/><ac:parameter ac:name="links">auto</ac:parameter><ac:parameter ac:name="tbstyle">top</ac:parameter><ac:parameter ac:name="lbox">true</ac:parameter><ac:parameter ac:name="diagramWidth">2041</ac:parameter><ac:parameter ac:name="height">1261</ac:parameter><ac:parameter ac:name="revision">1</ac:parameter></ac:structured-macro></p>
+<p><ac:structured-macro ac:name="drawio" ac:schema-version="1" ac:macro-id="27329d1a-9d61-4ebc-a181-586d102c49b2"><ac:parameter ac:name="border">true</ac:parameter><ac:parameter ac:name="diagramName">dfea-4758-architecture</ac:parameter><ac:parameter ac:name="simpleViewer">false</ac:parameter><ac:parameter ac:name="links">auto</ac:parameter><ac:parameter ac:name="tbstyle">top</ac:parameter><ac:parameter ac:name="lbox">true</ac:parameter><ac:parameter ac:name="diagramWidth">2041</ac:parameter><ac:parameter ac:name="height">1261</ac:parameter><ac:parameter ac:name="revision">2</ac:parameter></ac:structured-macro></p>
+<p><br /></p>
 <p><em>Part 2 of <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a>: builds on the planned DFEA-4758 architecture (not yet implemented) and only describes the additional changes. Existing services are extended; no new microservices. New use cases are not specified here and need to be defined during detailed preparation.</em></p>
-<table class="wrapped" data-mce-resize="false"><colgroup><col style="width: 60.0px;"/><col style="width: 230.0px;"/><col style="width: 60.0px;"/><col/></colgroup><tbody><tr><th>#</th><th>Component</th><th>FF?</th><th>Description</th></tr>
-<tr><td><strong>1</strong></td><td><code>prezius-application-service</code><br/>Domain / use cases</td><td>No</td><td>
-<p><strong>A) Consume <code>PreziusInvoiceCreatedEvent</code></strong> (AK6.6)</p>
-<ul>
-<li>New consumer; billing publishes the event when a draft invoice is released (DRAFT → REQUESTED, #3 C); new version with <code>billableReferences</code> (#8 C)</li>
-<li>Filter <code>billableReferences</code> on <code>billableKind</code> APPLICATION</li>
-<li>Extend <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069428283/application+Domain+Model" rel="nofollow">domain model</a>: add nullable field <code>invoiceSentAt</code> to Application, set from the event; no migration default</li>
-<li>Provide <code>invoiceSentAt</code> in the application details response, so <code>prezius-application-ui</code> shows the invoice deeplink to business partners only after the invoice was sent (#2)</li>
-</ul>
-<p><strong>B) Payment and expiry: consume new event versions, no logic change</strong> (AK6.4, AK6.5, AK6.14)</p>
-<ul>
-<li>Update to the new versions of <code>PreziusInvoicePaidEvent</code>, <code>PreziusInvoiceExpiredEvent</code> and <code>PreziusInvoiceDocumentUploadedEvent</code> (#8 B)</li>
-<li>Paid invoice (APPLICATION) moves AWAITING_PAYMENT → READY_FOR_APPROVAL independent of the audit status; approval still requires the existing guard &quot;audit status is not PENDING&quot; and Gate FINAL_APPROVAL (DFEA-4758 #2)</li>
-<li>Expired invoice cancels the application (existing)</li>
-<li>NE agreement applications are also marked paid, because the NE invoice upload counts as payment (#3 F)</li>
-</ul>
-<p><strong>C) Cancellation: no change</strong> (AK6.1, AK6.7)</p>
-<ul>
-<li><code>PreziusApplicationAcceptedEvent</code> and <code>PreziusApplicationCanceledEvent</code> are already published; billing creates the draft or deletes/cancels the invoice (#3 B, #3 E)</li>
-</ul>
-</td></tr>
-<tr><td><strong>2</strong></td><td><code>prezius-application-ui</code></td><td>No</td><td>
-<p><strong>A) Adapt invoice deeplink &quot;Rechnung&quot; in the application details</strong> (AK6.6)</p>
-<ul>
-<li>Deeplink from <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #3: <code>/prezius-billing/views/invoices?billableKind=APPLICATION&amp;billableId=&lt;applicationId&gt;</code></li>
-<li>EMK employees: show the link once the application was accepted (billing then creates the DRAFT invoice); not for DELETION applications (no invoice)</li>
-<li>Business partners: show the link only if <code>invoiceSentAt</code> is set (#1 A), i.e. from INVOICE SENT</li>
-<li>Applies to all application types; mark/licence invoices are released immediately, so their behaviour does not change</li>
-<li>No link back from the invoice to the application</li>
-</ul>
-</td></tr>
-<tr><td><strong>3</strong></td><td><code>prezius-billing-service</code><br/>Domain / use cases</td><td>No</td><td>
-<p><strong>A) Extend domain model</strong> (AK6.0, AK6.3, AK6.4, AK6.8) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/661648333" rel="nofollow">Domain model</a></p>
-<ul>
-<li>Add <code>InvoiceStatus.DRAFT</code>; transitions DRAFT → REQUESTED (release) and DRAFT → deleted (physical delete of invoice and items), see <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1198614792" rel="nofollow">status transition diagram</a></li>
-<li>Cancelling a PAID invoice stays <code>CANCELED</code> with ZKP5 correction (existing); no REFUNDED status</li>
-<li>Add <code>BillableKind.AUDIT</code> and new billing subtype <code>AuditBilling</code> (<code>billableId</code> = auditCaseId) for manual agreement audits; application audits are billed on the application invoice</li>
-<li><code>AuditBilling</code> has a single cost field <code>auditCosts</code> (fee rubric HALLMARKING), initially 0 CHF</li>
-<li><code>registrationCosts</code> (<code>ApplicationBilling</code>) and <code>auditCosts</code> (<code>AuditBilling</code>) can only be changed while the invoice is DRAFT; totals and VAT are recalculated</li>
-<li><code>paymentDueOn</code> stays empty for DRAFT and is set on release (30 days for agreements); expiry and payment reminders use <code>paymentDueOn</code> and therefore ignore drafts</li>
-</ul>
-<p><strong>B) Modify <code>CreateInvoiceItemForApplicationUseCase</code></strong> (AK6.1) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786624554" rel="nofollow">Create invoice item for application</a></p>
-<ul>
-<li>Trigger <code>PreziusApplicationAcceptedEvent</code> (version from <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #13)</li>
-<li>Set the invoice office from the event&#39;s <code>controlOffice</code> instead of the hardcoded BAZG (defined in <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #7a); tenant filter and SAP sales group follow the office</li>
-<li>AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO, AGREEMENT_MATERIAL_PREINSPECTION: create the invoice with status DRAFT (costs from DFEA-4758 #7a); no SAP command and no <code>PreziusInvoiceCreatedEvent</code> yet</li>
-<li>Other types: unchanged (REQUESTED and immediate publishing)</li>
-</ul>
-<p><strong>C) Draft invoice handling</strong> (AK6.2, AK6.3, D6)</p>
-<ul>
-<li><strong>New <code>UpdateDraftInvoicePositionsUseCase</code></strong>
-<ul>
-<li>Endpoint: <code>PUT /ui-api/invoices/{invoiceId}/draft-positions</code> (new); request: <code>invoiceVersion</code> (optimistic locking) and <code>updatedPositions</code> [<code>positionId</code>, <code>costNoVat</code>], same structure as the ALVA-286 correction request; no new positions</li>
-<li>Only for invoices in status DRAFT with <code>billableKind</code> APPLICATION or AUDIT; roles per AK6.13</li>
-<li>APPLICATION / AUDIT: exactly one position, whose <code>positionId</code> is the billing id; it replaces <code>registrationCosts</code> of <code>ApplicationBilling</code> / <code>auditCosts</code> of <code>AuditBilling</code>; the fee rubric is read-only and not used for matching</li>
-<li>Each billing type applies the change itself and recalculates VAT and totals of the invoice item and the invoice; other billing types reject the change (DRAFT exists only for APPLICATION / AUDIT)</li>
-<li>The edit dialog (#4 B) loads the position via <code>GET /ui-api/invoices/{invoiceId}/positions</code> (ALVA-286), extended to DRAFT APPLICATION / AUDIT invoices: one position with <code>positionId</code> = billing id, fee rubric and cost without/with VAT</li>
-</ul></li>
-<li><strong>New <code>ReleaseDraftInvoiceUseCase</code></strong>
-<ul>
-<li>Endpoint: <code>POST /ui-api/invoices/{invoiceId}/release-transition</code> (new, analogous to the existing <code>cancel-transition</code>)</li>
-<li>Only for invoices in status DRAFT; roles per AK6.13</li>
-<li>DRAFT → REQUESTED and sets <code>paymentDueOn</code> (30 days for agreements); payment period, reminders and expiry start from here (AK6.4)</li>
-<li>Publishes <code>PreziusInvoiceCreatedEvent</code> (#8 C) and, for BAZG offices, the existing SAP sales order command (<code>PublishCreateSalesOrderEventUseCase</code>); the business partner receives the existing invoice notification</li>
-</ul></li>
-<li><strong>Extend <code>DeleteInvoiceItemUseCase</code></strong> (reused) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1865368644/Delete+Order+Invoice+Item" rel="nofollow">Delete Order Invoice Item</a>
-<ul>
-<li>No endpoint; called by D (<code>PreziusAuditCaseDeletedEvent</code>, <code>PreziusAuditCaseCanceledEvent</code>) and E (<code>PreziusApplicationCanceledEvent</code>) with <code>billableId</code> / <code>billableKind</code> APPLICATION or AUDIT when the invoice is DRAFT</li>
-<li>New rule: for a DRAFT invoice, the invoice item and the invoice are deleted physically; no correction and no SAP command (nothing was sent yet)</li>
-<li>Reused instead of a new use case: it already deletes by <code>billableId</code> / <code>billableKind</code> and removes the invoice once it has no items; only the DRAFT rule is added, the behaviour for order invoices is unchanged</li>
-</ul></li>
-</ul>
-<p><strong>D) New functionality: manual audit invoices</strong> (AK5.9, AK6.8)</p>
-<ul>
-<li><strong>Use cases need to be defined</strong></li>
-<li>Consume new <code>PreziusAuditCaseCreatedEvent</code> (origin MANUAL, legalBasis AGREEMENT): create a DRAFT invoice with <code>AuditBilling</code> for the <code>businessPartnerId</code> and <code>controlOffice</code> of the event (<code>auditCosts</code> = 0 CHF)</li>
-<li>Consume new <code>PreziusAuditCaseDeletedEvent</code>: delete the DRAFT invoice (<code>DeleteInvoiceItemUseCase</code>, C)</li>
-<li>New consumer of the existing <code>PreziusAuditCaseCanceledEvent</code> (origin MANUAL): DRAFT → delete (C), otherwise cancel the invoice (existing cancel logic)</li>
-</ul>
-<p><strong>E) Adapt cancellation on <code>PreziusApplicationCanceledEvent</code></strong> (AK6.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089" rel="nofollow">Cancel one invoice</a></p>
-<ul>
-<li>DRAFT → delete (C); REQUESTED / SALES_ORDER_CREATED → cancel; PAID → cancel with ZKP5 correction (existing)</li>
-</ul>
-<p><strong>F) Modify <code>Finish Invoicing</code> for NE invoice uploads</strong> (AK6.14) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/805235817" rel="nofollow">Finish Invoicing</a></p>
-<ul>
-<li>For invoices of NE offices (CDFC) the uploaded invoice document is processed as payment: status PAID, publish <code>PreziusInvoicePaidEvent</code></li>
-<li>Applies to all NE invoices; for order and manual invoices this has no further effect (payment is not tracked)</li>
-</ul>
-<p><strong>G) Extend <code>GET /ui-api/invoices</code></strong> (AK6.11, AK6.12, AK6.13)</p>
-<ul>
-<li>Filter by status DRAFT and by <code>billableKind</code> AUDIT</li>
-<li>Business partners never see DRAFT invoices</li>
-<li>Tenant authorization stays office based (office = <code>controlOffice</code>, B)</li>
-</ul>
-</td></tr>
-<tr><td><strong>4</strong></td><td><code>prezius-billing-ui</code></td><td>No</td><td>
-<p><strong>A) Adapt invoice overview <code>/prezius-billing/views/invoices</code></strong> (AK6.11, AK6.12)</p>
-<ul>
-<li>Add status DRAFT (&quot;Entwurf&quot;) to the status filter and labels</li>
-<li>Add AUDIT (&quot;Audit&quot;) to the service filter (<code>billableKind</code>) and labels</li>
-<li>Show the reference ID (business ID of the application / audit case) to business partners</li>
-</ul>
-<p><strong>B) Complete and release DRAFT invoices in the 3-dot menu of the invoice overview</strong> (AK6.2, AK6.3)</p>
-<ul>
-<li>Actions only for DRAFT invoices and roles per AK6.13; there is no invoice detail view for agreement invoices</li>
-<li>&quot;Rechnung bearbeiten&quot;: opens the dialog &quot;Rechnungspositionen korrigieren&quot; (ALVA-286) in an edit-draft mode - single position with read-only fee rubric, editable amount, VAT and total recalculated, adding/removing positions hidden; saves via #3 C (D6)</li>
-<li>&quot;Rechnung freigeben&quot; (working label): confirmation dialog (existing confirmation dialog pattern with new texts), then releases the invoice via #3 C (INVOICE DRAFT → INVOICE SENT)</li>
-<li>No manual &quot;Entwurf löschen&quot;: drafts are only deleted on application cancellation or manual audit deletion/cancellation</li>
-</ul>
-</td></tr>
-<tr><td><strong>5</strong></td><td><code>prezius-audit-service</code><br/>Domain / use cases</td><td>No</td><td>
-<p><strong>A) Extend domain model</strong> (AK5.3, AK6.9) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582841936" rel="nofollow">Domain model</a></p>
-<ul>
-<li>Add nullable fields <code>invoiceSentAt</code> and <code>invoicePaidAt</code> to <code>AuditCase</code>, set from the invoice events (F); no migration default</li>
-<li>No invoice status is stored in audit-scs; <code>invoicePaidAt</code> provides the payment information in the audit (AK6.9)</li>
-</ul>
-<p><strong>B) Modify <code>CreateManualAuditCaseUseCase</code></strong> (AK5.2, AK6.8) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1594107283" rel="nofollow">Create manual auditCase</a></p>
-<ul>
-<li>Add input <code>controlOffice</code> to the request body of the manual audit creation (set by the employee, #6 A)</li>
-<li>legalBasis AGREEMENT: only business partners holding an agreement (AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO, AGREEMENT_MATERIAL_PREINSPECTION) are eligible; EMKG/GWG keep their licence types (refines DFEA-4758 #5)</li>
-<li>Publish new <code>PreziusAuditCaseCreatedEvent</code> (#8 A)</li>
-</ul>
-<p><strong>C) Modify <code>DeleteAuditCaseUseCase</code></strong> (AK5.9) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582850821" rel="nofollow">Delete Manual AuditCase</a></p>
-<ul>
-<li>Publish new <code>PreziusAuditCaseDeletedEvent</code> (#8 A), so billing deletes the DRAFT invoice</li>
-</ul>
-<p><strong>D) Modify <code>CloseAuditCaseUseCase</code></strong> (AK5.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1608784186" rel="nofollow">Close AuditCase</a></p>
-<ul>
-<li>legalBasis AGREEMENT (manual and application audits) can be closed without an uploaded final report</li>
-</ul>
-<p><strong>E) Modify <code>SubmitAuditDocumentsUseCase</code></strong> (AK5.6) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1663849200" rel="nofollow">DocumentReview-Flow</a></p>
-<ul>
-<li>Application audits with legalBasis AGREEMENT: the first submission after entering REVIEWING_DOCUMENTS needs no uploaded document (documents may already be part of the application)</li>
-<li>After an employee requests further documents, the existing upload check applies again</li>
-<li>Manual audits keep the check (upload under &quot;Nachweise&quot; required)</li>
-</ul>
-<p><strong>F) Consume <code>PreziusInvoiceCreatedEvent</code> and <code>PreziusInvoicePaidEvent</code></strong> (AK5.3, AK6.9)</p>
-<ul>
-<li>New consumers (new versions, #8 B/C)</li>
-<li><code>billableKind</code> AUDIT: match <code>billableId</code> = auditCaseId (manual audits)</li>
-<li><code>billableKind</code> APPLICATION: match application audit cases by <code>applicationId</code></li>
-<li>Set <code>invoiceSentAt</code> / <code>invoicePaidAt</code>; the audit status does not change</li>
-</ul>
-<p><strong>G) Modify <code>ResolveInfoBannerUseCase</code></strong> (AK5.3) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1616382743" rel="nofollow">Resolve Audit Infobanner</a></p>
-<ul>
-<li>New banner keys for EMK employees, legalBasis AGREEMENT, in all statuses, in addition to the existing banners: INVOICE_DRAFT (no <code>invoiceSentAt</code>), INVOICE_SENT (<code>invoiceSentAt</code> set), INVOICE_PAID (<code>invoicePaidAt</code> set)</li>
-</ul>
-</td></tr>
-<tr><td><strong>6</strong></td><td><code>prezius-audit-ui</code></td><td>Yes</td><td>
-<p><em>Feature flag applies to section A only.</em></p>
-<p><strong>A) Adapt dialog &quot;Audit anlegen&quot;</strong> (AK5.2)</p>
-<ul>
-<li>For employees with the agreement audit role (DFEA-4758 #5): audit type &quot;Audit Vereinbarungen&quot; is prefilled read-only</li>
-<li>Business partner dropdown limited to agreement holders (#5 B)</li>
-<li>New field control office: only offices of the employee&#39;s tenant are selectable</li>
-<li>Gated by <code>DFEA_4758_AGREEMENTS</code> (#9)</li>
-</ul>
-<p><strong>B) Show new invoice banners</strong> (AK5.3, #5 G)</p>
-<ul>
-<li>INVOICE_DRAFT (yellow): &quot;Rechnungsentwurf liegt vor. Bitte Rechnung ergänzen und freigeben&quot;</li>
-<li>INVOICE_SENT (blue): &quot;Rechnung versendet. Zahlungseingang ausstehend.&quot;</li>
-<li>INVOICE_PAID (blue): &quot;Rechnung wurde bezahlt.&quot;</li>
-</ul>
-<p><strong>C) Add invoice deeplink &quot;Rechnung&quot; to the audit details</strong> (AK5.8)</p>
-<ul>
-<li>Only for agreement audits and EMK employees</li>
-<li>Application audit: <code>billableKind=APPLICATION&amp;billableId=&lt;applicationId&gt;</code> (invoice of the application)</li>
-<li>Manual audit: <code>billableKind=AUDIT&amp;billableId=&lt;auditCaseId&gt;</code></li>
-</ul>
-</td></tr>
-<tr><td><strong>7a</strong></td><td><code>prezius-input-service</code></td><td>No</td><td>
-<p><strong>A) Consume new event version</strong> (AK6.14)</p>
-<ul>
-<li><code>PreziusInvoiceCreatedEvent</code>: new version with <code>BillableKind.AUDIT</code> (#8); the consumer must be updated before billing publishes AUDIT invoices</li>
-</ul>
-</td></tr>
-<tr><td><strong>7b</strong></td><td><code>prezius-input-ui</code></td><td>No</td><td>
-<p><strong>A) Extend audit document view for legalBasis AGREEMENT</strong> (AK5.6)</p>
-<ul>
-<li>Add AGREEMENT to the legal basis; the form link is resolved from the <code>legalBasis</code> query parameter passed by audit-ui</li>
-<li>Add form download label and URLs (DE/FR/IT/EN) for &quot;Audit Vereinbarungen&quot;; URLs still to be provided by EMK</li>
-</ul>
-</td></tr>
-<tr><td><strong>8</strong></td><td>Kafka events</td><td>No</td><td>
-<p><em><code>1.x</code> = next version, determined during implementation.</em></p>
-<p><strong>A) New events (producer <code>prezius-audit-service</code>, consumer <code>prezius-billing-service</code>)</strong></p>
-<ul>
-<li><code>PreziusAuditCaseCreatedEvent</code> 1.0.0: <code>auditCaseId</code>, <code>origin</code>, <code>legalBasis</code>, <code>businessPartnerId</code>, <code>controlOffice</code> (D3; identifiers and enums only, no new audit API)</li>
-<li><code>PreziusAuditCaseDeletedEvent</code> 1.0.0: <code>auditCaseId</code></li>
-<li>New events, no compatibility steps; additionally billing becomes a new consumer of the existing <code>PreziusAuditCaseCanceledEvent</code></li>
-</ul>
-<p><strong>B) Extend enum <code>BillableKind</code> by AUDIT</strong></p>
-<ul>
-<li><code>PreziusInvoicePaidEvent</code> 1.x (consumers application-scs, audit-scs new)</li>
-<li><code>PreziusInvoiceExpiredEvent</code> 1.x (consumer application-scs)</li>
-<li><code>PreziusInvoiceDocumentUploadedEvent</code> 1.x (consumer application-scs)</li>
-<li>compatibilityMode BACKWARD (as when REGISTRATION/MANUAL were added in 1.1.0): consumers update first, then billing publishes the new version; billing must not create AUDIT invoices before all consumers are updated</li>
-</ul>
-<p><strong>C) Extend <code>PreziusInvoiceCreatedEvent</code> 1.x</strong></p>
-<ul>
-<li>Add <code>billableReferences</code> (<code>billableId</code>, <code>billableKind</code> incl. AUDIT), same structure as <code>PreziusInvoicePaidEvent</code>; for DRAFT invoices published on release (#3 C)</li>
-<li>compatibilityMode FORWARD (new field, as in 1.3.0/1.5.0): billing updates first, then the existing consumer input-scs (#7a); application-scs (#1 A) and audit-scs (#5 F) start directly with 1.x</li>
-</ul>
-</td></tr>
-<tr><td><strong>9</strong></td><td>Release</td><td>Yes</td><td>
-<p><strong>Feature flag <code>DFEA_4758_AGREEMENTS</code></strong></p>
-<ul>
-<li>Reused, defined in <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #16</li>
-<li><code>prezius-audit-ui</code>: gates section A of #6 (audit type &quot;Audit Vereinbarungen&quot; in &quot;Audit anlegen&quot;)</li>
-<li>All other changes are only reachable via agreement applications (gated by DFEA-4758) or manual agreement audits; no further flag interpreters</li>
-<li>Active on deployment (not gated): #3 F (NE upload = payment for all NE invoices) and #2 (business partners see the invoice deeplink only from INVOICE SENT)</li>
-<li>Deployment order per #8: consumers before billing publishes AUDIT (#8 B); billing before the new <code>PreziusInvoiceCreatedEvent</code> consumers (#8 C)</li>
-</ul>
-</td></tr>
-</tbody></table>
+<table class="wrapped" data-mce-resize="false"><colgroup> <col style="width: 60.0px;" /> <col style="width: 230.0px;" /> <col style="width: 60.0px;" /> <col /> </colgroup><tbody><tr><th>#</th><th>Component</th><th>FF?</th><th>Description</th></tr><tr><td><strong>1</strong></td><td><code>prezius-application-service</code> <br />Domain / use cases</td><td>No</td><td><p><strong>A) Consume <code>PreziusInvoiceCreatedEvent</code> </strong> (AK6.6)</p><ul><li>New consumer; billing publishes the event, new version with <code>billableReferences</code> (#8C) <ul><li data-uuid="818d3777-33e5-48b7-9770-616b8678a53f">when a draft invoice is released (DRAFT → REQUESTED, #3C)</li><li data-uuid="539e36fb-d6b2-40a7-a08c-73d62b4b3c3b">when an invoice is created directly in status REQUESTED (existing behaviour)</li></ul></li><li>Create new <strong><code>MarkApplicationInvoiceAsRequestedUseCase</code></strong></li><li>Filter <code>billableReferences</code> on <code>billableKind</code> APPLICATION</li><li>Extend <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069428283/application+Domain+Model" rel="nofollow">domain model</a>: add nullable field <code>invoiceReleasedAt</code> to Application, set from the event; no migration default</li><li>Provide <code>invoiceReleasedAt</code> in the application details response, so <code>prezius-application-ui</code> shows the invoice deeplink to business partners only after the invoice was released (#2)</li></ul><p><strong>B) Payment and expiry: consume new event versions, no logic change</strong> (AK6.4, AK6.5, AK6.14)</p><ul><li>Update to the new versions of <code>PreziusInvoicePaidEvent</code>, <code>PreziusInvoiceExpiredEvent</code> and <code>PreziusInvoiceDocumentUploadedEvent</code> (#8 B)</li><li>Expired invoice cancels the application (existing)</li><li data-uuid="854513b6-adca-400e-893f-d2ea48dda182">Paid invoices is tracked in application (existing)</li><li>NE agreement applications are also marked paid, because the NE invoice upload counts as payment (#3F)</li></ul><p><strong>C) Cancellation: no change</strong> (AK6.1, AK6.7)</p><ul><li><code>PreziusApplicationAcceptedEvent</code> and <code>PreziusApplicationCanceledEvent</code> are already published; billing creates the draft or deletes/cancels the invoice (#3B, #3E)</li></ul></td></tr><tr><td><strong>2</strong></td><td><code>prezius-application-ui</code></td><td>No</td><td><p><strong>A) Adapt invoice deeplink &quot;Rechnung&quot; in the application details</strong> (AK6.6)</p><ul><li>Deeplink from <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #3: <code>/prezius-billing/views/invoices?billableKind=APPLICATION&amp;billableId=&lt;applicationId&gt;</code></li><li>EMK employees: show the link once the application was accepted (application status not DRAFT, SUBMITTED or CUSTOMER_REVIEW_REQUESTED)</li><li>Business partners: show the link only if <code>invoiceReleasedAt</code> is set (#1A)</li><li>Applies to all application types; mark/licence invoices are released immediately, so their behaviour does not change</li><li>No link back from the invoice to the application</li></ul></td></tr><tr><td><strong>3</strong></td><td><code>prezius-billing-service</code> <br />Domain / use cases</td><td>No</td><td><p><strong>A) Extend domain model</strong> (AK6.0, AK6.3, AK6.4, AK6.8) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/661648333" rel="nofollow">Domain model</a></p><ul><li>Add <code>InvoiceStatus.DRAFT</code>; transitions DRAFT → REQUESTED and DRAFT → deleted (physical delete of invoice and items), see <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1198614792" rel="nofollow">status transition diagram</a></li><li>Add <code>BillableKind.AUDIT</code></li><li data-uuid="215f07c1-41e6-4d29-9119-e3bf9d871d61">Add new billing subtype <code>AuditBilling</code> (<code>billableId</code> = auditCaseId) for manual agreement audits; application audits are billed on the application invoice<ul><li data-uuid="1334f3aa-4e75-4521-8a15-ad9c2e8c7f9f">String legalBasis</li><li data-uuid="615ec1e5-1a52-4e24-818c-63d49412dbdd">auditCosts</li><li data-uuid="0b13d16a-7326-4dfb-b22f-a9221c1d9117"><code>String legalBasis</code></li><li data-uuid="13d6af6f-9da8-4c6d-af49-b6d3474e8623"><code>BigDecimal auditCosts (initially 0 CHF)</code></li><li data-uuid="c6184392-540a-4727-87d3-1fa2fa111ec0"><code>FeeRubric auditFeeRubric (always HALLMARKING)</code></li></ul></li><li><code>registrationCosts</code> (<code>ApplicationBilling</code>) and <code>auditCosts</code> (<code>AuditBilling</code>) can only be changed while the invoice is DRAFT; totals and VAT are recalculated</li><li><code>paymentDueOn</code> stays empty for DRAFT and is set on release (30 days for agreements); expiry and payment reminders use <code>paymentDueOn</code> and therefore ignore drafts</li></ul><p><strong>B) Modify <code>CreateInvoiceItemForApplicationUseCase</code> </strong> (AK6.1) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786624554" rel="nofollow">Create invoice item for application</a></p><ul><li data-uuid="f13f567b-5bbd-4b60-af78-13db97a4d139">See <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786624554/Create+invoice+item+for+application">changes here</a></li><li data-uuid="ff7ca44e-e5a6-48c4-976b-bb3d8cc43d54">Trigger <code>PreziusApplicationAcceptedEvent</code> (version from <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #13)</li><li>For registrationType: AGREEMENT: create the invoice with status DRAFT (costs from DFEA-4758 #7a); no SAP command and no <code>PreziusInvoiceCreatedEvent</code> yet</li><li>Other types: unchanged (REQUESTED and immediate publishing)</li></ul><p><strong>C) Draft invoice handling</strong> (AK6.2, AK6.3, D6)</p><ul><li data-uuid="a4ea4bcc-bcd2-439c-8b94-0cc938fcec11"><strong>New <code>UpdateDraftInvoiceCostsUseCase</code> </strong> <br /><ul><li data-uuid="fd4ebb61-22b1-4ce0-b093-bb2f5711bcf6">See <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056957384/Update+draft+invoice+costs">documentation here</a></li><li data-uuid="61501214-7bc0-4111-8408-89d9761ecef7">Endpoint: <code>PUT /ui-api/invoices/{invoiceId}/draft-positions</code> (new); request: <code>invoiceVersion</code> (optimistic locking) and <code>updatedPositions</code> [<code>positionId</code>, <code>costNoVat</code>], same structure as the ALVA-286 correction request (<em>GET /ui-api/invoices/{invoiceId}/<span class="code-keyword" style="color:var(--ds-text-accent-magenta,#943d73);"><span style="color:var(--ds-text,#172b4d);">positions</span>)</span></em>; no new positions</li><li data-uuid="9678b321-f744-4960-8a33-70bda3442c4b">Only for invoices in status DRAFT with <code>billableKind</code> APPLICATION or AUDIT; roles per AK6.13</li><li data-uuid="a00ee65f-73be-473c-b639-27b6b1f07695">APPLICATION / AUDIT: exactly one position, whose <code>positionId</code> is the billing id; it replaces <code>registrationCosts</code> of <code>ApplicationBilling</code> / <code>auditCosts</code> of <code>AuditBilling</code>; the fee rubric is read-only and not used for matching</li><li data-uuid="671186c0-98c5-4e30-8561-e378c9892997">Each billing type applies the change itself and recalculates VAT and totals of the invoice item and the invoice; other billing types reject the change (DRAFT exists only for APPLICATION / AUDIT), <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/661648333/billing+-+Domain+Model#billingDomainModel-Billing">see here</a></li><li data-uuid="932941df-2fe1-4998-a421-82ad1bbd0358">The edit dialog (#4 B) loads the position via <code>GET /ui-api/invoices/{invoiceId}/positions</code>, extended to DRAFT APPLICATION / AUDIT invoices: one position with <code>positionId</code> = billing id, fee rubric and cost without/with VAT</li></ul></li><li data-uuid="13be68cf-a415-4641-a4f6-a7de6830e553"><strong>New <code>ReleaseDraftInvoiceUseCase</code> </strong><br /><ul><li data-uuid="213e8b04-f401-4e4b-ac83-b062a2ae53f7">See <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056977662/Release+draft+invoice">documentation here</a></li><li>Endpoint: <code>POST /ui-api/invoices/{invoiceId}/release-transition</code> (new, analogous to the existing <code>cancel-transition</code>)</li><li>Only for invoices in status DRAFT; roles per AK6.13</li><li>DRAFT → REQUESTED and sets <code>paymentDueOn</code> (30 days for agreements); payment period, reminders and expiry start from here (AK6.4)<ul><li data-uuid="dd9dd1da-8edd-4a72-9f98-a48af5ad0a4c">for calculation of <code>paymentDueOn</code> see <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056977662/Release+draft+invoice">&quot;Payment due config</a>&quot;</li><li data-uuid="caa8e877-dc5f-4126-882a-4fbe9b7843aa">depending on registrationDetailType for ApplicationBilling</li><li data-uuid="1586072e-faad-4d0b-b312-5a48ac644587">30 days for AuditBilling</li><li data-uuid="1e30809f-e32f-4439-b69e-ee0e893ead29">others are not supported</li></ul></li><li>Publishes <code>PreziusInvoiceCreatedEvent</code> (#8 C) and, for BAZG offices, the existing SAP sales order command (<code>PublishCreateSalesOrderEventUseCase</code>); the business partner receives the existing invoice notification</li></ul></li></ul><p><strong>D) New functionality: manual audit invoices</strong> (AK5.9, AK6.8)</p><ul><li data-uuid="2ac6170c-d027-4a5b-a63f-f6a209634bd2"><strong>New <code>CreateInvoiceItemForAuditUseCase</code> </strong> <ul><li><a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056946719/Create+invoice+item+for+auditCase">see documentation here</a></li><li>Consume new <code>PreziusAuditCaseCreatedEvent</code> (origin MANUAL)</li><li>Create a DRAFT invoice with <code>AuditBilling</code> for the <code>businessPartnerId</code> and <code>controlOffice</code> of the event</li><li><code>auditCosts</code> = 0 CHF</li><li>no publishing of <code>PajarCreateSalesOrderCommand nor NotificationCreateNotificationCommand</code></li></ul></li><li data-uuid="ef20ce67-6574-47fb-aba6-7bff4877270b">Consume new <code>PreziusAuditCaseDeletedEvent</code> and <code>PreziusAuditCaseCanceledEvent</code><ul><li data-uuid="480eaadd-aa61-451f-a855-d9f54d54e24e">call existing <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089/Cancel+one+invoice">CancelOneInvoiceUseCase</a></li><li data-uuid="480eaadd-aa61-451f-a855-d9f54d54e24e">use cases has to be extended: when invoiceStatus=DRAFT, then delete the invoice (instead of canceling it)</li></ul></li></ul><p><strong>E) Adapt cancellation on <code>PreziusApplicationCanceledEvent</code> </strong> (AK6.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089" rel="nofollow">Cancel one invoice</a></p><ul><li data-uuid="a17317e4-3763-42b4-8f75-cd8153e9b21d">see <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089/Cancel+one+invoice">changes here</a></li><li data-uuid="d1dcaba2-46ca-4a79-9e12-28ab49642291">DRAFT → delete (#3C)</li></ul><p><strong>F) Modify <code>Finish Invoicing</code> for NE invoice uploads</strong> (AK6.14) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/805235817" rel="nofollow">Finish Invoicing</a></p><ul><li data-uuid="60f44e6e-5229-4390-b17c-fe4ffbbfe7d3">See part &quot;<a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/805235817/Finish+Invoicing#FinishInvoicing-NEInvoicesreactingtoPreziusFileUploadedEvent">NE Invoicing</a>&quot;</li><li>For invoices of NE offices (CDFC) the uploaded invoice document is processed as payment: status PAID, publish <code>PreziusInvoicePaidEvent</code></li><li data-uuid="0254e787-c781-4db1-95ec-57e6aabe0321">For corrections, set the correction status to SALES_ORDER_CREATED,<strong> do not</strong> publish <code>PreziusInvoicePaidEvent</code></li><li>Applies to all NE invoices; for order and manual invoices this has no further effect (payment is not tracked)</li></ul><p><strong>G) Extend <code>GET /ui-api/invoices</code> </strong> (AK6.11, AK6.12, AK6.13)</p><ul><li data-uuid="fa269dfb-deda-49ff-be6b-745bf1c8b1b8">Filter by status DRAFT and by <code>billableKind</code> AUDIT</li><li data-uuid="67725bef-144a-496c-93a6-abf687ba6421">Business partners never see DRAFT invoices</li><li data-uuid="7a759825-f4e9-4fe5-a9d8-c74b5e34be69">Tenant authorization stays office based (office = <code>controlOffice</code>, #3B)</li><li data-uuid="0c2a47ff-700e-40c3-abd2-156deedd9288">add <code>paymentDueOn</code> to the response. It is empty for DRAFT invoices and for invoices without a payment deadline, such as order and manual invoices.</li></ul></td></tr><tr><td><strong>4</strong></td><td><code>prezius-billing-ui</code></td><td>No</td><td><p><strong>A) Adapt invoice overview <code>/prezius-billing/views/invoices</code> </strong> (AK6.11, AK6.12)</p><ul><li>Add status DRAFT (&quot;Entwurf&quot;) to the status filter and labels</li><li>Add AUDIT (&quot;Audit&quot;) to the service filter (<code>billableKind</code>) and labels</li><li>Show the reference ID (business ID of the application / audit case) to business partners</li><li data-uuid="c6f56b89-d0aa-4c1d-9426-7f99139d86b8">Add a column &quot;Fälligkeitsdatum&quot; to the invoice overview (AK6.12) - for both MA and BP</li></ul><p><strong>B) Complete and release DRAFT invoices in the 3-dot menu of the invoice overview</strong> (AK6.2, AK6.3)</p><ul><li>Actions only for DRAFT invoices and roles per AK6.13; there is no invoice detail view for agreement invoices</li><li>&quot;Rechnung bearbeiten&quot;:<ul><li data-uuid="4da54227-79ee-4ee0-aa25-d5581cf5679d">opens the dialog &quot;Rechnungspositionen korrigieren&quot; in an edit-draft mode - single position with read-only fee rubric, editable amount, VAT and total recalculated, adding/removing positions hidden;</li><li data-uuid="c63a7449-2775-4b14-8c80-214112e4bc82">saves via endpoint <code>PUT /ui-api/invoices/{invoiceId}/draft-positions</code> (#3C)</li></ul></li><li>&quot;Rechnung freigeben&quot; (working label): confirmation dialog (existing confirmation dialog pattern with new texts)<ul><li data-uuid="b36c1eb7-2319-48dd-a7e8-e46718f07c41">releases the invoice via endpoint <code>POST /ui-api/invoices/{invoiceId}/release-transition</code> (#3C, DRAFT → REQUESTED)</li></ul></li><li>No manual &quot;Entwurf löschen&quot;: drafts are only deleted on application cancellation or manual audit deletion/cancellation</li></ul></td></tr><tr><td><strong>5</strong></td><td><code>prezius-audit-service</code> <br />Domain / use cases</td><td>No</td><td><p><strong>A) Extend domain model</strong> (AK5.3, AK6.9) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582841936" rel="nofollow">Domain model</a></p><ul><li>Add nullable fields <code>invoiceReleasedAt</code> and <code>invoicePaidAt</code> to <code>AuditCase</code>, set from the invoice events (F); no migration default</li><li>No invoice status is stored in audit-scs; <code>invoicePaidAt</code> provides the payment information in the audit (AK6.9)</li></ul><p><strong>B) Modify <code>CreateManualAuditCaseUseCase</code> </strong> (AK5.2, AK6.8) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1594107283" rel="nofollow">Create manual auditCase</a></p><ul><li data-uuid="237f5a9f-8a78-4a39-a449-5d3f55edfeee">Add input <code>controlOffice</code> to the request body of the manual audit creation (set by the employee, #6A)</li><li>legalBasis AGREEMENT: only business partners holding an agreement (AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO, AGREEMENT_MATERIAL_PREINSPECTION) are eligible; EMKG/GWG keep their licence types, see config &quot;Allowed businessPartners&quot;</li><li>Publish new <code>PreziusAuditCaseCreatedEvent</code> (#8A)</li></ul><p><strong>C) Modify <code>DeleteAuditCaseUseCase</code> </strong> (AK5.9) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582850821" rel="nofollow">Delete Manual AuditCase</a></p><ul><li>Publish new <code>PreziusAuditCaseDeletedEvent</code> (#8 A), so billing deletes the DRAFT invoice</li></ul><p><strong>D) Modify <code>AuditCase.canClose</code> </strong> (AK5.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1608784186" rel="nofollow">Close AuditCase</a></p><ul><li>legalBasis AGREEMENT (manual and application audits) can be closed without an uploaded final report</li><li data-uuid="bc00235b-ce88-48b9-880a-bc5a79fb1cd1">adapt logic in domain method <ac:link><ri:page ri:content-title="audit Domain Model" /><ac:plain-text-link-body><![CDATA[auditCase.canClose()]]></ac:plain-text-link-body></ac:link></li><li data-uuid="fef2402a-4dca-4fff-8d20-98c9d2aacc52">is used in CloseAuditCaseUseCase, but no changes required there</li></ul><p><strong>E) Modify <code>SubmitAuditDocumentsUseCase</code> </strong> (AK5.6) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1663848986/3d+-+Documents+Submit+documents+for+review">Submit Documents for review</a></p><ul><li data-uuid="6d00281d-836a-4ea9-8702-6529967c662d">see also <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1663849200" rel="nofollow">DocumentReview-Flow</a></li><li>Application audits with legalBasis AGREEMENT: the first submission after entering REVIEWING_DOCUMENTS needs no uploaded document (documents may already be part of the application)<ul><li data-uuid="0638f36c-7187-44e1-abe1-09e3638e6598"><ac:emoticon ac:name="question" /> how to find out that it's the first submission? We could set a documentReview with status DOCUMENTS_SUBMITTED in ConfirmAuditDateUseCase (probably in AuditDocumentReview.createNew() when legalBasis is AGREEMENT and origin is MANUAL), or better handling it in SubmitAuditDocumentsUseCase?</li></ul></li><li>After an employee requests further documents, the existing upload check applies again</li><li>Manual audits keep the check (upload under &quot;Nachweise&quot; required)</li></ul><p><strong>F) Consume <code>PreziusInvoiceCreatedEvent</code> and <code>PreziusInvoicePaidEvent</code> </strong> (AK5.3, AK6.9)</p><ul><li>New consumers (new versions, #8 B/C)</li><li><code>billableKind</code> AUDIT: match <code>billableId</code> = auditCaseId (manual audits)</li><li><code>billableKind</code> APPLICATION: match application audit cases by <code>applicationId</code></li><li>Set <code>invoiceReleasedAt</code> / <code>invoicePaidAt</code>; the audit status does not change</li></ul><p><strong>G) Modify <code>ResolveInfoBannerUseCase</code> </strong> (AK5.3) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1616382743" rel="nofollow">Resolve Audit Infobanner</a></p><ul><li>New banner keys for EMK employees, legalBasis AGREEMENT, in all statuses, in addition to the existing banners: INVOICE_DRAFT (no <code>invoiceReleasedAt</code>), INVOICE_RELEASED (<code>invoiceReleasedAt</code> set), INVOICE_PAID (<code>invoicePaidAt</code> set)</li></ul></td></tr><tr><td><strong>6</strong></td><td><code>prezius-audit-ui</code></td><td>Yes</td><td><p><em>Feature flag applies to section A only.</em></p><p><strong>A) Adapt dialog &quot;Audit anlegen&quot;</strong> (AK5.2)</p><ul><li>For employees with the agreement audit role &quot;<em style="text-align: left;">prezius_@agreement-auditcase&quot;</em>: audit type &quot;Audit Vereinbarungen&quot; is prefilled read-only</li><li>Business partner dropdown limited to agreement holders (#5B)</li><li>New field control office: only offices of the employee's tenant are selectable</li><li>Hidden by Feature Flag <code>DFEA_4758_AGREEMENTS</code> (#9)</li></ul><p><strong>B) Show new invoice banners</strong> (AK5.3, #5 G)</p><ul><li>INVOICE_DRAFT (yellow): &quot;Rechnungsentwurf liegt vor. Bitte Rechnung ergänzen und freigeben&quot;</li><li>INVOICE_RELEASED (blue): &quot;Rechnung versendet. Zahlungseingang ausstehend.&quot;</li><li>INVOICE_PAID (blue): &quot;Rechnung wurde bezahlt.&quot;</li></ul><p><strong>C) Add invoice deeplink &quot;Rechnung&quot; to the audit details</strong> (AK5.8)</p><ul><li data-uuid="f16d9946-7662-4e00-aaf2-b48493ab3995">Only for agreement audits and EMK employees</li><li data-uuid="76455403-a2b9-463c-89ff-a3fdfbb7dc1b">Deeplink to <span style="color:var(--ds-text,#172b4d);"> </span> <em style="text-align: left;"> <code>/prezius-billing/views/invoices?....</code> </em></li><li>Application audit: <code>billableKind=APPLICATION&amp;billableId=&lt;applicationId&gt;</code> (invoice of the application)</li><li>Manual audit: <code>billableKind=AUDIT&amp;billableId=&lt;auditCaseId&gt;</code></li></ul></td></tr><tr><td><strong>7a</strong></td><td><code>prezius-input-service</code></td><td>No</td><td><p><strong>A) Consume new event version</strong> (AK6.14)</p><ul><li><code>PreziusInvoiceCreatedEvent</code>: new version with <code>BillableKind.AUDIT</code> (#8); the consumer must be updated before billing publishes AUDIT invoices</li></ul></td></tr><tr><td><strong>7b</strong></td><td><code>prezius-input-ui</code></td><td>No</td><td><p><strong>A) Extend audit document view for legalBasis AGREEMENT</strong> (AK5.6)</p><ul><li>Add AGREEMENT to the legal basis; the form link is resolved from the <code>legalBasis</code> query parameter passed by audit-ui</li><li>Add form download label and URLs (DE/FR/IT/EN) for &quot;Audit Vereinbarungen&quot;; URLs still to be provided by EMK</li></ul></td></tr><tr><td><strong>8</strong></td><td>Kafka events</td><td>No</td><td><p><em> <code>1.x</code> = next version, determined during implementation.</em></p><p><strong>A) New events (producer <code>prezius-audit-service</code>, consumer <code>prezius-billing-service</code>)</strong></p><ul><li><code>PreziusAuditCaseCreatedEvent</code> 1.0.0: see avro schema below</li><li><code>PreziusAuditCaseDeletedEvent</code> 1.0.0: see avro schema below</li><li data-uuid="422e1b4c-68be-4925-84eb-1acc2d4048b6">New events, no compatibility steps; additionally billing becomes a new consumer of the existing <code>PreziusAuditCaseCanceledEvent</code></li></ul><p><strong>B) Extend enum <code>BillableKind</code> by AUDIT</strong></p><ul><li><code>PreziusInvoicePaidEvent</code> 1.x (consumers application-scs, audit-scs new)</li><li><code>PreziusInvoiceExpiredEvent</code> 1.x (consumer application-scs)</li><li><code>PreziusInvoiceDocumentUploadedEvent</code> 1.x (consumer application-scs)</li><li>compatibilityMode BACKWARD (as when REGISTRATION/MANUAL were added in 1.1.0): consumers update first, then billing publishes the new version; billing must not create AUDIT invoices before all consumers are updated</li></ul><p><strong>C) Extend <code>PreziusInvoiceCreatedEvent</code> 1.x</strong></p><ul><li>Add <code>billableReferences</code> (<code>billableId</code>, <code>billableKind</code> incl. AUDIT), same structure as <code>PreziusInvoicePaidEvent</code>; for DRAFT invoices published on release (#3 C)</li><li>compatibilityMode FORWARD (new field, as in 1.3.0/1.5.0): billing updates first, then the existing consumer input-scs (#7a); application-scs (#1 A) and audit-scs (#5 F) start directly with 1.x</li></ul><p><br /></p><ac:structured-macro ac:name="code" ac:schema-version="1" ac:macro-id="1e63ae14-1331-44ff-8e18-93a97f8cb536"><ac:parameter ac:name="language">javascript</ac:parameter><ac:parameter ac:name="title">PreziusAuditCaseCreatedEvent 1.0.0</ac:parameter><ac:parameter ac:name="collapse">true</ac:parameter><ac:plain-text-body><![CDATA[@namespace("ch.admin.bazg.prezius.event.auditCase.created")
+
+protocol PreziusApplicationCreatedEventProtocol {
+
+    PreziusAuditCaseCreatedEventReferences {
+		AuditCaseReference auditCaseReference;
+		BusinessPartnerReference businessPartnerReference;
+	}
+
+	AuditCaseReference {
+		string type = "AuditCase";
+		string auditCaseId;
+	}
+
+	BusinessPartnerReference {
+		string type = "BusinessPartner";
+		string businessPartnerId;
+	}
+
+	enum AuditCaseOrigin {
+		MANUAL,
+		APPLICATION
+	}
+
+	enum AuditCaseLegalBasis {
+		EMKG,
+		GWG,
+		AGREEMENT
+	}
+
+	PreziusAuditCaseCreatedPayload {
+		AuditCaseOrigin origin;
+		AuditCaseLegalBasis legalBasis;
+		string controlOffice;
+	}
+
+	PreziusAuditCaseCreatedEvent {
+		string domainEventVersion;
+		ch.admin.bit.jeap.domainevent.avro.AvroDomainEventIdentity identity;
+		ch.admin.bit.jeap.domainevent.avro.AvroDomainEventPublisher publisher;
+		ch.admin.bit.jeap.domainevent.avro.AvroDomainEventType type;
+		PreziusAuditCaseCreatedEventReferences references;
+		PreziusAuditCaseCreatedPayload payload;
+	}
+
+}]]></ac:plain-text-body></ac:structured-macro><p><br /></p><ac:structured-macro ac:name="code" ac:schema-version="1" ac:macro-id="8537e488-126b-466c-8c8f-4e9591cbd166"><ac:parameter ac:name="language">javascript</ac:parameter><ac:parameter ac:name="title">PreziusAuditCaseDeletedEvent 1.0.0</ac:parameter><ac:parameter ac:name="collapse">true</ac:parameter><ac:plain-text-body><![CDATA[@namespace("ch.admin.bazg.prezius.event.auditCase.deleted")
+
+protocol PreziusApplicationDeletedEventProtocol {
+
+    PreziusAuditCaseDeletedEventReferences {
+		AuditCaseReference auditCaseReference;
+		BusinessPartnerReference businessPartnerReference;
+	}
+
+	AuditCaseReference {
+		string type = "AuditCase";
+		string auditCaseId;
+	}
+
+	BusinessPartnerReference {
+		string type = "BusinessPartner";
+		string businessPartnerId;
+	}
+
+	PreziusAuditCaseDeletedEvent {
+		string domainEventVersion;
+		ch.admin.bit.jeap.domainevent.avro.AvroDomainEventIdentity identity;
+		ch.admin.bit.jeap.domainevent.avro.AvroDomainEventPublisher publisher;
+		ch.admin.bit.jeap.domainevent.avro.AvroDomainEventType type;
+		PreziusAuditCaseDeletedEventReferences references;
+	}
+
+}]]></ac:plain-text-body></ac:structured-macro><p><br /></p></td></tr><tr><td><strong>9</strong></td><td>Release</td><td>Yes</td><td><p><strong>Feature flag <code>DFEA_4758_AGREEMENTS</code> </strong></p><ul><li>Reused, defined in <a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a></li><li><code>prezius-audit-ui</code>: gates section A of #6 (audit type &quot;Audit Vereinbarungen&quot; in &quot;Audit anlegen&quot;)</li><li>All other changes are only reachable via agreement applications (gated by DFEA-4758) or manual agreement audits; no further flag interpreters</li><li>Active on deployment (not gated): #3 F (NE upload = payment for all NE invoices) and #2 (business partners see the invoice deeplink only from INVOICE RELEASED)</li><li>Deployment order per #8: consumers before billing publishes AUDIT (#8 B); billing before the new <code>PreziusInvoiceCreatedEvent</code> consumers (#8 C)</li></ul></td></tr></tbody></table>
 <h3>Dependencies</h3>
-<ul>
-<li><a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> (Part 1) is the planned baseline (agreement applications, audits, billing costs, deeplink parameters, <code>DFEA_4758_AGREEMENTS</code>).</li>
-<li><a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #7a sets the invoice office from <code>controlOffice</code> of <code>PreziusApplicationAcceptedEvent</code> instead of the hardcoded BAZG (#3 B).</li>
-<li>ALVA-286 (partial correction of manual invoices, dialog &quot;Rechnungspositionen korrigieren&quot; and invoice positions query) must be merged before #3 C and #4 B are implemented (D6).</li>
-</ul>
+<ul><li><a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> (Part 1) is the planned baseline (agreement applications, audits, billing costs, deeplink parameters, <code>DFEA_4758_AGREEMENTS</code>).</li><li><a href="https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809" rel="nofollow">DFEA-4758</a> #7a has to set the invoice office from <code>controlOffice</code> of <code>PreziusApplicationAcceptedEvent</code> instead of the hardcoded BAZG (#3 B).</li><li>ALVA-286 (partial correction of manual invoices, dialog &quot;Rechnungspositionen korrigieren&quot; and invoice positions query) must be merged before #3 C and #4 B are implemented (D6).</li></ul>
 <h3>Open questions</h3>
-<ul>
-<li>No open architecture questions.</li>
-<li>AK5.6: form URLs (DE/FR/IT/EN) for &quot;Audit Vereinbarungen&quot; to be provided by EMK (#7b).</li>
-<li>AK6.3: the feature page still lists INVOICE REFUNDED; per decision the paid invoice is cancelled (INVOICE CANCELLED) with a ZKP5 correction - page wording to be aligned.</li>
-</ul>
+<ul><li>No open architecture questions.</li><li>AK5.6: form URLs (DE/FR/IT/EN) for &quot;Audit Vereinbarungen&quot; to be provided by EMK (#7b).</li><li>AK6.3: the feature page still lists INVOICE REFUNDED; per decision the paid invoice is canceled (INVOICE CANCELED) with a ZKP5 correction - page wording to be aligned.</li></ul>
 <h3>Acceptance criteria mapping</h3>
-<table class="wrapped" data-mce-resize="false"><tbody><tr><th>AK</th><th>Architecture</th></tr>
-<tr><td>AK4.0, AK4.1.A, AK4.7, AK4.10</td><td>Covered by DFEA-4758 (AK4.10 via DFEA-4758 #11); no change in this feature</td></tr>
-<tr><td>AK5.2</td><td>#5 B, #6 A, #9</td></tr>
-<tr><td>AK5.3</td><td>#5 A, #5 F, #5 G, #6 B</td></tr>
-<tr><td>AK5.6</td><td>#5 E, #7b</td></tr>
-<tr><td>AK5.7</td><td>#5 D</td></tr>
-<tr><td>AK5.8</td><td>#6 C</td></tr>
-<tr><td>AK5.9</td><td>#3 D, #5 C, #8 A</td></tr>
-<tr><td>AK6.0</td><td>#3 A</td></tr>
-<tr><td>AK6.1</td><td>#3 B</td></tr>
-<tr><td>AK6.2</td><td>#3 C, #4 B</td></tr>
-<tr><td>AK6.3</td><td>#3 A, #3 C, #4 B</td></tr>
-<tr><td>AK6.4</td><td>#1 B, #3 A</td></tr>
-<tr><td>AK6.5</td><td>#1 B</td></tr>
-<tr><td>AK6.6</td><td>#1 A, #2</td></tr>
-<tr><td>AK6.7</td><td>#1 C, #3 E</td></tr>
-<tr><td>AK6.8</td><td>#3 D, #5 B, #8 A</td></tr>
-<tr><td>AK6.9</td><td>#5 A, #5 F</td></tr>
-<tr><td>AK6.11</td><td>#3 G, #4 A</td></tr>
-<tr><td>AK6.12</td><td>#3 G, #4 A</td></tr>
-<tr><td>AK6.13</td><td>#3 G, #4 B (existing billing roles)</td></tr>
-<tr><td>AK6.14</td><td>#1 B, #3 F</td></tr>
-</tbody></table>
+<table class="wrapped" data-mce-resize="false"><tbody><tr><th>AK</th><th>Architecture</th></tr><tr><td><strong> <ac:emoticon ac:name="tick" /> </strong>AK5.2</td><td>#5B, #6A, #9</td></tr><tr><td><strong> <ac:emoticon ac:name="tick" />  </strong>AK5.3</td><td>#5A, #5F, #5G, #6B</td></tr><tr><td><strong> <ac:emoticon ac:name="tick" /> </strong>AK5.6</td><td>#5E, #7b</td></tr><tr><td><strong> <ac:emoticon ac:name="tick" /> </strong>AK5.7</td><td>#5 D</td></tr><tr><td><strong> <ac:emoticon ac:name="tick" /> </strong>AK5.8</td><td>#6 C</td></tr><tr><td><strong> <ac:emoticon ac:name="tick" /> </strong>AK5.9</td><td>#3D, #5C, #8A</td></tr><tr><td><strong> <ac:emoticon ac:name="tick" /> </strong>AK6.0</td><td>#3A</td></tr><tr><td><strong> <ac:emoticon ac:name="tick" /> </strong>AK6.1</td><td>#3B</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.2</td><td>#3C, #4B</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.3</td><td>#3A, #3C, #4B</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.4</td><td>#1B, #3A</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.5</td><td>#1B</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.6</td><td>#1A, #2</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.7</td><td>#1C, #3E</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.8</td><td>#3D, #5B, #8A</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.9</td><td>#5A, #5F</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.11</td><td>#3G, #4A</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.12</td><td>#3G, #4A</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.13</td><td>#3G, #4 B (existing billing roles)</td></tr><tr><td><strong><ac:emoticon ac:name="tick" /> </strong>AK6.14</td><td>#1B, #3F</td></tr></tbody></table>
+<h3>AI Questions</h3>
+<ul><li data-uuid="c19642fa-d320-4feb-856b-d12588d7c37b"><ac:emoticon ac:name="question" /> #5G: &quot;New banner keys for EMK employees, legalBasis AGREEMENT, in all statuses, in addition to the existing banners: INVOICE_DRAFT (no <code>invoiceReleasedAt</code>), INVOICE_RELEASED (<code>invoiceReleasedAt</code> set), INVOICE_PAID (<code>invoicePaidAt</code> set)&quot; → shouldnt this apply to any auditCase independent of legalBasis? </li><li data-uuid="9431d0fc-004b-4066-8a45-fe766bf5d646"><ac:emoticon ac:name="question" /> #5E: how to find out that it's the first submission? We could set a documentReview with status DOCUMENTS_SUBMITTED in ConfirmAuditDateUseCase (probably in AuditDocumentReview.createNew() when legalBasis is AGREEMENT and origin is MANUAL), or better handling it in SubmitAuditDocumentsUseCase?</li><li data-uuid="49081aca-7e8c-4854-a8ef-f0e5fb6ab028"><ac:emoticon ac:name="question" /> #6C: same as before, why only for legalBasis AGREEMENT? We connect the invoices to every auditCase now (except MANUAL invoices for EMKG and GWG)</li><li data-uuid="b0d9af5b-0c5c-4dc7-bdcf-6ab76a655fae"><ac:emoticon ac:name="question" /> #3B: same as before, why only for legalBasis AGREEMENT? An InvoiceItem should be created always when origin=MANUAL, so its also created for AuditCases with EMKG and GWG, no?</li><li data-uuid="b3552c29-2560-4bda-bd66-93a74cbeb136"><ac:emoticon ac:name="question" /> #4B: &quot;Actions only for DRAFT invoices and roles per AK6.13; there is no invoice detail view for agreement invoices&quot; → we should specify the exact roles here. Can we reuse the existing role &quot;<span style="color:var(--ds-text,#172b4d);">prezius_@billing_#update&quot;? Which means everybody can edit positions and release a DRAFT invoice (within its tenant)</span></li><li data-uuid="651b4077-4fc1-4dbc-b089-0efb0a7c2840"><span style="color:var(--ds-text,#172b4d);"> <ac:emoticon ac:name="question" /> #3C: Define the needed roles for the new endpoints</span></li><li data-uuid="b04275ea-cbfe-4228-84e9-555b911e6db2"><span style="color:var(--ds-text,#172b4d);"> <ac:emoticon ac:name="question" /> Generally: What do those references like D6 mean (e.g. in #3C)</span></li><li data-uuid="acc68109-4f26-40de-9dbf-fcf97d3d1a37"><span style="color:var(--ds-text,#172b4d);"> <ac:emoticon ac:name="question" /> #3C: We should add openApiSpec for the new endpoints (only the path parts and new schema if needed). Requests (if not too long) should be inline objects in the endpoint to avoid having too many schemas</span></li><li data-uuid="03229247-84f4-4463-9d08-de2e4a137ecc"><span style="color:var(--ds-text,#172b4d);"><ac:emoticon ac:name="question" /> #2: &quot;</span>No link back from the invoice to the application&quot;, but we do want that link</li><li data-uuid="ce5b08f9-da38-4f07-b93e-c6aa72f06ee1"><ac:emoticon ac:name="question" /> #3A: For the new AuditBilling class, do we need to save legalBasis and origin or is it not needed?</li><li data-uuid="dcbff2bf-651c-4c7e-85cf-e16a6271e51b"><ac:emoticon ac:name="question" /> #9: &quot;Active on deployment (not gated): #2 (business partners see the invoice deeplink only from INVOICE RELEASED)&quot; → shoudn't this be hidden behind a FF or better not because DRAFT invoices are gated anyway?</li></ul>
+<p><br /></p>
 </div>

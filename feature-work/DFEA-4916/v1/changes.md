@@ -72,3 +72,55 @@ change. Decisions unchanged.
 | - | documentation-updates.md | #3 C row updated |
 
 Republish: replace the architecture cell again; diagram unchanged.
+
+## Confluence synchronization 2026-12-08 (in place)
+
+Source of truth: [DFEA-4916, revision 86](https://confluence.bit.admin.ch/pages/viewpage.action?pageId=1836665196&pageVersion=86),
+saved 2026-12-08T13:33:49+01:00 and captured
+2026-12-08T13:36:34+01:00. The user explicitly requested matching the published
+FA table without additional changes and confirmed synchronization into v1,
+preserving unresolved questions.
+
+The current HTML mirrors the complete published architecture cell, including
+manual notes and the "AI Questions" section. Its table, links, schema CDATA,
+macro IDs and parameters are copied without content changes. One redundant
+nested `content-wrapper` was flattened to retain the local fragment contract;
+separator newlines were added between top-level elements.
+
+| # | Section | Synchronized content |
+|---|---|---|
+| 1 | A, B | Restructured invoice-created consumer, new `MarkApplicationInvoiceAsRequestedUseCase`, nullable `invoiceReleasedAt`, published payment/expiry wording |
+| 2 | A | Explicit employee visibility statuses and `invoiceReleasedAt` for business partners |
+| 3 | A, B | Restructured domain changes, published AuditBilling fields; removed the already-covered invoice-office change; direct documentation link |
+| 3 | C | Published name `UpdateDraftInvoiceCostsUseCase` with the existing `/draft-positions` endpoint and new documentation link; release use case links and payment due configuration |
+| 3 | D, E | New `CreateInvoiceItemForAuditUseCase` documentation; audit deletion/cancellation routed to existing `CancelOneInvoiceUseCase`, with DRAFT deletion there; no extension of `DeleteInvoiceItemUseCase` |
+| 3 | F, G | NE correction uploads set correction status SALES_ORDER_CREATED without an invoice-paid event; nullable `paymentDueOn` in the invoice search response |
+| 4 | A, B | "Fälligkeitsdatum" for employees and business partners; restructured edit/release actions with endpoint references |
+| 5 | A-G | `invoiceReleasedAt`, Allowed businessPartners config, `AuditCase.canClose()` rather than a use-case change, Submit Documents for review and DocumentReview-Flow links, INVOICE_RELEASED banner key |
+| 6 | A-C | Exact published role, "Hidden by Feature Flag" wording, INVOICE_RELEASED key and invoice overview deeplink |
+| 8 | A | Both published Avro schema code macros, unchanged |
+| 9 | - | Removed the obsolete DFEA-4758 #16 reference; published release wording |
+| - | Detail sections | Published Dependencies, Open questions, AK mapping and AI Questions preserved verbatim; no independent corrections or answers |
+| - | documentation-updates.md | Aligned names, page links and scope with the published table; no linked-page completion claims |
+
+Original approved assessments, sources and decisions remain historical
+snapshots and are unchanged. The local draw.io, PNG and rendering report are
+also unchanged. The published diagram macro is preserved as
+`dfea-4758-architecture`, attachment revision 2, bounds 2041 x 1261; it is not
+renamed to the local file name.
+
+This synchronization does not resolve the first-submission question in #5 E
+or any of the "AI Questions". In particular, differing application/manual
+origin wording and the published request to revisit the invoice backlink
+remain as authored. Remaining ALVA references and schema text were not
+silently corrected.
+
+Full published page storage SHA-256:
+`2284d99a112003545c6326adea218b48c02159a9de8eff9c2683694569a9741e`.
+Original architecture-cell SHA-256:
+`95bde6737652b3084d05952d974af8a6ea8d86219b26b639ebfb8dcc56adcd44`.
+Synchronized local HTML SHA-256:
+`c59cbf9800b7adc88b1cf647250bffe07fd32fa7d0a8b4e451783483b849cd1b`.
+
+No Confluence update or diagram upload is required for this synchronization:
+the changes originated in Confluence.
