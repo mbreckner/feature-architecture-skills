@@ -1,0 +1,22 @@
+{
+  "id": "661648333",
+  "title": "billing - Domain Model",
+  "version": {
+    "number": 113,
+    "when": "2026-10-28T10:59:43.341+01:00"
+  },
+  "children": [
+    {
+      "id": "1132171878",
+      "title": "DFEA-3315 Playground"
+    },
+    {
+      "id": "1198614792",
+      "title": "Status Transition Diagram (billing)"
+    },
+    {
+      "id": "1198620287",
+      "title": "Versions of billing domain model"
+    }
+  ]
+}

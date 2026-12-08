@@ -2,14 +2,10 @@
   "schema_version": 1,
   "feature_key": "DFEA-4916",
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
-  "phase": "ready",
+  "phase": "review",
   "latest_version": 1,
-  "review_dir": "v1",
-  "approval": {
-    "note": "Explicit output-only correction: User 2026-12-08 requested synchronization from the manually updated Confluence FA table, with Confluence the master and no additional edits. Confirmed question form: sync_scope=v1, open_question=preserve. Mirror publication revision 86 in v1, align documentation-updates.md and record sync/validation history; keep original approved input snapshots, decisions and local diagram/PNG unchanged. Preserve open questions verbatim, without resolving them.",
-    "recorded_at": "2026-12-08T14:00:34+01:00",
-    "input_sha256": "8fe09914517ea3305abea80d6c56aa765a2d0279de4d894714060cb3db844234"
-  },
+  "review_dir": "reviews/v2",
+  "approval": null,
   "versions": [
     {
       "number": 1,
