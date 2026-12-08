@@ -105,17 +105,6 @@
 </ul>
 </td></tr>
 </tbody></table>
-<h3>Status model AnalysisSeries (target)</h3>
-<p><ac:emoticon ac:name="warning" /> </p>
-<table class="wrapped" data-mce-resize="false"><tbody><tr><th>From</th><th>To</th><th>Trigger</th><th>Guard / effect</th><th>New?</th><th>Needed?</th></tr>
-<tr><td><code>DRAFT</code></td><td><code>ANALYSIS_STARTED</code></td><td>Submit protocol</td><td>Integrated methods (flag on): protocol initialised with the series data, no CSV export (B4); other methods: CSV export as today</td><td>Trigger extended</td><td>Described in #1E</td></tr>
-<tr><td><code>DRAFT</code></td><td><code>ABORTED</code></td><td>&quot;Löschen&quot;</td><td>Abort permission; all position analyses → <code>DEFERRED</code></td><td>New</td><td>Described in #1B</td></tr>
-<tr><td><code>ANALYSIS_STARTED</code></td><td><code>RESULT_AVAILABLE</code></td><td>a) legacy result import (existing, non-integrated methods, B4) / b) validation of the integrated protocol</td><td>b) designated validator only; results, test reports and protocol PDF transferred; protocol read-only</td><td>Trigger b) new</td><td>Described in #1E</td></tr>
-<tr><td><code>ANALYSIS_STARTED</code></td><td><code>ABORTED</code></td><td>&quot;Löschen&quot;</td><td>Abort permission; all position analyses → <code>DEFERRED</code></td><td>New</td><td>Described in #1B</td></tr>
-<tr><td><code>RESULT_AVAILABLE</code></td><td><code>DONE</code></td><td>Finish protocol / last position finished (existing)</td><td>At least one position analysis <code>DONE</code></td><td>Guard refined</td><td>Described in #1C</td></tr>
-<tr><td><code>RESULT_AVAILABLE</code></td><td><code>ABORTED</code></td><td>a) &quot;Löschen&quot; / b) finish protocol with all positions deferred (automatic)</td><td>a) abort permission, no position analysis <code>DONE</code> (B1); open positions → <code>DEFERRED</code></td><td>New</td><td>Described in #1B &amp; #1C</td></tr>
-<tr><td><code>DONE</code>, <code>ABORTED</code></td><td>-</td><td>Terminal</td><td>&quot;Öffnen&quot; only (read-only)</td><td>-</td><td><br /></td></tr>
-</tbody></table>
 <h3>Open questions</h3>
 <ul>
 <li><strong><ac:emoticon ac:name="cross" /> B1</strong> (AK.G1, G3): May a protocol in &quot;Resultat vorhanden&quot; be aborted when single position analyses are already finished (<code>DONE</code>, already reported to <code>prezius-order-scs</code>)? Proposal: no - use &quot;Protokoll abschliessen&quot; with &quot;Zurückstellen&quot; instead. Owner: business (Epic Owner / Fach Labor).</li>
