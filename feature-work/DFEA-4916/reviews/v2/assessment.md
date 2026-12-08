@@ -1,7 +1,8 @@
 # DFEA-4916 - Impact assessment for v2
 
-Status: assessed, awaiting the user's choices and explicit approval. No v2
-architecture outputs have been generated; v1 remains unchanged.
+Status: scope explicitly approved by the user on 2026-12-08, including the
+accepted per-basis activation block for the open fee-rubric question. Sources
+have been checked locally; v1 is unchanged.
 
 ## Baseline and source limitations
 
@@ -11,6 +12,9 @@ DFEA-4916 revision 35 and DFEA-4758 revision 393. These are historical snapshots
 not a claim that the live pages or prerequisite implementations are unchanged.
 The user's eleven questions are captured in `sources/additional-context.md`.
 Current read-only checkout baselines are recorded in `sources/manifest.json`.
+Four use-case pages linked by the published v1 were additionally captured:
+update draft costs revision 7, release draft revision 4, create audit invoice
+revision 6 and submit audit documents revision 13, with their current diagrams.
 
 ## Component overview
 
@@ -18,58 +22,62 @@ Current read-only checkout baselines are recorded in `sources/manifest.json`.
 |---|---|---|
 | #1 - prezius-application-service | Preserve invoice visibility for existing applications when release tracking is introduced. | AK6.6 |
 | #2 - prezius-application-ui | Hide unreleased draft invoices without losing existing invoice links. | AK6.6 |
-| #3 - prezius-billing-service | Clarify which audits receive invoices, employee permissions, and the draft-edit/release contracts. | AK6.2, AK6.8, AK6.13 |
+| #3 - prezius-billing-service | Bill new manual audits across legal bases when enabled, provide authoritative invoice information, and enforce draft permissions and version checks. | AK5.3, AK5.8, AK6.2, AK6.8, AK6.13 |
 | #4 - prezius-billing-ui | Apply the same draft permissions as the backend and link invoices back to their applications. | AK6.2, AK6.6, AK6.13 |
-| #5 - prezius-audit-service | Show invoice information for eligible audits and preserve an explicit first document submission. | AK5.3, AK5.6, AK6.9 |
+| #5 - prezius-audit-service | Read actual invoice information from billing and preserve an explicit first document submission. | AK5.3, AK5.6, AK6.9 |
 | #6 - prezius-audit-ui | Make invoice navigation depend on the linked billable source rather than agreement classification. | AK5.8 |
-| #9 - Release / PAMS dependencies | Document actual activation boundaries and any approved change to tenant grants. | AK6.13 |
+| #9 - Release | Gate expanded automatic audit billing and prevent activation for unresolved fee-rubric mappings. | AK6.8 |
+| #10 - PAMS | Reuse existing billing permissions with Fachadmin write access restricted to BAZG. | AK6.13 |
 
-No changes to the agreed single-cost editing model, correction policy, NE
-payment behavior, invoice ownership split, or audit-report exception are
-proposed by this review. New event schema/version work is not automatically
-required by broadening presentation; reliable historical invoice state may
-require additional projection/backfill work depending on the selected option.
+The single-cost editing model, correction policy, NE payment behavior, invoice
+ownership split and agreement audit-report exception remain unchanged.
+Audit-side invoice projection and its proposed invoice-event consumers are
+removed in favor of a live billing read. The new lookup is scoped functionality
+whose detailed use-case/API definition must be prepared; do not invent its
+route or a second invoice ownership model.
 
 ## Review of the eleven questions
 
-| User point | Context and recommendation | Alternative / consequence |
+| User point | Agreed direction | Context / consequence |
 |---|---|---|
-| 1 - #5G | Generalize employee invoice banners across legal bases only where a process-linked invoice exists or is reliably expected. A null release timestamp alone is not proof of DRAFT. Prioritize PAID over RELEASED over a confirmed draft; deleted/unlinked invoices must not produce draft banners. | Retain agreement-only scope. Generalizing requires a participation/legacy-state rule; previously sent invoices must not become apparent drafts. |
-| 2 - #5E | Keep the explicit business-partner submission. In the shared domain eligibility rule, waive the upload requirement only for APPLICATION + AGREEMENT, initial DOCUMENTS_REQUIRED, no explicit document request (`lastRequestedAt == null`), in REVIEWING_DOCUMENTS. Existing status prevents duplicate submission; requests set lastRequestedAt and restore the upload-after-request check. | Persist explicit submission history if future requirements need it. Automatically setting DOCUMENTS_SUBMITTED at date confirmation changes business semantics and can enable starting before the partner submits. MANUAL in the question conflicts with AK5.6 and B3. |
-| 3 - #6C | Generalize employee invoice deeplinks to process-linked APPLICATION/AUDIT sources independently of legalBasis. Application audits use applicationId; manual audits use auditCaseId only when process-billed. | Retain agreement-only visibility. Standalone BillableKind.MANUAL invoices do not become audit-linked merely because their free-text reference resembles an audit ID. |
-| 4 - #3B / #3D | This is principally #3D; #3B creates application invoice items. V1 is inconsistent: #3A says manual agreement audits, whereas #3D filters only origin MANUAL. Decide explicitly between an AGREEMENT eligibility guard and automatic invoicing of all new manual audits. The conservative recommendation is to retain AK6.8's agreement-only creation scope unless the business expansion is intended. | All new MANUAL audits may receive AUDIT invoices. This extends EMKG/GWG workflow scope and needs confirmation of zero initial costs, HALLMARKING, 30 days, activation, and no duplication of standalone manual invoices. Application audits must still not receive a second audit invoice. |
-| 5 - #4B | Reuse employee billing/update for edit and release, with authorization against the invoice office's tenant; not everybody with billing/read and never a business-partner grant. | Separate edit/release permissions are viable but add PAMS/UI/backend scope with no current requirement. Unscoped prezius_@billing_#update means all tenants, not an inferred employee home tenant. |
-| 6 - #3C | Specify employee billing/read for the reused positions query and employee billing/update for edit/release, with record-level tenant checks and DRAFT guards. A role-only endpoint annotation is not the complete resource check. | A narrower release-specific permission would require explicit PAMS changes. The prerequisite's unscoped Fachadmin update role conflicts with AK6.13's BAZG-only update cell; this is B19, not an assumption. |
-| 7 - internal references | D6 is architecture decision 6: reuse the correction dialog in draft-edit mode; it is not an AK or component number. Keep stable IDs in the decision log, but replace unexplained IDs in the published description with the actual decision and dependency in words. | Retain IDs with a short, self-contained decision legend. |
-| 8 - #3C | Include only the added OpenAPI paths and changes to the reused positions path; reuse existing response schemas and short inline request objects. Document role/tenant/state checks and validation/conflict responses. Recommend invoiceVersion on release as well as edit to prevent releasing a draft different from the one reviewed. | Keep release without a version input, accepting that a confirmation may release recently changed costs. Do not copy the full API document or introduce one-use request components. |
-| 9 - #2 / #4 | Add invoice-to-application navigation in billing-ui using the existing billableId and APPLICATION kind. Render the application business ID as a link; keep the invoice-document link distinct. This is a requested reversal of B13, not an existing v1 capability. | A navigation-history back link alone does not work when opening billing directly and is not equivalent to a persistent domain backlink. |
-| 10 - #3A | Do not persist origin: AuditBilling is for MANUAL audits by invariant. Do not persist legalBasis unless billing needs it for a confirmed rule, filter or historical evidence requirement; eligibility can use the creation event and selected costs/rubric are already billing facts. Remove the duplicated legalBasis line in the published text. | Persist a typed legal-basis snapshot when there is a concrete billing/reporting need; document snapshot semantics and immutability. Do not duplicate origin speculatively. |
-| 11 - #9 | No extra flag is necessary for not exposing DRAFT invoices; backend exclusion must always apply. Keep the new timestamp visibility condition limited to draft-capable flows and preserve existing behavior for immediately released types, or backfill old release timestamps before applying a global condition. | A global timestamp condition without backfill hides historical invoice links. A flag postpones that failure but does not fix it. If point 4 expands invoicing to existing EMKG/GWG creation paths, #9's existing claim that everything is reachable only through agreement entry points becomes false. |
+| 1 - #5G | Resolve actual invoice state from billing for employee banners, independent of legalBasis. | No invoice means no invoice banner; CANCELED is not DRAFT/RELEASED/PAID. Lookup failure is explicitly unavailable, not absence or a fabricated draft. |
+| 2 - #5E | Keep explicit business-partner submission. Waive the initial upload check in the shared eligibility rule only for APPLICATION + AGREEMENT, DOCUMENTS_REQUIRED, REVIEWING_DOCUMENTS, `lastRequestedAt == null`. | Submitted status blocks repeats; an employee request restores the upload-after-request check. MANUAL keeps the check; no new persisted first-submission field. |
+| 3 - #6C | Show employee invoice deeplinks for actual APPLICATION/AUDIT matches across legal bases. | Application audits use applicationId; manual audits use auditCaseId. Standalone MANUAL invoices remain outside this relationship. |
+| 4 - #3B / #3D | All new MANUAL audits may create AUDIT drafts, subject to the feature flag and an enabled, approved rubric mapping. | This extends AK6.8's agreement-only scope. Initial cost CHF 0 and 30 days remain; the rubric is open under B20. No second application-audit invoice and no retroactive linking. |
+| 5 - #4B | Employee billing/update permits editing and releasing DRAFT invoices within explicitly granted invoice tenants. | No BP-scoped mutations and no separate release role. Unscoped update means all tenants; Fachadmin is explicitly restricted to BAZG. |
+| 6 - #3C | Employee billing/read for positions; billing/update for both versioned mutations; invoice-level tenant/state checks. | New #10 records the PAMS prerequisite override: Fachadmin read BOTH/update BAZG, expert BAZG, NE admin NE. The new audit-to-billing read uses an authenticated service client, after audit authorization. |
+| 7 - internal references | Use self-contained published wording; retain IDs only in the local decision log. | The correction-dialog reuse and ALVA-286 dependency remain, without unexplained D6 references in the architecture column. |
+| 8 - #3C | Add OpenAPI fragments for the defined new draft endpoints; short inline request objects and invoiceVersion on edit and release. | Reuse the prerequisite's positions response contract; new lookup functionality is explicitly scoped for detailed definition rather than assigning an unapproved route/schema. |
+| 9 - #2 / #4 | Add invoice-to-application navigation in billing-ui using the existing APPLICATION billable reference. | Supersedes B13. The existing document link remains separate; no persisted back URL or new application endpoint. |
+| 10 - #3A | AuditBilling stores neither origin nor legalBasis. | Select financial configuration from event legalBasis transiently; persist selected rubric/costs. Remove the duplicated legalBasis line. |
+| 11 - #9 | Keep visibility protection ungated and backward compatible for immediately released applications. Expanded automatic MANUAL billing is flagged in billing and independently disabled for unresolved mappings. | Backend draft exclusion always applies. No timestamp backfill is required for retained immediate-flow visibility; the old agreement-only reachability claim is removed. |
 
 ## Architecture decisions
 
-Previously agreed D1/D3/D4/D6 remain in force unless a selected option
-explicitly changes them. D2 remains superseded. These proposals are not approved.
+Previously agreed D1/D3/D4/D6 remain, with D1's manual-audit population expanded
+as explicitly approved. D2 remains superseded. The user approved D5/D7-D9 in
+the selection form and confirmed the visible B20 deferral in a second form.
 
-### D5 - Reliable invoice projection across legal bases (reopened; AK5.3, AK5.8)
+### D5 - Authoritative invoice lookup for audits (AK5.3, AK5.8, AK6.9)
 
-**Recommendation:** Keep local invoice information, but make presentation
-conditional on actual process-billing participation and preserve historical
-released/paid facts. Do not classify every missing timestamp as a draft.
+**Decision:** Audit reads actual invoice availability/state synchronously from
+billing by billable reference after employee audit authorization. Remove the
+planned audit timestamp fields and invoice-created/paid consumers. Application
+keeps its event-based release/payment information.
 
-**Alternatives considered:** Query billing for actual invoice availability/state
-when resolving audit details/banners; or retain agreement-only scope.
+**Alternatives considered:** V1's local event projection and derived DRAFT;
+additional draft events; agreement-only display.
 
-**Rationale / trade-off:** A local projection preserves asynchronous ownership
-and avoids a synchronous display dependency, but widening its population needs
-an explicit eligibility/legacy-data treatment. A direct billing lookup gives
-authoritative availability at the cost of a new runtime/API dependency.
+**Rationale / trade-off:** Actual lookup avoids false drafts, missing historical
+timestamps and an additional audit-side financial projection. It adds a read
+dependency, an authenticated client/API capability and explicit unavailable
+handling; errors must not become success-shaped "no invoice" responses.
 
-**Decision/status:** Open; scope and legacy treatment require confirmation.
+**Decision/status:** Agreed 2026-12-08; supersedes the audit part of D5.
 
 ### D7 - First document submission without falsifying submission state (AK5.6)
 
-**Recommendation:** Reuse the existing document-review status and lastRequestedAt
+**Decision:** Reuse the existing document-review status and lastRequestedAt
 in the shared domain submission guard, so the action calculation and submission
 use case stay consistent. Retain the explicit submission transition.
 
@@ -81,11 +89,11 @@ documents from a later explicit request without a new persisted flag. Automatic
 submission changes the actor and timing, while a new field adds migration/state
 maintenance without a current business need.
 
-**Decision/status:** Proposed, not approved.
+**Decision/status:** Agreed 2026-12-08.
 
 ### D8 - AuditBilling classification snapshot (AK6.8)
 
-**Recommendation:** Store neither redundant MANUAL origin nor unused legalBasis.
+**Decision:** Store neither redundant MANUAL origin nor unused legalBasis.
 Keep audit identity in the invoice item's billable reference.
 
 **Alternatives considered:** Persist legalBasis as an immutable billing snapshot
@@ -95,11 +103,11 @@ for an explicitly required pricing/reporting use.
 a snapshot is appropriate if billing must independently explain a basis-specific
 financial decision later.
 
-**Decision/status:** Proposed, not approved.
+**Decision/status:** Agreed 2026-12-08.
 
 ### D9 - Backward-compatible business-partner invoice links (AK6.6)
 
-**Recommendation:** Keep existing visibility for immediately released flows;
+**Decision:** Keep existing visibility for immediately released flows;
 use release tracking for draft-capable flows. Always exclude drafts in billing.
 
 **Alternatives considered:** Backfill/reconcile historical release timestamps
@@ -109,19 +117,19 @@ and then apply one global visibility rule; gate rollout while doing that.
 data migration; a global rule is simpler after a verified backfill. Missing
 historical data must never silently remove previously available invoice links.
 
-**Decision/status:** Proposed, not approved.
+**Decision/status:** Agreed 2026-12-08.
 
 ## Business questions
 
-| ID | AK/page | Question | Impact | Status |
+| ID | AK/page | Question | Impact / agreed treatment | Owner / status |
 |---|---|---|---|---|
-| B4 | AK5.8; user points 1/3 | Extend presentation from agreement audits to all process-billed audits, while excluding standalone manual invoices? | Reopens the agreement-only v1 visibility choice and D5's population. | Reopened; broader conditional visibility recommended. |
-| B18 | AK6.8; user point 4 | Keep agreement-only automatic audit billing, or bill all new MANUAL audits? If all: do the same cost/rubric/deadline defaults apply, and should activation be gated? | Changes business scope, handler eligibility and release boundaries; does not justify a second invoice for application audits or retroactive linking of free-text manual invoices. | Open; retain current AK scope unless expansion is explicitly confirmed. |
-| B19 | AK6.13 vs DFEA-4758 #14; user points 5/6 | Should Fachadmin keep the prerequisite's unscoped billing/update grant (BAZG and NE), or be restricted to BAZG as AK6.13 says? | Existing permission reuse cannot simultaneously mean cross-tenant access and a BAZG-only update matrix. | Open; explicit confirmation needed, no PAMS change assumed. |
+| B20 | AK6.8; user point 4 | Which FeeRubric applies to automatic MANUAL-audit invoices per legalBasis? | Do not assume HALLMARKING or an application fee. Each unresolved mapping keeps automatic billing for that basis disabled, even with DFEA_4758_AGREEMENTS enabled. No fallback or double billing. | EMK business/product owner; explicitly deferred 2026-12-08, accepted in v2. |
 
-B13's negative backlink answer is explicitly challenged by the user; its
-replacement will be recorded on approval. The form URLs remain a nonblocking
-EMK dependency. No other unrelated v1 decisions are reopened.
+B4 is resolved for all actually linked invoices; B13 is reversed in favor of
+the backlink; B18 is resolved for all new MANUAL audits with the accepted B20
+activation dependency; B19 is resolved as read BOTH/update BAZG for Fachadmin.
+The form URLs remain a nonblocking EMK dependency. No unrelated v1 decisions
+are reopened.
 
 ## Evidence checked
 
@@ -140,3 +148,14 @@ EMK dependency. No other unrelated v1 decisions are reopened.
 - Application UI's existing application-detail route supports navigation by
   application identity. No new application endpoint or persisted back URL is
   needed for the requested backlink.
+- The newly captured update-cost page still calls its amount input
+  `newCostsNoVat`; its input table needs the agreed positions-list update.
+  The release page already lists invoiceVersion and allowedTenants.
+- The audit-invoice creation page requires auditCaseBusinessId, but v1's event
+  sketch omitted it. Include that identifier in the new event reference so
+  the agreed business-reference column can be populated; this is input
+  alignment, not an additional billing or ownership decision. Its diagram's
+  ApplicationBilling label must be corrected to AuditBilling.
+- The submit-documents page and diagram use the same domain eligibility
+  method as the code, confirming that the exemption belongs in the shared
+  guard rather than automatic scheduling-side submission.

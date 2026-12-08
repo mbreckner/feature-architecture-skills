@@ -15,8 +15,8 @@
     "copied_from": "feature-work/DFEA-4916/v1/sources",
     "original_captured_at": "2026-11-27T15:37:50+01:00",
     "reason": "The user is reviewing the existing v1 architecture and supplied questions, not requesting a refresh of requirements. Saved requirements and linked pages are reused with original revisions.",
-    "verified_local_files": "All 34 page and 109 attachment references resolve in this review's sources directory.",
-    "limitations": "Live page revisions and prerequisite implementation readiness are not asserted. The inherited unavailable Figma and missing form URLs remain nonblocking for these questions."
+    "verified_local_files": "All 38 page and 117 attachment references resolve in this review's sources directory, including four newly captured published use-case pages and eight visible diagram attachments.",
+    "limitations": "The original feature/prerequisite revisions were not refreshed. Four newly linked use cases have actual revisions recorded separately. Prerequisite implementation readiness is not asserted. The inherited unavailable Figma and missing form URLs remain nonblocking for architecture."
   },
   "pages": [
     {
@@ -289,6 +289,38 @@
       "title": "Verrechnungsprinzipien (Automatische Rechnungen)",
       "revision": 89,
       "local_filename": "linked/987799383/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "2056957384",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056957384/Update+draft+invoice+costs",
+      "title": "Update draft invoice costs",
+      "revision": 7,
+      "local_filename": "linked/2056957384/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "2056977662",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056977662/Release+draft+invoice",
+      "title": "Release draft invoice",
+      "revision": 4,
+      "local_filename": "linked/2056977662/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "2056946719",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056946719/Create+invoice+item+for+auditCase",
+      "title": "Create invoice item for auditCase",
+      "revision": 6,
+      "local_filename": "linked/2056946719/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1663848986",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1663848986/3d+-+Documents+Submit+documents+for+review",
+      "title": "3d - Documents: Submit documents for review",
+      "revision": 13,
+      "local_filename": "linked/1663848986/page.html",
       "status": "captured"
     }
   ],
@@ -1157,6 +1189,62 @@
       "revision": null,
       "revision_note": "Attachment revision not returned by visible-attachment download helper.",
       "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/2056957384/4-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/2056957384/4-prezius-order-usecase-activity-markassent.drawio",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/2056977662/4-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": 3,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/2056977662/4-prezius-order-usecase-activity-markassent.drawio",
+      "revision": 3,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/2056946719/4-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/2056946719/4-prezius-order-usecase-activity-markassent.drawio",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1663848986/3-prezius-application-usecase-delete-application.drawio.png",
+      "revision": 8,
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1663848986/3-prezius-application-usecase-delete-application.drawio",
+      "revision": 8,
+      "status": "captured"
     }
   ],
   "repositories": [
@@ -1301,7 +1389,7 @@
     {
       "local_file": "additional-context.md",
       "recorded_at": "2026-12-08",
-      "role": "Eleven v1 review questions, requested backlink reversal and explicit new-v2-only instruction; recommendations still require user approval."
+      "role": "Eleven v1 review questions, explicit v2 approval and selected alternatives, accepted per-basis fee-rubric activation deferral owned by EMK business/product owner, and continuation after interruption. No fee-rubric mapping is assumed."
     }
   ],
   "missing": [

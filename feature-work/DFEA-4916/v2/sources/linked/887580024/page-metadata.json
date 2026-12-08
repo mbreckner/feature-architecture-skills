@@ -1,0 +1,62 @@
+{
+  "id": "887580024",
+  "title": "Domain models",
+  "version": {
+    "number": 4,
+    "when": "2025-02-06T09:31:05.935+01:00"
+  },
+  "children": [
+    {
+      "id": "1967690796",
+      "title": "analysis Domain Model"
+    },
+    {
+      "id": "1069428283",
+      "title": "application Domain Model"
+    },
+    {
+      "id": "1582841936",
+      "title": "audit Domain Model"
+    },
+    {
+      "id": "661648333",
+      "title": "billing - Domain Model"
+    },
+    {
+      "id": "922159233",
+      "title": "businesspartner-matching Domain Model"
+    },
+    {
+      "id": "982864901",
+      "title": "Common Value Objects"
+    },
+    {
+      "id": "661648349",
+      "title": "document - Domain model"
+    },
+    {
+      "id": "661648368",
+      "title": "hallmarking - Domain Model"
+    },
+    {
+      "id": "661648385",
+      "title": "input - Domain Model"
+    },
+    {
+      "id": "661647943",
+      "title": "order - Domain Model"
+    },
+    {
+      "id": "887580020",
+      "title": "register Domain Model"
+    },
+    {
+      "id": "661648390",
+      "title": "reporting - Domain Model"
+    },
+    {
+      "id": "661648397",
+      "title": "validation - Domain Model"
+    }
+  ]
+}

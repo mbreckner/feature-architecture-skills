@@ -52,3 +52,59 @@ blanket approval of the recommendations.
   B4's agreement-only visibility scope; question 4 may extend AK6.8 rather than
   merely correct wording. No implementation status is inferred from planned
   feature architecture.
+
+## 2026-12-08 - User selections and explicit v2 approval
+
+The user submitted the review form with `approve_v2=true` and:
+
+- `audit_invoice_presentation=billing-lookup`: use billing's actual invoice
+  availability/state across legal bases, replacing the audit-side invoice
+  timestamp projection and the proposed invoice-event consumers. Application
+  release tracking is not removed by this choice.
+- `first_document_submission=existing-state-guard`: keep explicit submission;
+  use existing review status and lastRequestedAt for the initial
+  APPLICATION + AGREEMENT exemption. No automatic submission at confirmation.
+- `manual_audit_invoice_scope`: "All all new MANUAL audits, but feeRubric
+  HALLMARKING is probably not correct in this case, keep question open which
+  fee to use". This extends automatic billing beyond AK6.8's agreement-only
+  wording. No new rubric mapping is approved.
+- `draft_permissions=reuse-bazg-fachadmin`: reuse billing/read and
+  billing/update; Fachadmin update restricted to BAZG, not the prerequisite's
+  planned unscoped update grant.
+- `published_decision_references=self-contained`.
+- `openapi_contracts=inline-version-both`: short inline request objects and
+  optimistic invoiceVersion for both update and release.
+- `invoice_application_backlink=true`.
+- `audit_billing_metadata=neither`.
+- `invoice_link_rollout=ungated-compatible`: no extra visibility flag; retain
+  compatibility for immediately released/historical application invoices.
+- `expanded_manual_billing_activation=reuse-flag-backend`: gate expanded
+  automatic MANUAL-audit creation with DFEA_4758_AGREEMENTS in billing.
+
+### Explicit fee-rubric deferral
+
+The coordinator explained that per-basis automatic invoicing must remain
+disabled until a mapping is approved/configured, even with the shared flag on;
+there is no fallback rubric, no inferred link to standalone MANUAL invoices,
+and no claim that unresolved billing is ready to activate. Initial cost CHF 0
+and 30 days were retained unless changed.
+
+The user confirmed:
+
+- `unresolved_rubric_scope`: "keep as open business question".
+- `deferral_treatment=per-basis-activation-block`.
+- `fee_decision_owner=EMK business/product owner`.
+- `confirm_v2_with_deferral=true`.
+
+Record the rubric as open without assigning a newly approved rubric to any
+manual-audit basis. Unresolved basis mappings block the corresponding
+automatic-invoicing activation. This does not reopen the independently
+defined application fees from DFEA-4758 or authorize invented fee values.
+The user accepts this visible dependency in architecture v2.
+
+## 2026-12-08 - Resume after interruption
+
+The user asked to continue from the interrupted task. The preceding v2
+approval and explicit fee-rubric deferral remain the authority. Continue from
+captured local sources without further authenticated Confluence calls; no
+additional feature scope or fee-rubric answer was supplied.

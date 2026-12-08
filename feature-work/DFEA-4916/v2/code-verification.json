@@ -1,0 +1,83 @@
+{
+  "feature": "DFEA-4916",
+  "version": "v2",
+  "record_type": "post-approval provenance for required caller adaptation (BillingType.AUDIT -> existing PreziusBillingCreatedEvent contract/consumer adaptation); output provenance only, does not change approved inputs",
+  "collected_at": "2026-12-08T17:50:02+01:00",
+  "collection_method": "read-only git commands (rev-parse HEAD, branch --show-current, log -1 --format=%cI HEAD, status --porcelain with --no-optional-locks, ls-tree HEAD -- <path>, log -1 --format='%H %cI' -- <path>) and filesystem glob for file existence; no fetch, pull, checkout, commit or edit",
+  "collector_inspected_file_contents": false,
+  "coordinator_inspected_file_contents": true,
+  "network_used": false,
+  "repositories": [
+    {
+      "repository": "prezius-input-scs",
+      "path": "/home/markusbreckner/development/projects/prezius-input-scs",
+      "current_branch": "master",
+      "head": "25e5ef1d577cd5badd982092a4bb90442400eac1",
+      "expected_head": "25e5ef1d577cd5badd982092a4bb90442400eac1",
+      "head_matches_expected": true,
+      "head_commit_committer_date": "2026-11-25T15:51:30+01:00",
+      "dirty_paths": []
+    },
+    {
+      "repository": "prezius-document-service",
+      "path": "/home/markusbreckner/development/projects/prezius-document-service",
+      "current_branch": "master",
+      "head": "4f564e116a7b9a29585cdbebed177d96616d149e",
+      "expected_head": "4f564e116a7b9a29585cdbebed177d96616d149e",
+      "head_matches_expected": true,
+      "head_commit_committer_date": "2026-07-29T11:43:29+02:00",
+      "dirty_paths": []
+    }
+  ],
+  "inspected_files": [
+    {
+      "repository": "prezius-input-scs",
+      "path": "prezius-input-service/src/main/java/ch/admin/bazg/prezius/input/adapter/in/kafka/PreziusBillingCreatedEventAdapter.java",
+      "working_tree_exists": true,
+      "tracked_at_head": true,
+      "mode_at_head": "100644",
+      "blob_at_head": "52f35a762b985ba05bbc562208aeaeb4b18ecc6d",
+      "last_commit_touching_file": "e4d30151808fde5ea930c1947a23cded883a9c1e",
+      "last_commit_committer_date": "2026-04-29T13:14:54+02:00",
+      "in_dirty_paths": false
+    },
+    {
+      "repository": "prezius-document-service",
+      "path": "src/main/java/ch/admin/bazg/prezius/document/adapter/in/kafka/PreziusBillingCreatedEventAdapter.java",
+      "working_tree_exists": true,
+      "tracked_at_head": true,
+      "mode_at_head": "100644",
+      "blob_at_head": "2c0d533f4d6e375dad62aee6398f5595eefebb63",
+      "last_commit_touching_file": "72181faac54ff9b1db92b409d4c89a2647d488b3",
+      "last_commit_committer_date": "2026-02-16T09:40:04+01:00",
+      "in_dirty_paths": false
+    },
+    {
+      "repository": "prezius-document-service",
+      "path": "src/main/java/ch/admin/bazg/prezius/document/application/ports/in/usecase/CreateCostSummaryDocumentUseCase.java",
+      "working_tree_exists": true,
+      "tracked_at_head": true,
+      "mode_at_head": "100644",
+      "blob_at_head": "02623fb34f83cf52e3424d1b2b95c25019b1c04a",
+      "last_commit_touching_file": "5dfe0ed4caa2026453431b3545a92904a0c9340c",
+      "last_commit_committer_date": "2026-07-08T16:57:32+02:00",
+      "in_dirty_paths": false
+    },
+    {
+      "repository": "prezius-document-service",
+      "path": "src/main/java/ch/admin/bazg/prezius/document/application/implementation/createcostsummarydocument/CreateCostSummaryDocumentHandler.java",
+      "working_tree_exists": true,
+      "tracked_at_head": true,
+      "mode_at_head": "100644",
+      "blob_at_head": "6fd1d9b11b2958d6aa8d6a5a8f4773d1a5398a7e",
+      "last_commit_touching_file": "5dfe0ed4caa2026453431b3545a92904a0c9340c",
+      "last_commit_committer_date": "2026-07-08T16:57:32+02:00",
+      "in_dirty_paths": false
+    }
+  ],
+  "notes": [
+    "The collector recorded metadata only. The coordinator separately read these files to verify the required AUDIT billing-created caller adaptation.",
+    "dirty_paths is the verbatim output of git status --porcelain for each repository at collection time; an empty list means the repository reported no changes.",
+    "This file does not modify or replace sources/manifest.json, assessment.md, decisions.md or any application repository."
+  ]
+}
