@@ -58,6 +58,34 @@ their separate context. Supply current snapshots, baseline and unresolved
 decisions. They are read-only support, not decision makers or parallel owners
 of the feature folder.
 
+## Incremental edits: preserve unchanged text
+
+When answers or review feedback affect an existing FA, patch the approved
+baseline rather than regenerate its descriptions.
+
+- Map each agreed functional, API/event-contract, authorization or release
+  change to the smallest affected `#` and lettered section before editing.
+  Keep a changed/unchanged/new/removed overview in the existing assessment or
+  change log; an answered question alone is not a reason to rewrite text.
+- If a `#` has no functional change, copy its entire row verbatim: wording,
+  headings, identifiers, links, markup, ordering and review markers. Within a
+  changed row, preserve unchanged lettered sections and still-accurate
+  paragraphs verbatim. A changed parent row does not authorize rewriting all
+  its children.
+- Apply style guidance only to new or necessarily changed content. Do not
+  paraphrase, shorten, translate, tidy grammar, rename headings, replace links
+  or reformat unchanged sections for consistency.
+- If unchanged text genuinely needs a nonfunctional correction, explain the
+  reason and exact affected `#` first and obtain explicit user approval.
+  Correct only that approved exception, not the surrounding wording.
+- Compare preserved HTML blocks against the authoritative baseline before
+  `ready`. Remove only your incidental rewrites; never erase the architect's
+  edits or unexpected worktree changes. Resolve a conflicting baseline with
+  the user instead.
+- Report which sections changed and which stayed verbatim, separately from
+  functional-scope equivalence. Identify any approved wording-only exception.
+  The normal approval and version/correction gates still apply.
+
 ## Delegation
 
 To save tokens, delegate mechanical work to the `feature-source-collector`
@@ -195,6 +223,8 @@ Use **DFEA-4758's description style**, as captured in the HTML skill's
 case, endpoint or integration with concrete scope and linked documentation.
 Not a Java implementation walkthrough and not vague "adapt service" wording.
 Its open points and feature scope are not requirements for this feature.
+For an existing FA, this style applies only to new or necessarily changed
+parts; preserve all unaffected sections as specified above.
 
 Separate backend `-service` and `-ui` rows; shared types, events, PAMS and release
 may have their own rows. `FF?` is Yes/No/TBD at the actual interpreting component,
@@ -221,6 +251,8 @@ Complete `documentation-updates.md` and `changes.md`. Only after actual visual
 review, call `ready` with the renderer and truthful inspection notes. The
 helper reruns validators, records hashes/review in `validation.md`, sets the
 history row to **Ready**, and fingerprints the complete version.
+Also verify the changed-section allowlist and exact preservation of all
+unchanged HTML blocks; structural validation alone cannot detect wording drift.
 
 If rendering or evidence remains blocked, retain **Draft** and state the
 limitation plainly. Never call `ready` with an approximation, copied preview
@@ -242,6 +274,8 @@ preserve manual notes outside them.
    Compare every changed/removed AK and reopened decision with the prior version.
 3. Present the short impact summary, new alternatives and business questions.
    Reuse agreed choices that still hold; do not reopen unrelated decisions.
+   Identify the required `#`/lettered deltas and carry all other descriptions
+   forward verbatim instead of recreating the component table.
 4. Follow the same explicit approval gate and create the next version.
    Record the differences in its `changes.md` and root `versions.md`.
 
@@ -285,8 +319,12 @@ next-version review may be discarded; a review with any manual edits is
 preserved and blocks the operation.
 
 Record the requested correction in the existing version's `changes.md`, not
-by changing its approved input snapshots. Correct the artifacts, rerender and
-visually inspect the current XML, synchronize the HTML, then run `ready` again.
+by changing its approved input snapshots. Correct only the authorized sections.
+If the correction is explicitly HTML-only and the XML is byte-unchanged, keep
+the XML and PNG unchanged: verify the existing real-render source hash and
+Ready-preview hashes, and view that PNG again. Do not regenerate unaffected
+artifacts. If XML or layout changes, rerender and visually inspect the current
+XML. Synchronize the HTML and run `ready` again.
 This records a new validated snapshot under the same version number.
 Commit normally; do not amend the earlier Git commit or fabricate attachment
 revisions. Changed AKs, business rules or architecture decisions still require

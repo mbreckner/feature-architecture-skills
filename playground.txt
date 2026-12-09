@@ -1,0 +1,176 @@
+<h2>Endpoint Authorization Overview</h2>
+<p><strong>Role &amp; Data-Scope Rules</strong></p>
+<ul>
+  <li><strong>Employee (MA EMK):</strong>
+    <ul>
+      <li><code>marklicence-auditcase</code> (<code>read</code>, <code>create</code>, <code>update</code>, <code>delete</code>) → <code>legalBasis</code> in <code>EMKG</code>, <code>GWG</code> (<code>APPLICATION</code> &amp; <code>MANUAL</code>)</li>
+      <li><code>agreement-auditcase</code> (<code>read</code>, <code>create</code>, <code>update</code>, <code>delete</code>) → <code>legalBasis = AGREEMENT</code> (<code>APPLICATION</code> &amp; <code>MANUAL</code>)</li>
+      <li><strong>Tenant scope:</strong> Unscoped role (<code>prezius_@...</code>) grants access to all tenants; tenant-scoped role (<code>%BAZG</code>, <code>%NE</code>) restricts access to <code>auditCase.controlOffice.tenant</code> for that resource and operation.</li>
+    </ul>
+  </li>
+  <li><strong>Business Partner (GP):</strong> <code>auditcase</code> (<code>read</code>, <code>update</code>) with <code>$bpId</code> → restricted to <code>auditCase.businessPartnerId == $bpId</code>.</li>
+</ul>
+
+<h3>1. Both (Employee &amp; GP)</h3>
+<p>Requires Employee role (<code>marklicence-auditcase</code> or <code>agreement-auditcase</code>, checked against <code>legalBasis</code> + <code>controlOffice.tenant</code>) <strong>or</strong> GP role (<code>auditcase</code>, checked against <code>$bpId</code>).</p>
+<table class="wrapped">
+  <colgroup><col /><col /><col /></colgroup>
+  <thead>
+    <tr>
+      <th>Endpoint</th>
+      <th>Operation</th>
+      <th>Use Case &amp; Scope Specifics</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET /ui-api/audit-cases</code></td>
+      <td><code>read</code></td>
+      <td><code>SearchAuditCasesUseCase</code> — DB filter by allowed <code>(legalBasis, controlOffice.tenant)</code> pairs (Employee) or <code>$bpId</code> (GP).</td>
+    </tr>
+    <tr>
+      <td><code>GET /ui-api/audit-cases/{auditCaseId}</code><br /><em>(+ deeplink lookup by <code>applicationId</code>)</em></td>
+      <td><code>read</code></td>
+      <td><code>GetAuditCaseQuery</code> — Standard record read check.</td>
+    </tr>
+    <tr>
+      <td><code>GET /ui-api/audit-cases/{auditCaseId}/actions</code></td>
+      <td><code>read</code></td>
+      <td><code>DetermineAvailableAuditCaseActionsUseCase</code> — Standard read check; mutating/delete employee actions only returned if <code>update</code>/<code>delete</code> is granted for <code>(legalBasis, controlOffice.tenant)</code>.</td>
+    </tr>
+    <tr>
+      <td><code>GET /ui-api/audit-cases/{auditCaseId}/info-banner</code></td>
+      <td><code>read</code></td>
+      <td><code>ResolveInfobannerUseCase</code> — Standard record read check.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2. Employee Only</h3>
+<p>Requires <code>marklicence-auditcase</code> or <code>agreement-auditcase</code>. Unless noted otherwise, checks the listed operation against the audit case's <code>(legalBasis, controlOffice.tenant)</code>.</p>
+<table class="wrapped">
+  <colgroup><col /><col /><col /></colgroup>
+  <thead>
+    <tr>
+      <th>Endpoint</th>
+      <th>Operation</th>
+      <th>Use Case &amp; Specifics</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET /ui-api/audit-cases/eligible-business-partners</code></td>
+      <td><code>read</code></td>
+      <td><code>GetEligibleBusinessPartnersQuery</code> — Returns active licence holders (<code>EMKG</code>/<code>GWG</code>) or agreement holders (<code>AGREEMENT</code>) matching the requested/allowed <code>legalBasis</code>.</td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/manual-audit-cases</code></td>
+      <td><code>create</code></td>
+      <td><code>CreateManualAuditCaseUseCase</code> — Checks <code>create</code> for <code>request.legalBasis</code>; sets/validates <code>controlOffice.tenant</code> from creator's write tenant.</td>
+    </tr>
+    <tr>
+      <td><code>DELETE /ui-api/manual-audit-cases/{auditCaseId}</code></td>
+      <td><code>delete</code></td>
+      <td><code>DeleteAuditCaseUseCase</code> — Only <code>MANUAL</code> in <code>PLANNING</code> before scheduling.</td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/scheduling</code></td>
+      <td><code>update</code></td>
+      <td><code>StartAuditSchedulingUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/scheduling/confirmation</code></td>
+      <td><code>update</code></td>
+      <td><code>ConfirmAuditDateUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>PUT /ui-api/audit-cases/{auditCaseId}/audit-date</code></td>
+      <td><code>update</code></td>
+      <td><code>UpdateAuditDateUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/document-review/requests</code></td>
+      <td><code>update</code></td>
+      <td><code>RequestDocumentsUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/transitions/start</code></td>
+      <td><code>update</code></td>
+      <td><code>StartAuditCaseUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/transitions/close</code></td>
+      <td><code>update</code></td>
+      <td><code>CloseAuditCaseUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/transitions/cancel</code></td>
+      <td><code>update</code></td>
+      <td><code>CancelAuditCaseUseCase</code> — User-triggered only (Kafka cancellation bypasses user auth).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3. GP Only</h3>
+<p>Requires partner-scoped <code>auditcase</code> and checks <code>auditCase.businessPartnerId == $bpId</code>.</p>
+<table class="wrapped">
+  <colgroup><col /><col /><col /></colgroup>
+  <thead>
+    <tr>
+      <th>Endpoint</th>
+      <th>Operation</th>
+      <th>Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET /ui-api/audit-cases/{auditCaseId}/progress-table</code></td>
+      <td><code>read</code></td>
+      <td><code>ResolveProgressTableUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/scheduling/proposals</code></td>
+      <td><code>update</code></td>
+      <td><code>ProposeAuditDatesUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/scheduling/acceptance</code></td>
+      <td><code>update</code></td>
+      <td><code>AcceptAuditDateRequestUseCase</code></td>
+    </tr>
+    <tr>
+      <td><code>POST /ui-api/audit-cases/{auditCaseId}/document-review/submissions</code></td>
+      <td><code>update</code></td>
+      <td><code>SubmitDocumentsForReviewUseCase</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>4. Technical &amp; Public</h3>
+<table class="wrapped">
+  <colgroup><col /><col /><col /></colgroup>
+  <thead>
+    <tr>
+      <th>Endpoint</th>
+      <th>Authorization</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET /ui-api/service-urls</code><br /><code>GET /ui-api/features</code></td>
+      <td>Authenticated</td>
+      <td>Valid JWT required; no role check.</td>
+    </tr>
+    <tr>
+      <td><code>GET /ui-api/configuration/auth</code><br /><code>GET /ui-api/configuration/version</code></td>
+      <td>Public (<code>permitAll</code>)</td>
+      <td>Frontend bootstrap configuration.</td>
+    </tr>
+    <tr>
+      <td><code>PUT /devops-api/synchronize-business-partners</code></td>
+      <td><code>errorhandling</code> (<code>retry</code>)</td>
+      <td>DevOps synchronization endpoint.</td>
+    </tr>
+  </tbody>
+</table>

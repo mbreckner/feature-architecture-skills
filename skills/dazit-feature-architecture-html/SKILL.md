@@ -46,6 +46,32 @@ required platform integrations.
   the architect placed. They are review markers: never add, move or remove
   them yourself. List the taken-over edits in the version's change log.
 
+## Incremental updates: no wording drift
+
+Use the authoritative existing HTML as the baseline, not as inspiration for a
+freshly worded column. Before editing, map the agreed changes to `#` rows and
+their lettered sections.
+
+- A row with no functional change stays completely verbatim, including its
+  Description, headings, links, identifiers, markup, order and review markers.
+  Within a changed row, copy unchanged lettered sections and accurate
+  paragraphs verbatim; edit only the required rules/contracts.
+- Do not restyle, rephrase, condense, translate, fix grammar or retrofit newer
+  description conventions in unaffected sections. The guidance below is for
+  initial creation and new or necessarily changed content, not permission to
+  rewrite the baseline.
+- A necessary nonfunctional correction is an exception: explain the exact
+  `#`, reason and minimal replacement, then ask the user before changing it.
+  Keep the rest of that section intact.
+- Verify preserved raw HTML blocks against the baseline, not just normalized
+  text or functional equivalence. The change log and user overview must
+  distinguish changed sections, verbatim-preserved sections and approved
+  wording-only exceptions.
+- Preserve unchanged macro instances and attachment metadata. If the diagram
+  source did not change, do not edit its XML or replace its matching real PNG
+  merely because the HTML was corrected; recheck the hashes and preview under
+  the workflow's HTML-only correction rules.
+
 ![DaziT architecture visual example (DFEA-3319)](../dazit-architecture-drawio/assets/DFEA-3319-architecture-example.png)
 
 This image is skill reference material only; do not include it in the generated
@@ -59,9 +85,10 @@ feature-page fragment in place of that feature's own diagram.
   `<div class="content-wrapper"> … </div>`. No `<html>`, `<head>` or `<body>`.
 - Confluence storage format (XHTML): every tag closed, attributes quoted,
   `&amp;` / `&lt;` / `&gt;` escaped, `<br/>` and `<hr/>` self-closed.
-- When updating an already published page, regenerate only the column content
-  and tell the user to replace the cell content; never regenerate the whole
-  page. If the published version contains manual additions (e.g. an embedded
+- When updating an already published page, patch only the affected column
+  sections and carry the rest forward verbatim. Tell the user to replace the
+  cell content; never regenerate the whole page. If the published version
+  contains manual additions (e.g. an embedded
   diagram macro with a specific `revision`), fetch the published storage
   format first and preserve those parts verbatim.
 
@@ -284,7 +311,8 @@ Status lozenge:
 ```
 
 Notes on macros:
-- `ac:macro-id` must be a unique UUID per macro instance; generate fresh ones.
+- `ac:macro-id` must be a unique UUID per macro instance. Generate fresh IDs for
+  new instances, not for unchanged existing macros.
 - Code inside `<![CDATA[…]]>` is **not** HTML-escaped — keep it raw, but make
   sure it contains no `]]>` sequence.
 - Everything outside CDATA **is** escaped.
@@ -333,6 +361,9 @@ python3 ../dazit-architecture-drawio/scripts/check_markers.py \
 ## Final checklist
 
 - [ ] Single `div.content-wrapper` fragment, valid XHTML.
+- [ ] Unchanged rows/lettered sections/paragraphs preserved verbatim against
+      the baseline; only required edits and explicitly approved wording-only
+      exceptions appear in the diff.
 - [ ] Draw.io macro inside the `content-wrapper`, correct `diagramName` and
       actual published attachment `revision`, independent of the local version.
 - [ ] English headings, descriptions, release notes and open questions.

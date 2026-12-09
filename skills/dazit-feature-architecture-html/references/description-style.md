@@ -8,6 +8,15 @@ release decisions or exact version numbers. Reuse a saved reference snapshot
 when available; fetching this example must not become a mandatory network
 dependency for every feature.
 
+## Existing FA: preserve unaffected sections
+
+These conventions apply to initial creation and new or necessarily changed
+content. For an existing FA, map the approved functional/contract changes to
+`#` and lettered sections and patch only those parts. Keep unchanged rows and
+subsections verbatim, including headings, links, identifiers and markup. Do not
+rewrite them to match this reference. Ask first before a necessary
+nonfunctional wording/formatting correction, and record that narrow exception.
+
 ## Component rows
 
 Use `# | Component | FF? | Description`. Distinguish backend `-service` and

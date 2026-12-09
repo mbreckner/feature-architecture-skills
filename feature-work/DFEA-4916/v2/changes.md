@@ -143,3 +143,42 @@ The PNG includes 20 pixels of padding on each side.
 - The approved input fingerprints and complete Ready-v1 snapshot were
   verified unchanged. No configured Confluence/Jira PAT values were found
   in the feature artifacts.
+
+## HTML-preservation correction 2026-12-09 (same version)
+
+Explicitly authorized by the user: correct v2 in place, restore unchanged
+v1 text, retain the agreed functional v2 changes, and make no commits or
+personal-skill deployment. Approved sources, assessment and decisions stay
+unchanged; this is an output-only correction.
+
+| Treatment | FA sections | What changed in this correction |
+|---|---|---|
+| Verbatim v1 restoration | #1B/#1C, #3B/#3F/#3G, #4A, #5B/#5C/#5D, #6B, #7aA | Restore original headings, wording, links, markup, data-UUIDs and ordering. No grammar/style cleanup. |
+| Entire row preserved from v1 | #7b | Copy the complete original row, including Component/FF/Description, without rewriting it. |
+| Approved reference-only exception | #3E | Restore the v1 section and change only the stale deletion reference from #3C to #3A. |
+| Existing functional v2 text retained | #1A, #2A, #3A/#3C/#3D/#3H, #4B/#4C, #5A/#5E/#5F/#5G, #6A/#6C, #7aB, #8A-D, #9A-B, #10A-B, #11A | Keep these already approved v2 blocks byte-for-byte; do not regenerate or restyle them again. |
+| Approved technical clarification | Open technical architecture points | Explicitly list the billing-lookup contract, audit/UI integration and event-contract/rollout verification. Remove only the misleading claim that no architecture alternatives remain. Do not resolve these points or change the agreed design. |
+| Unaffected artifacts retained | Draw.io, PNG, rendering.json, documentation-updates.md and all approved input snapshots | Keep them byte-for-byte. Recheck the existing real-render source hash and view the unchanged PNG instead of regenerating an unaffected diagram. |
+
+The restored #5B creation description remains accurate: new event reference
+fields are specified in #8A rather than duplicated through rewritten creation
+text. #6B retains the original banner labels; changed invoice lookup/state
+resolution remains in #5F/#5G. No functional v2 decision is reverted.
+
+Exact raw-HTML checks verified 11 unchanged lettered sections, the complete
+#7b row, and #3E with only its authorized reference change. All 24 other
+lettered v2 sections and all existing structured macros remain byte-identical
+to the previously Ready v2.
+
+Workspace skill sources now require the same incremental approach:
+map actual changes to the smallest #/lettered scope, copy unaffected content
+verbatim, ask before any necessary nonfunctional exception, and verify the
+preserved raw blocks. Style guidance is not permission to rewrite an unchanged
+FA. The user will deploy those source updates manually with the copy script;
+this task does not deploy or commit them.
+
+Correction validation: all 31 workspace tests and the HTML, draw.io and marker
+checks passed without findings. XML, PNG and rendering.json equal their
+previously committed v2 bytes; the existing real-render source hash and macro
+dimensions match. The unchanged PNG was viewed again. No new rendering,
+deployment, staging or commit was performed.

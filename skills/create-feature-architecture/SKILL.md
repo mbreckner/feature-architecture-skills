@@ -33,6 +33,8 @@ switch branches or commit changes in those repositories.
    starting point; verify facts that materially affect this architecture.
 5. For later iterations, compare the new AKs/context with the previous version's
    snapshots and decisions. Identify additions, removals and changed rules.
+   Map only the actual functional/contract deltas to affected `#` and lettered
+   sections; identify the other sections for verbatim preservation.
 
 ## Before approval: initial or impact assessment
 
@@ -60,6 +62,12 @@ Use the coordinator's assessment template:
 Prepare the content consumed by `dazit-feature-architecture-html` and
 `dazit-architecture-drawio`. Use DFEA-4758's description style:
 
+- For an existing FA, supply only the required changes, not rewritten
+  descriptions of every component. Keep unchanged rows, lettered sections and
+  accurate paragraphs verbatim from the authoritative baseline. Style guidance
+  applies only to new or necessarily changed content. If a nonfunctional
+  correction is necessary, explain the exact section/reason and ask the user
+  first; do not silently include it in the feature scope.
 - Separate actual backend `-service` and `-ui` components. Shared types, Kafka
   events/contracts, PAMS and release/configuration can be their own rows.
 - Organize larger Description cells into **A) Extend domain model**,
