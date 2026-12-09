@@ -56,29 +56,53 @@ business scope are not copied into other features.
 
 ```text
 feature-work/DFEA-<number>/
+  README.md                      # human entry point: scope, stage, actions
+  decisions.md                   # concise current decisions and business answers
+  versions.md                    # central short change overviews; manual notes kept
+  ai/
+    README.md                    # AI resume order and evidence map
+    state.json                   # workflow state, approval quotations, hashes
   initial/
-    assessment.md
-    sources/                     # page snapshots, diagrams, attachments, context
-  decisions.md                   # decisions and user confirmations
-  versions.md                    # generated history table; manual notes preserved
-  state.json                     # review/approval/version state
-  reviews/v2/                    # later impact reviews and refreshed inputs
+    assessment.md                # compact human assessment
+    ai/
+      analysis.md                # detailed factual AK/code/decision evidence
+      sources/                   # verbatim sources, diagrams, manifest
+  reviews/v2/                    # same human/AI separation for impact reviews
   v1/
     assessment.md                # approved assessment snapshot
-    sources/
     decisions.md                 # approved decision snapshot
     DFEA-<number>-architecture.html
     DFEA-<number>-architecture.drawio
     DFEA-<number>-architecture.png
     documentation-updates.md
-    changes.md
-    validation.md
+    changes.md                   # generated details, exact FA-point comparison
+    ai/
+      analysis.md
+      sources/
+      changes.json               # authoritative structured delta and FA inventories
+      validation.md              # raw checks, hashes, visual-review records
+      rendering.json             # when produced by the renderer
   v2/
     ...
 ```
 
 See [`feature-work/README.md`](feature-work/README.md) for the purpose of each
 file and what to do with it when publishing.
+
+Human files retain concrete architecture scope, concise rationale, unanswered
+questions and exact documentation actions. Exhaustive mappings/provenance and
+technical reports live in visible `ai/` folders. Each central version entry names
+changed **and unchanged** numbered FA rows and lettered subsections (`#1`, `#1E`),
+alongside changed AKs, business answers and decisions. Version `changes.md` adds
+short before/after detail; both views come from one `ai/changes.json` record.
+
+After producing version HTML, use `compare`, complete the pending structured
+record, then `sync-changes`; `ready` requires verified full FA-point coverage.
+See the skill's
+[`output contract`](skills/feature-architecture-workflow/references/output-layout.md).
+Existing schema-1 features remain resumable in their original layout.
+The explicit `reading-view <KEY>` command optionally exports compact reading
+views without moving or changing their original files or Ready snapshots.
 
 All sources and feature outputs are tracked; only Python caches and disposable
 environment files are ignored. Review what you commit: never store credentials
