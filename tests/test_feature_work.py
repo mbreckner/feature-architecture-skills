@@ -294,6 +294,100 @@ class FeatureWorkflowTest(WorkflowFixture, unittest.TestCase):
         self.assertFalse((self.feature / "v2").exists())
         WORK.verify_ready_versions(self.feature, state)
 
+    def test_explicit_adoption_preserves_edited_outputs_and_records_both_snapshots(self):
+        first = self.ready()
+        previous_hash = self.state()["versions"][0]["snapshot_sha256"]
+        html = first / f"{KEY}-architecture.html"
+        edited = html.read_bytes().replace(
+            b"</div>", b"<!-- Architect's manual output edit. -->\n</div>", 1,
+        )
+        html.write_bytes(edited)
+        current_hash = WORK.digest_files(WORK.directory_files(first))
+
+        corrected = WORK.correct_version(
+            self.feature, self.state(), "User explicitly authorized adopting the edited baseline.",
+            adopt_current_snapshot=current_hash,
+        )
+
+        self.assertEqual(corrected, first)
+        self.assertEqual(html.read_bytes(), edited)
+        self.assertEqual(self.state()["phase"], "draft")
+        correction = self.state()["versions"][0]["corrections"][-1]
+        self.assertEqual(correction["previous_snapshot_sha256"], previous_hash)
+        self.assertEqual(correction["adopted_snapshot_sha256"], current_hash)
+        self.assertEqual(correction["status"], "Draft")
+        if self.schema_version == 2:
+            self.complete_changes(first, correction_summary="Adopt the architect's manual output edit.")
+        WORK.mark_ready(self.repo, self.feature, self.state(), "fixture", "Adopted baseline gate test.")
+        WORK.verify_ready_versions(self.feature, self.state())
+
+    def test_adoption_rejects_missing_authorization_and_an_inexact_snapshot(self):
+        first = self.ready()
+        html = first / f"{KEY}-architecture.html"
+        html.write_bytes(html.read_bytes() + b"\n<!-- Manual edit. -->\n")
+        current_hash = WORK.digest_files(WORK.directory_files(first))
+        with self.assertRaisesRegex(ValueError, "explicit user's authorization"):
+            WORK.correct_version(
+                self.feature, self.state(), " ", adopt_current_snapshot=current_hash,
+            )
+        for value in ("not-a-sha256", "0" * 64):
+            with self.subTest(hash=value), self.assertRaisesRegex(ValueError, "snapshot"):
+                WORK.correct_version(
+                    self.feature, self.state(), "User authorized baseline adoption.",
+                    adopt_current_snapshot=value,
+                )
+        html.write_bytes(html.read_bytes() + b"\n<!-- Later edit. -->\n")
+        with self.assertRaisesRegex(ValueError, "current snapshot changed"):
+            WORK.correct_version(
+                self.feature, self.state(), "User authorized baseline adoption.",
+                adopt_current_snapshot=current_hash,
+            )
+        self.assertEqual(self.state()["phase"], "ready")
+
+    def test_adoption_still_rejects_changed_approved_inputs(self):
+        first = self.ready()
+        paths = [
+            first / "assessment.md",
+            first / "decisions.md",
+            self.records(first) / "sources/feature-page.html",
+            self.feature / "decisions.md",
+        ]
+        if self.schema_version == 2:
+            paths.append(self.records(first) / "analysis.md")
+        for path in paths:
+            with self.subTest(path=path.relative_to(self.feature)):
+                original = path.read_bytes()
+                path.write_bytes(original + b"\nChanged approved input.\n")
+                current_hash = WORK.digest_files(WORK.directory_files(first))
+                try:
+                    with self.assertRaisesRegex(ValueError, "Approved inputs changed"):
+                        WORK.correct_version(
+                            self.feature, self.state(), "User authorized adopting outputs only.",
+                            adopt_current_snapshot=current_hash,
+                        )
+                finally:
+                    path.write_bytes(original)
+                self.assertEqual(self.state()["phase"], "ready")
+
+    def test_adoption_does_not_ignore_changed_older_ready_versions(self):
+        first = self.ready()
+        WORK.start_review(self.feature, self.state())
+        self.assess()
+        WORK.approve(self.feature, self.state(), "User approved v2.")
+        second = WORK.new_version(self.feature, self.state(), "Agreed second version")
+        self.artifacts(second)
+        WORK.mark_ready(self.repo, self.feature, self.state(), "fixture", "Second version gate test.")
+        for version in (first, second):
+            html = version / f"{KEY}-architecture.html"
+            html.write_bytes(html.read_bytes() + b"\n<!-- Manual edit. -->\n")
+        current_hash = WORK.digest_files(WORK.directory_files(second))
+        with self.assertRaisesRegex(ValueError, "Ready v1 has changed"):
+            WORK.correct_version(
+                self.feature, self.state(), "User authorized adopting v2 outputs only.",
+                adopt_current_snapshot=current_hash,
+            )
+        self.assertEqual(self.state()["phase"], "ready")
+
     def test_correction_discards_only_untouched_pending_review(self):
         first = self.ready()
         review = WORK.start_review(self.feature, self.state())

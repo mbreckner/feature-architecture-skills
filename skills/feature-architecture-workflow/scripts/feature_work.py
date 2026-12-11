@@ -876,15 +876,22 @@ def approve(feature, state, note):
     save_state(feature, state)
 
 
-def correct_version(feature, state, note, update_decisions=False):
+def correct_version(feature, state, note, update_decisions=False, adopt_current_snapshot=None):
     require_phase(state, "ready", "review")
     if not note.strip():
         raise ValueError("Record the explicit user's authorization for an in-place correction")
-    verify_ready_versions(feature, state)
     version = state["versions"][-1]
     if version["status"] != "Ready":
         raise ValueError("Only the latest Ready version can be corrected in place")
     snapshot = inside(feature, f"v{version['number']}")
+    if adopt_current_snapshot is None:
+        verify_ready_versions(feature, state)
+    else:
+        if not re.fullmatch(r"[a-f0-9]{64}", adopt_current_snapshot):
+            raise ValueError("Adoption requires the exact current snapshot SHA-256")
+        verify_ready_versions(feature, {**state, "versions": state["versions"][:-1]})
+        if digest_files(directory_files(snapshot)) != adopt_current_snapshot:
+            raise ValueError("The current snapshot changed; inspect it again before adoption")
     expected = version["input_sha256"]
     if (
         input_digest(snapshot, snapshot / "decisions.md", state) != expected
@@ -924,6 +931,8 @@ def correct_version(feature, state, note, update_decisions=False):
         "started_at": timestamp(), "authorization": note,
         "previous_snapshot_sha256": version["snapshot_sha256"], "status": "Draft",
     }
+    if adopt_current_snapshot is not None:
+        correction["adopted_snapshot_sha256"] = adopt_current_snapshot
     if update_decisions:
         correction.update(
             update_decisions=True, previous_input_sha256=expected,
@@ -1206,6 +1215,10 @@ def main():
             command.add_argument("--note", required=True)
             if name == "correct":
                 command.add_argument("--update-decisions", action="store_true")
+                command.add_argument(
+                    "--adopt-current-snapshot", metavar="SHA256",
+                    help="Explicitly authorized adoption of edited outputs with this exact snapshot hash",
+                )
         elif name == "new-version":
             command.add_argument("--changes", required=True)
         elif name == "compare":
@@ -1227,7 +1240,9 @@ def main():
             approve(feature, state, args.note)
             print(f"{args.feature}: approval recorded")
         elif args.command == "correct":
-            print(correct_version(feature, state, args.note, args.update_decisions))
+            print(correct_version(
+                feature, state, args.note, args.update_decisions, args.adopt_current_snapshot,
+            ))
         elif args.command == "new-version":
             print(new_version(feature, state, args.changes))
         elif args.command == "compare":

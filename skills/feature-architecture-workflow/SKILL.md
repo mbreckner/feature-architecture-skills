@@ -401,6 +401,17 @@ and `assessment.md` / `ai/analysis.md` unchanged, and keep root `decisions.md` s
 Do not treat "continue", a routine update request or a recommendation as this
 authorization.
 
+If the latest Ready outputs were edited outside the workflow, preserve them
+and obtain explicit user authorization before adopting that baseline. Use
+`correct <KEY> --adopt-current-snapshot <exact-current-directory-sha256> --note
+'<actual authorization>'` only for that authorized adoption. The helper keeps
+the recorded and adopted snapshot hashes, rejects changed approved inputs and
+changes to older Ready versions, and reopens the latest version as Draft.
+An inexact/stale hash is rejected. This does not mark the edited output valid:
+normal artifact checks and visual review still precede `ready`. Ask separately
+before necessary wording-only or syntax-only repairs; never hand-edit the
+recorded fingerprints or restore the architect's edits to bypass the gate.
+
 The helper verifies the Ready snapshot and approved-input fingerprints,
 retains the previous snapshot hash and authorization in correction history,
 and reopens only the latest version as Draft. An untouched, freshly generated
