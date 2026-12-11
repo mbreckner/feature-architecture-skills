@@ -2,13 +2,13 @@
   "schema_version": 1,
   "feature_key": "DFEA-4916",
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
-  "phase": "ready",
-  "latest_version": 2,
-  "review_dir": "v2",
+  "phase": "draft",
+  "latest_version": 3,
+  "review_dir": "reviews/v3",
   "approval": {
-    "note": "Explicit output-only correction: User 2026-12-09 explicitly selected version_mode=correct-v2: correct HTML wording in v2 in place, no new version or functional decisions. Restore unchanged v1 sections verbatim and preserve the current XML/PNG with matching real-render evidence. Approved only the stale #3E deletion reference correction and explicitly listing the three technical open points. Update skill sources in prezius-feature-work-mb only; no deployment and no commits, user will copy manually.",
-    "recorded_at": "2026-12-09T10:19:13+01:00",
-    "input_sha256": "dac488ab13a6f089f67bae9c71214c6b2dbf35dec47ff22f7894a0bdb0d9c082"
+    "note": "User explicitly requested executing the saved plan and creating a new v3 on 2026-12-10, preserving all functionally unchanged subsections verbatim and showing exact partial-update blocks. D5 optimistic created/paid milestones and generic links, B4 all legal bases/origins with accepted empty/historical links, and D10 expiry cancellation publication with event-path-only billing no-op were explicitly selected. B20 remains deferred with its per-basis activation block. User separately authorized edited-v2 baseline adoption and the two-tag-only XHTML repair; that baseline is now registered. Latest request: create v3, no need to regenerate draw.io; XML/PNG update is deferred and no fully synchronized Ready bundle is claimed. No application edits, commits, deployment or publication.",
+    "recorded_at": "2026-12-10T12:46:13+01:00",
+    "input_sha256": "c8d17a224ea56660c7eb3e48433756a5647358f162eefb90458efd2084741535"
   },
   "versions": [
     {
@@ -55,9 +55,9 @@
       "input_sha256": "dac488ab13a6f089f67bae9c71214c6b2dbf35dec47ff22f7894a0bdb0d9c082",
       "approval": "User explicitly approved v2 on 2026-12-08 (approve_v2=true): D5 billing-lookup for audits; D7 existing-state submission guard; D8 no persisted origin/legalBasis; D9 compatible ungated application links; all new MANUAL audits with fee rubric open (B18/B20); reuse billing roles with Fachadmin update BAZG only (B19); self-contained published wording; inline OpenAPI with invoiceVersion on update/release; application backlink. Second confirmation: per-basis-activation-block, owner EMK business/product owner, confirm_v2_with_deferral=true; rubric remains an open business question and unresolved mappings block affected automatic billing. User resumed the interrupted approved task on 2026-12-08.",
       "status": "Ready",
-      "snapshot_sha256": "8e881330b9d3730e2337714b28b053287654b4cef204714857fb4a4adc68bae3",
-      "renderer": "Existing actual local mxGraph 4.2.2 render from Ready v2 preserved for this explicitly authorized HTML-only correction. XML e9892940bbc6bb475670da998fd3e3abdd545bcdf40cb463c1e074fe37d50a96, PNG 935e400af52b309eb9b4fa62397a71ab9f56ab140b60d46c855780b50c6cd3b2 and rendering.json are byte-identical to commit 539b898; the current source hash and real-render report match. No new rendering was performed.",
-      "visual_review": "2026-12-09: Re-viewed the unchanged 2362 x 1301 PNG. The neutral canvas, dashed service groups, separate backend/UI boxes, black text, outlined glyphs, blue billing lookup, application backlink, seven new/version-changed events, correct flag interpreters and external PAMS/document consumer markers remain as previously verified. All 12 distinct markers match the corrected HTML. Model bounds remain 2321.5 x 1261, macro dimensions 2322 x 1261, actual published attachment name/revision unchanged. Raw-byte checks verified 11 unchanged v1 lettered sections and the entire #7b row, with #3E restored except its explicitly approved #3C-to-#3A reference fix. All 24 other v2 lettered sections and structured macros remain exact; approved inputs and the full v1 snapshot are unchanged. The three technical open points are now explicit, not resolved; the fee-rubric activation dependency remains open. All 31 workspace tests and three artifact validators passed. Four workspace skill files were updated; no personal deployment, staging, commit or Confluence publication is authorized or performed.",
+      "snapshot_sha256": "dfe103729d314651188141b37d729c612a175d6f630dfdd243472d58f0b054a7",
+      "renderer": "Preserved actual local mxGraph 4.2.2 rendering from v2; source, PNG and rendering.json hashes verified unchanged. No new rendering.",
+      "visual_review": "2026-12-10: Viewed the unchanged PNG again for the authorized v2 baseline registration. Original layout, all 12 component markers, lookup integration, seven new/version-changed events and real attachment metadata remain as recorded. Current edited v2 HTML is the architect-selected baseline, with only two explicitly approved stray opening p tags removed before #3E and #6B. Raw-byte comparison against the saved current-v2.html verifies no wording, heading, link or review-marker changes. Helper safeguards passed all 64 workspace tests. Approved inputs and older version remain unchanged. This registers v2 only; v3 will replace lookup with milestone projection. No commit, deployment or publication.",
       "corrections": [
         {
           "started_at": "2026-12-09T10:19:13+01:00",
@@ -66,8 +66,26 @@
           "status": "Ready",
           "completed_at": "2026-12-09T10:35:53+01:00",
           "snapshot_sha256": "8e881330b9d3730e2337714b28b053287654b4cef204714857fb4a4adc68bae3"
+        },
+        {
+          "started_at": "2026-12-10T12:35:45+01:00",
+          "authorization": "User explicitly authorized registering the current edited v2 HTML as the authoritative v3 baseline, including their removal of the duplicate #6C. User separately approved removing only the two stray empty opening p tags before #3E and #6B and a guarded baseline-adoption helper with tests. Preserve every wording, link, heading and review marker; keep approved inputs and existing XML/PNG unchanged. No commits, deployment or application implementation.",
+          "previous_snapshot_sha256": "8e881330b9d3730e2337714b28b053287654b4cef204714857fb4a4adc68bae3",
+          "status": "Ready",
+          "adopted_snapshot_sha256": "6cbfc422c02551587dea86846009a40524c90eef990c3e0226427f8b96f68722",
+          "completed_at": "2026-12-10T12:36:47+01:00",
+          "snapshot_sha256": "dfe103729d314651188141b37d729c612a175d6f630dfdd243472d58f0b054a7"
         }
       ]
+    },
+    {
+      "number": 3,
+      "created_at": "2026-12-10T12:46:19+01:00",
+      "changes": "D5/B4: replace audit billing lookup with nullable event-based invoice milestones and optimistic employee links; D10: publish application cancellation on invoice expiry with event-only idempotent billing feedback. Remove #3H/#10B; change only #1C/#3E/#5A/F/G/#6C/#8B/#9A/B and dependent metadata/references. All 26 unaffected lettered sections remain verbatim. Existing draw.io/PNG retained; semantic diagram update deferred by user request.",
+      "input_sha256": "c8d17a224ea56660c7eb3e48433756a5647358f162eefb90458efd2084741535",
+      "approval": "User explicitly requested executing the saved plan and creating a new v3 on 2026-12-10, preserving all functionally unchanged subsections verbatim and showing exact partial-update blocks. D5 optimistic created/paid milestones and generic links, B4 all legal bases/origins with accepted empty/historical links, and D10 expiry cancellation publication with event-path-only billing no-op were explicitly selected. B20 remains deferred with its per-basis activation block. User separately authorized edited-v2 baseline adoption and the two-tag-only XHTML repair; that baseline is now registered. Latest request: create v3, no need to regenerate draw.io; XML/PNG update is deferred and no fully synchronized Ready bundle is claimed. No application edits, commits, deployment or publication.",
+      "status": "Draft"
     }
-  ]
+  ],
+  "review_seed_sha256": "30d737fc6dafc4f69d5f7691a29496b8148816c0cb45d1a74a9ef715c03573cf"
 }

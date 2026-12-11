@@ -1,0 +1,1442 @@
+{
+  "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
+  "captured_at": "2026-12-10T12:45:19+01:00",
+  "status": "partial",
+  "review_baseline": {
+    "local_artifact": "feature-work/DFEA-4916/v2/DFEA-4916-architecture.html",
+    "sha256": "5504c30f65a589c9a62e599b17083b563ddca7040502652850977688991bb456",
+    "snapshot_sha256": "dfe103729d314651188141b37d729c612a175d6f630dfdd243472d58f0b054a7",
+    "reported_confluence_revision": null,
+    "provenance": "User explicitly selected their current edited v2, including removal of duplicate #6C, as the v3 baseline. Authorized guarded adoption retained the prior recorded hash; only the separately approved stray opening p tags before #3E and #6B were removed. The helper validated and registered v2 Ready. This is a local baseline, not a new Confluence capture.",
+    "requirements_source": "Inherited feature revision 35 and DFEA-4758 revision 393 are reused, not refreshed or relabeled.",
+    "additional_context": "additional-context-v3.md",
+    "recorded_at": "2026-12-10T12:45:19+01:00"
+  },
+  "previous_review_baseline": {
+    "local_artifact": "feature-work/DFEA-4916/v1/DFEA-4916-architecture.html",
+    "sha256": "c59cbf9800b7adc88b1cf647250bffe07fd32fa7d0a8b4e451783483b849cd1b",
+    "reported_confluence_revision": 86,
+    "provenance": "Ready v1 changes.md and state.json record the 2026-12-08 publication synchronization. The local artifact was verified unchanged; a fresh remote revision was not fetched.",
+    "requirements_source": "Inherited feature-page revision 35 and DFEA-4758 revision 393 are reused, not relabeled as revision 86.",
+    "additional_context": "additional-context.md",
+    "recorded_at": "2026-12-08T14:29:54+01:00"
+  },
+  "source_reuse": {
+    "copied_from": "feature-work/DFEA-4916/v2/sources",
+    "original_captured_at": "2026-11-27T15:37:50+01:00",
+    "reason": "V3 derives from confirmed user context and the coordinator's local code investigation. Registered v2 snapshots are reused with their original revisions; no live pages or attachments were fetched.",
+    "verified_local_files": "Retain the 38 page and 117 attachment references from v2, including the four previously captured use-case pages and their diagrams. The new user context is recorded separately.",
+    "limitations": "Capture remains partial. Original feature/prerequisite revisions were not refreshed. Prerequisite implementation readiness is not asserted. The inherited unavailable Figma and missing form URLs remain nonblocking for architecture; their missing entries are retained unchanged."
+  },
+  "pages": [
+    {
+      "page_id": "1836665196",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
+      "title": "DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+      "revision": 35,
+      "local_filename": "feature-page/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1198614792",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1198614792",
+      "title": "Status Transition Diagram (billing)",
+      "revision": 8,
+      "local_filename": "linked/1198614792/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1241034654",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1241034654",
+      "title": "Mark invoice as paid",
+      "revision": 4,
+      "local_filename": "linked/1241034654/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1241044007",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1241044007",
+      "title": "Invoicing & Payment",
+      "revision": 1,
+      "local_filename": "linked/1241044007/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1241044119",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1241044119",
+      "title": "Manual fees",
+      "revision": 2,
+      "local_filename": "linked/1241044119/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1241044130",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1241044130",
+      "title": "InvoiceItem & cost calculation",
+      "revision": 1,
+      "local_filename": "linked/1241044130/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1241046048",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1241046048",
+      "title": "Cancel expired invocies",
+      "revision": 7,
+      "local_filename": "linked/1241046048/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1245098089",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089",
+      "title": "Cancel one invoice",
+      "revision": 18,
+      "local_filename": "linked/1245098089/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1390351205",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1390351205",
+      "title": "Create manual invoice item",
+      "revision": 16,
+      "local_filename": "linked/1390351205/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1582841936",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582841936",
+      "title": "audit Domain Model",
+      "revision": 60,
+      "local_filename": "linked/1582841936/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1582842269",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582842269",
+      "title": "Status Transition Diagram",
+      "revision": 19,
+      "local_filename": "linked/1582842269/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1582850778",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582850778",
+      "title": "audit-scs Use Cases",
+      "revision": 1,
+      "local_filename": "linked/1582850778/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1582850821",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582850821",
+      "title": "Delete Manual AuditCase",
+      "revision": 13,
+      "local_filename": "linked/1582850821/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1582851369",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1582851369",
+      "title": "Determine available audit case actions",
+      "revision": 47,
+      "local_filename": "linked/1582851369/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1590221245",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1590221245",
+      "title": "DFEA-4727 EMK Marken/Bewilligungen - Dokumente im Audit-Prozess",
+      "revision": 227,
+      "local_filename": "linked/1590221245/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1590457140",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1590457140",
+      "title": "5 - Cancel AuditCase",
+      "revision": 20,
+      "local_filename": "linked/1590457140/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1594107283",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1594107283",
+      "title": "Create manual auditCase",
+      "revision": 21,
+      "local_filename": "linked/1594107283/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1594115915",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1594115915",
+      "title": "Create application auditCase",
+      "revision": 12,
+      "local_filename": "linked/1594115915/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1608784186",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1608784186",
+      "title": "4 - Close AuditCase",
+      "revision": 14,
+      "local_filename": "linked/1608784186/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1616382743",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1616382743",
+      "title": "Resolve Audit Infobanner",
+      "revision": 25,
+      "local_filename": "linked/1616382743/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1651654809",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809",
+      "title": "DFEA-4758 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen",
+      "revision": 393,
+      "local_filename": "linked/1651654809/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1663849200",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1663849200",
+      "title": "DocumentReview-Flow",
+      "revision": 6,
+      "local_filename": "linked/1663849200/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1779610968",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968",
+      "title": "DFEA-4857 EMK - Marken / Bewilligungen – ergänzte Funktionalität für Verrechnung und Korrekturen, 2. Paket",
+      "revision": 205,
+      "local_filename": "linked/1779610968/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1887845079",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1887845079",
+      "title": "Abhängigkeiten Gesuch und Rechnung (DFEA-4916)",
+      "revision": 27,
+      "local_filename": "linked/1887845079/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "2022390987",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2022390987",
+      "title": "Authorization for endpoints",
+      "revision": 5,
+      "local_filename": "linked/2022390987/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "661648333",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/661648333",
+      "title": "billing - Domain Model",
+      "revision": 113,
+      "local_filename": "linked/661648333/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "679357212",
+      "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/679357212",
+      "title": "DFEA-3319 EMK - Marken / Bewilligung – – Audit Prozesse Prezius",
+      "revision": 552,
+      "local_filename": "linked/679357212/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "786624546",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786624546",
+      "title": "billing-scs - Use Cases",
+      "revision": 2,
+      "local_filename": "linked/786624546/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "786624554",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786624554",
+      "title": "Create invoice item for application",
+      "revision": 71,
+      "local_filename": "linked/786624554/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "805235817",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/805235817",
+      "title": "Finish Invoicing",
+      "revision": 14,
+      "local_filename": "linked/805235817/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "805236237",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/805236237",
+      "title": "Link external invoice document",
+      "revision": 8,
+      "local_filename": "linked/805236237/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "887580024",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/887580024",
+      "title": "Domain models",
+      "revision": 4,
+      "local_filename": "linked/887580024/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "892451972",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/892451972",
+      "title": "Use Cases",
+      "revision": 2,
+      "local_filename": "linked/892451972/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "987799383",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987799383",
+      "title": "Verrechnungsprinzipien (Automatische Rechnungen)",
+      "revision": 89,
+      "local_filename": "linked/987799383/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "2056957384",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056957384/Update+draft+invoice+costs",
+      "title": "Update draft invoice costs",
+      "revision": 7,
+      "local_filename": "linked/2056957384/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "2056977662",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056977662/Release+draft+invoice",
+      "title": "Release draft invoice",
+      "revision": 4,
+      "local_filename": "linked/2056977662/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "2056946719",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2056946719/Create+invoice+item+for+auditCase",
+      "title": "Create invoice item for auditCase",
+      "revision": 6,
+      "local_filename": "linked/2056946719/page.html",
+      "status": "captured"
+    },
+    {
+      "page_id": "1663848986",
+      "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1663848986/3d+-+Documents+Submit+documents+for+review",
+      "title": "3d - Documents: Submit documents for review",
+      "revision": 13,
+      "local_filename": "linked/1663848986/page.html",
+      "status": "captured"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "image-2026-11-27_10-38-26.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/image-2026-11-27_10-38-26.png",
+      "revision": 1,
+      "status": "captured"
+    },
+    {
+      "name": "Unbenanntes Diagramm-1795188603143.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/Unbenanntes Diagramm-1795188603143.png",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "Unbenanntes Diagramm-1795188603143",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "feature-page/Unbenanntes Diagramm-1795188603143",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "EMK Statusnetzwerk Vereinbarungen DFEA-4916.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/EMK Statusnetzwerk Vereinbarungen DFEA-4916.png",
+      "revision": 1,
+      "status": "captured"
+    },
+    {
+      "name": "EMK Statusnetzwerk Vereinbarungen DFEA-4916",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "feature-page/EMK Statusnetzwerk Vereinbarungen DFEA-4916",
+      "revision": 1,
+      "status": "captured"
+    },
+    {
+      "name": "dfea-4758-architecture",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "feature-page/dfea-4758-architecture",
+      "revision": 1,
+      "status": "captured"
+    },
+    {
+      "name": "dfea-4758-architecture.png",
+      "mime_type": "image/png",
+      "local_file": "feature-page/dfea-4758-architecture.png",
+      "revision": 1,
+      "status": "captured"
+    },
+    {
+      "name": "status_model_billing_invoice_item.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1198614792/status_model_billing_invoice_item.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "status_model_billing_invoice_item",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1198614792/status_model_billing_invoice_item",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "prezius-billing-usecase-mark-invoice-as-padi.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1241034654/prezius-billing-usecase-mark-invoice-as-padi.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "prezius-billing-usecase-mark-invoice-as-padi",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1241034654/prezius-billing-usecase-mark-invoice-as-padi",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "prezius-billing-usecase-cancel-expired-invoices.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1241046048/prezius-billing-usecase-cancel-expired-invoices.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "prezius-billing-usecase-cancel-expired-invoices",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1241046048/prezius-billing-usecase-cancel-expired-invoices",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "prezius-billing-usecase-cancel-single-invoice.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1245098089/prezius-billing-usecase-cancel-single-invoice.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "prezius-billing-usecase-cancel-single-invoice",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1245098089/prezius-billing-usecase-cancel-single-invoice",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1390351205/4-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1390351205/4-prezius-order-usecase-activity-markassent.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "status_diagram_prezius_audit.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1582842269/status_diagram_prezius_audit.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "status_diagram_prezius_audit",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1582842269/status_diagram_prezius_audit",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1582850821/3-prezius-application-usecase-delete-application.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1582850821/3-prezius-application-usecase-delete-application.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Architekturskizze DFEA-4727.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/Architekturskizze DFEA-4727.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Architekturskizze DFEA-4727",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1590221245/Architekturskizze DFEA-4727",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK-Dokumenten-Flag.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/EMK-Dokumenten-Flag.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK-Dokumenten-Flag",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1590221245/EMK-Dokumenten-Flag",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-23_10-50-23-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-23_10-50-23-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-23_10-50-12-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-23_10-50-12-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-23_10-33-40-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-23_10-33-40-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-16_12-0-16-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-16_12-0-16-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-16_11-58-14-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-16_11-58-14-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-16_11-45-23-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-16_11-45-23-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-16_10-40-3-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-16_10-40-3-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-16_10-39-52-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-16_10-39-52-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-16_10-38-5-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-16_10-38-5-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-16_10-37-46-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-16_10-37-46-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-15_18-10-58-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-15_18-10-58-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-15_18-7-36-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-15_18-7-36-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-15_12-39-5-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-15_12-39-5-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-15_11-31-47-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-15_11-31-47-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-14_20-22-57.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-14_20-22-57.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-14_20-15-34.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-14_20-15-34.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-14_20-15-18.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590221245/image-2026-7-14_20-15-18.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1590457140/3-prezius-application-usecase-delete-application.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1590457140/3-prezius-application-usecase-delete-application.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "9-prezius-application-usecase-create-application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1594107283/9-prezius-application-usecase-create-application.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "9-prezius-application-usecase-create-application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1594107283/9-prezius-application-usecase-create-application.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "9-prezius-application-usecase-create-application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1594115915/9-prezius-application-usecase-create-application.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "9-prezius-application-usecase-create-application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1594115915/9-prezius-application-usecase-create-application.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1608784186/3-prezius-application-usecase-delete-application.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1608784186/3-prezius-application-usecase-delete-application.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "audit-infobanner-flow.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1616382743/audit-infobanner-flow.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "audit-infobanner-flow",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1616382743/audit-infobanner-flow",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Use-Cases Vereinbarungen.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/EMK Use-Cases Vereinbarungen.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Use-Cases Vereinbarungen",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1651654809/EMK Use-Cases Vereinbarungen",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-20_15-55-31.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-11-20_15-55-31.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK-Statusnetzwerk Vereinbarung.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/EMK-Statusnetzwerk Vereinbarung.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK-Statusnetzwerk Vereinbarung",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1651654809/EMK-Statusnetzwerk Vereinbarung",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-20_15-37-56.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-11-20_15-37-56.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-20_15-29-22.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-11-20_15-29-22.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-11-20_15-27-33.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-11-20_15-27-33.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "dfea-4758-architecture.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/dfea-4758-architecture.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "dfea-4758-architecture",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1651654809/dfea-4758-architecture",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-10-5_15-19-50.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-10-5_15-19-50.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-9-30_18-31-53.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-9-30_18-31-53.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-9-30_13-45-5.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-9-30_13-45-5.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Config-File_Contrats_V1_20240501.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "local_file": "linked/1651654809/Config-File_Contrats_V1_20240501.xlsx",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-9-28_14-25-17.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-9-28_14-25-17.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-9-21_16-9-29.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1651654809/image-2026-9-21_16-9-29.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "status_diagram_prezius_audit.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1663849200/status_diagram_prezius_audit.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "status_diagram_prezius_audit",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1663849200/status_diagram_prezius_audit",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Featurearchitektur DFEA-4857.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1779610968/Featurearchitektur DFEA-4857.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Featurearchitektur DFEA-4857",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1779610968/Featurearchitektur DFEA-4857",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-10-14_13-24-40.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1779610968/image-2026-10-14_13-24-40.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-10-14_9-38-34.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1779610968/image-2026-10-14_9-38-34.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-10-7_18-14-18.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1779610968/image-2026-10-7_18-14-18.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-10-7_18-7-3.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1779610968/image-2026-10-7_18-7-3.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-10-7_17-14-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1779610968/image-2026-10-7_17-14-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK-Billing-Gesuche.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1887845079/EMK-Billing-Gesuche.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK-Billing-Gesuche",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1887845079/EMK-Billing-Gesuche",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Prozessartefakte.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1887845079/Prozessartefakte.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Prozessartefakte",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1887845079/Prozessartefakte",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Architekturskizze DFEA-3319.png",
+      "mime_type": "image/png",
+      "local_file": "linked/679357212/Architekturskizze DFEA-3319.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Architekturskizze DFEA-3319",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/679357212/Architekturskizze DFEA-3319",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "status_netzwerk_3319.png",
+      "mime_type": "image/png",
+      "local_file": "linked/679357212/status_netzwerk_3319.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "status_netzwerk_3319",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/679357212/status_netzwerk_3319",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-15_13-11-7-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/679357212/image-2026-7-15_13-11-7-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "image-2026-7-15_9-42-46-1.png",
+      "mime_type": "image/png",
+      "local_file": "linked/679357212/image-2026-7-15_9-42-46-1.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Audit Terminstatus.png",
+      "mime_type": "image/png",
+      "local_file": "linked/679357212/EMK Audit Terminstatus.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Audit Terminstatus",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/679357212/EMK Audit Terminstatus",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Audit - Flow Terminfindung.png",
+      "mime_type": "image/png",
+      "local_file": "linked/679357212/EMK Audit - Flow Terminfindung.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Audit - Flow Terminfindung",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/679357212/EMK Audit - Flow Terminfindung",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/786624554/4-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/786624554/4-prezius-order-usecase-activity-markassent.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "8-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/805235817/8-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "8-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/805235817/8-prezius-order-usecase-activity-markassent.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "2-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/805236237/2-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "2-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/805236237/2-prezius-order-usecase-activity-markassent.drawio",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK - Zustände Schmelzbewilligung und -zeichen.png",
+      "mime_type": "image/png",
+      "local_file": "linked/987799383/EMK - Zustände Schmelzbewilligung und -zeichen.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK - Zustände Schmelzbewilligung und -zeichen",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/987799383/EMK - Zustände Schmelzbewilligung und -zeichen",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK - Bewilligung Bankedelmetalle.png",
+      "mime_type": "image/png",
+      "local_file": "linked/987799383/EMK - Bewilligung Bankedelmetalle.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK - Bewilligung Bankedelmetalle",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/987799383/EMK - Bewilligung Bankedelmetalle",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Ankaufsbewilligung.png",
+      "mime_type": "image/png",
+      "local_file": "linked/987799383/EMK Ankaufsbewilligung.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Ankaufsbewilligung",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/987799383/EMK Ankaufsbewilligung",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK - Individuelle Schmelzbewilligung.png",
+      "mime_type": "image/png",
+      "local_file": "linked/987799383/EMK - Individuelle Schmelzbewilligung.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK - Individuelle Schmelzbewilligung",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/987799383/EMK - Individuelle Schmelzbewilligung",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Zustände Verantwortlichkeitsmarke.png",
+      "mime_type": "image/png",
+      "local_file": "linked/987799383/Zustände Verantwortlichkeitsmarke.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "Zustände Verantwortlichkeitsmarke",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/987799383/Zustände Verantwortlichkeitsmarke",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Ankaufsregistrierung.png",
+      "mime_type": "image/png",
+      "local_file": "linked/987799383/EMK Ankaufsregistrierung.png",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "EMK Ankaufsregistrierung",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/987799383/EMK Ankaufsregistrierung",
+      "revision": null,
+      "revision_note": "Attachment revision not returned by visible-attachment download helper.",
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/2056957384/4-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/2056957384/4-prezius-order-usecase-activity-markassent.drawio",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/2056977662/4-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": 3,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/2056977662/4-prezius-order-usecase-activity-markassent.drawio",
+      "revision": 3,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/2056946719/4-prezius-order-usecase-activity-markassent.drawio.png",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "4-prezius-order-usecase-activity-markassent.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/2056946719/4-prezius-order-usecase-activity-markassent.drawio",
+      "revision": 4,
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio.png",
+      "mime_type": "image/png",
+      "local_file": "linked/1663848986/3-prezius-application-usecase-delete-application.drawio.png",
+      "revision": 8,
+      "status": "captured"
+    },
+    {
+      "name": "3-prezius-application-usecase-delete-application.drawio",
+      "mime_type": "application/vnd.jgraph.mxfile",
+      "local_file": "linked/1663848986/3-prezius-application-usecase-delete-application.drawio",
+      "revision": 8,
+      "status": "captured"
+    }
+  ],
+  "repositories": [
+    {
+      "name": "prezius-common",
+      "inspected_in_v2_review": true,
+      "v3_metadata_verification": {
+        "verified_at": "2026-12-10T12:43:20+01:00",
+        "matches_recorded_baseline": true,
+        "scope": "Read-only HEAD, branch, committer date and dirty entries; no source interpretation or checkout changes."
+      },
+      "path": "/home/markusbreckner/development/projects/prezius-common",
+      "branch": "master",
+      "commit": "bb465e641ad8d19304d99b48694a47b9b1df9103",
+      "commit_date": "2026-11-26 13:45:20 +0100",
+      "dirty": false,
+      "dirty_file_count": 0,
+      "dirty_files": [],
+      "prior_baseline": {
+        "branch": "master",
+        "commit": "cfdb147252498c1e2a72bd80c189d55656490b23",
+        "commit_date": "2026-10-15 19:46:41 +0200",
+        "dirty": false,
+        "dirty_file_count": 0,
+        "baseline_note": "Read-only local checkout inspected without pull or branch switch; DFEA-4758 changes are not yet implemented in code.",
+        "source": "Inherited manifest value before the DFEA-4916 v2 source review baseline; not re-verified."
+      },
+      "baseline_note": "DFEA-4916 v2 source review baseline from read-only git metadata only (rev-parse, symbolic-ref, log -1, status --porcelain); no fetch, pull, checkout, commit or edits. commit_date is the committer date. Changed from the inherited baseline (see prior_baseline). Local checkout is NOT proof of latest master or of any implementation of planned DFEA-4758/4916 changes."
+    },
+    {
+      "name": "prezius-application-scs",
+      "inspected_in_v2_review": true,
+      "v3_metadata_verification": {
+        "verified_at": "2026-12-10T12:43:20+01:00",
+        "matches_recorded_baseline": true,
+        "scope": "Read-only HEAD, branch, committer date and dirty entries; no source interpretation or checkout changes."
+      },
+      "path": "/home/markusbreckner/development/projects/prezius-application-scs",
+      "branch": "master",
+      "commit": "a6fa5390d4f2672be0ba7f2340be38684d5fe33f",
+      "commit_date": "2026-11-25 15:03:11 +0100",
+      "dirty": false,
+      "dirty_file_count": 0,
+      "dirty_files": [],
+      "prior_baseline": {
+        "branch": "master",
+        "commit": "6c8bd787a72f6959c175c583183363aca12c9618",
+        "commit_date": "2026-11-13 12:18:41 +0100",
+        "dirty": false,
+        "dirty_file_count": 0,
+        "baseline_note": "Read-only local checkout inspected without pull or branch switch; DFEA-4758 changes are not yet implemented in code.",
+        "source": "Inherited manifest value before the DFEA-4916 v2 source review baseline; not re-verified."
+      },
+      "baseline_note": "DFEA-4916 v2 source review baseline from read-only git metadata only (rev-parse, symbolic-ref, log -1, status --porcelain); no fetch, pull, checkout, commit or edits. commit_date is the committer date. Changed from the inherited baseline (see prior_baseline). Local checkout is NOT proof of latest master or of any implementation of planned DFEA-4758/4916 changes."
+    },
+    {
+      "name": "prezius-register-scs",
+      "inspected_in_v2_review": false,
+      "path": "/home/markusbreckner/development/projects/prezius-register-scs",
+      "branch": "master",
+      "commit": "74ab59ff33134bdc391583a4793b83b0e7cf855b",
+      "commit_date": "2026-11-16 08:56:00 +0100",
+      "dirty": true,
+      "dirty_file_count": 2,
+      "baseline_note": "Read-only local checkout inspected without pull or branch switch; DFEA-4758 changes are not yet implemented in code."
+    },
+    {
+      "name": "prezius-audit-scs",
+      "inspected_in_v2_review": true,
+      "v3_metadata_verification": {
+        "verified_at": "2026-12-10T12:43:20+01:00",
+        "matches_recorded_baseline": true,
+        "scope": "Read-only HEAD, branch, committer date and dirty entries; no source interpretation or checkout changes."
+      },
+      "path": "/home/markusbreckner/development/projects/prezius-audit-scs",
+      "branch": "master",
+      "commit": "71a80cbe904066751d9f85da0a4cf83baed5d9fe",
+      "commit_date": "2026-11-13 16:21:59 +0100",
+      "dirty": true,
+      "dirty_file_count": 1,
+      "dirty_files": [
+        {
+          "status": " M",
+          "path": "prezius-audit-scs-web/src/main/java/ch/admin/bazg/prezius/audit/adapter/in/rest/ui/AuditCaseLifecycleRestController.java"
+        }
+      ],
+      "baseline_note": "DFEA-4916 v2 source review baseline from read-only git metadata only (rev-parse, symbolic-ref, log -1, status --porcelain); no fetch, pull, checkout, commit or edits. commit_date is the committer date. Values unchanged from the inherited baseline, so no prior_baseline. Dirty file recorded by name only; content not inspected. Local checkout is NOT proof of latest master or of any implementation of planned DFEA-4758/4916 changes."
+    },
+    {
+      "name": "prezius-billing-scs",
+      "inspected_in_v2_review": true,
+      "v3_metadata_verification": {
+        "verified_at": "2026-12-10T12:43:20+01:00",
+        "matches_recorded_baseline": true,
+        "scope": "Read-only HEAD, branch, committer date and dirty entries; no source interpretation or checkout changes."
+      },
+      "path": "/home/markusbreckner/development/projects/prezius-billing-scs",
+      "branch": "feature/ALVA-283-invoice-correction-flow-part2",
+      "commit": "28d96c6ad86595dfd530b53b86d09524b6221162",
+      "commit_date": "2026-11-12 11:01:04 +0100",
+      "dirty": true,
+      "dirty_file_count": 1,
+      "dirty_files": [
+        {
+          "status": " M",
+          "path": "prezius-billing-service/src/main/java/ch/admin/bazg/prezius/billing/domain/Invoice.java"
+        }
+      ],
+      "baseline_note": "DFEA-4916 v2 source review baseline from read-only git metadata only (rev-parse, symbolic-ref, log -1, status --porcelain); no fetch, pull, checkout, commit or edits. commit_date is the committer date. Values unchanged from the inherited baseline, so no prior_baseline. Checked out on feature branch feature/ALVA-283-invoice-correction-flow-part2, not master. Dirty file recorded by name only; content not inspected. Local checkout is NOT proof of latest master or of any implementation of planned DFEA-4758/4916 changes."
+    },
+    {
+      "name": "prezius-input-scs",
+      "inspected_in_v2_review": false,
+      "path": "/home/markusbreckner/development/projects/prezius-input-scs",
+      "branch": "master",
+      "commit": "f7db36100b11a42be284a90754bba09f0701b0dc",
+      "commit_date": "2026-11-18 15:41:05 +0100",
+      "dirty": false,
+      "dirty_file_count": 0,
+      "baseline_note": "Read-only local checkout inspected without pull or branch switch; DFEA-4758 changes are not yet implemented in code."
+    },
+    {
+      "name": "prezius-order-scs",
+      "inspected_in_v2_review": false,
+      "path": "/home/markusbreckner/development/projects/prezius-order-scs",
+      "branch": "master",
+      "commit": "101d41fca2c1999514ffaf36a39f6866088ee549",
+      "commit_date": "2026-02-12 10:32:46 +0100",
+      "dirty": false,
+      "dirty_file_count": 0,
+      "baseline_note": "Read-only local checkout inspected without pull or branch switch; DFEA-4758 changes are not yet implemented in code."
+    },
+    {
+      "name": "prezius-document-service",
+      "inspected_in_v2_review": false,
+      "path": "/home/markusbreckner/development/projects/prezius-document-service",
+      "branch": "master",
+      "commit": "4f564e116a7b9a29585cdbebed177d96616d149e",
+      "commit_date": "2026-07-29 11:43:29 +0200",
+      "dirty": false,
+      "dirty_file_count": 0,
+      "baseline_note": "Read-only local checkout inspected without pull or branch switch; DFEA-4758 changes are not yet implemented in code."
+    },
+    {
+      "name": "prezius-architecture",
+      "inspected_in_v2_review": false,
+      "path": "/home/markusbreckner/development/projects/prezius-architecture",
+      "branch": "feature/add-analysis-domain-model",
+      "commit": "c06600c716fd0c1a30c154678141e2390c704916",
+      "commit_date": "2026-11-13 12:58:26 +0100",
+      "dirty": false,
+      "dirty_file_count": 0,
+      "baseline_note": "Read-only local checkout inspected without pull or branch switch; DFEA-4758 changes are not yet implemented in code."
+    }
+  ],
+  "additional_context": [
+    {
+      "local_file": "additional-context.md",
+      "recorded_at": "2026-11-27",
+      "role": "Clarifies DFEA-4758 Part-1 unimplemented baseline and raises open billing architecture question D1."
+    },
+    {
+      "local_file": "additional-context.md",
+      "recorded_at": "2026-12-08",
+      "role": "Eleven v1 review questions, explicit v2 approval and selected alternatives, accepted per-basis fee-rubric activation deferral owned by EMK business/product owner, and continuation after interruption. No fee-rubric mapping is assumed."
+    },
+    {
+      "local_file": "additional-context-v3.md",
+      "recorded_at": "2026-12-10",
+      "role": "Confirmed optimistic audit invoice milestones and generic links, expiry-triggered application cancellation with an event-only billing no-op, current edited-v2 baseline registration, unchanged-section preservation, explicit v3 request and deferred diagram regeneration."
+    }
+  ],
+  "missing": [
+    {
+      "resource": "Figma prototype (linked on DFEA-4916)",
+      "reason": "External authenticated Figma URL not accessible from local CLI.",
+      "impact": "UI layout detail for draft-invoice editing (AK6.2) remains an open question (D2/B4); does not block backend/domain assessment."
+    },
+    {
+      "resource": "Audit form download URLs for LegalBasis.AGREEMENT (DE/FR/IT/EN) in AK5.6",
+      "reason": "Placeholder '@TEAM EMK bitte ergänzen' on Confluence page.",
+      "impact": "Configuration values in prezius-input-ui pending business input; non-blocking for architecture."
+    }
+  ]
+}

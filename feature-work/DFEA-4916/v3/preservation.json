@@ -1,0 +1,76 @@
+{
+  "baseline": "/home/markusbreckner/development/projects/others/prezius-feature-work-mb/feature-work/DFEA-4916/v2/DFEA-4916-architecture.html",
+  "baseline_sha256": "5504c30f65a589c9a62e599b17083b563ddca7040502652850977688991bb456",
+  "current": "DFEA-4916-architecture.html",
+  "current_sha256": "d3d867ce3aa3f8338410f77c21a9a3a5ee89d8ccdfe493bcf48164a711cfb6cf",
+  "changed_sections": [
+    "#1C",
+    "#3E",
+    "#5A",
+    "#5F",
+    "#5G",
+    "#6C",
+    "#8B",
+    "#9A",
+    "#9B"
+  ],
+  "removed_sections": [
+    "#10B",
+    "#3H"
+  ],
+  "added_sections": [],
+  "verbatim_sections": [
+    "#10A",
+    "#11A",
+    "#1A",
+    "#1B",
+    "#2A",
+    "#3A",
+    "#3B",
+    "#3C",
+    "#3D",
+    "#3F",
+    "#3G",
+    "#4A",
+    "#4B",
+    "#4C",
+    "#5B",
+    "#5C",
+    "#5D",
+    "#5E",
+    "#6A",
+    "#6B",
+    "#7aA",
+    "#7aB",
+    "#7bA",
+    "#8A",
+    "#8C",
+    "#8D"
+  ],
+  "verbatim_rows": [
+    "#11",
+    "#2",
+    "#4",
+    "#7a",
+    "#7b"
+  ],
+  "changed_component_metadata": [
+    "#10",
+    "#3",
+    "#5"
+  ],
+  "changed_detail_sections": [
+    "Acceptance-criteria mapping",
+    "Dependencies and documentation",
+    "Open technical architecture points"
+  ],
+  "wording_only_adjustments": [
+    {
+      "section": "#3E/#9B",
+      "note": "User-requested plain-language clarification; functional scope unchanged."
+    }
+  ],
+  "unchanged_macro_count": 4,
+  "review_markers_preserved": true,
+  "diagram_update_deferred": true
+}

@@ -1,0 +1,41 @@
+{
+  "status": "rendered",
+  "renderer": "mxGraph 4.2.2, official draw.io Shapes.js/mxArrows.js/flowchart stencils, local Google Chrome via playwright-core; all network requests blocked while rendering",
+  "source_sha256": "e9892940bbc6bb475670da998fd3e3abdd545bcdf40cb463c1e074fe37d50a96",
+  "render_defaults": {
+    "fontColor": "#000000",
+    "fontFamily": "Arial",
+    "rect": "mxRectangleShape"
+  },
+  "model_bounds": {
+    "x": 19.5,
+    "y": 19.5,
+    "width": 2321.5,
+    "height": 1261
+  },
+  "screenshot": {
+    "width": 2362,
+    "height": 1301,
+    "padding": 20
+  },
+  "required_shapes": [
+    "connector",
+    "delay",
+    "document",
+    "ellipse",
+    "filledEdge",
+    "hexagon",
+    "mxgraph.arrows2.arrow",
+    "mxgraph.flowchart.database",
+    "rect"
+  ],
+  "database_stencil_registered": true,
+  "missing_rendered_cells": [],
+  "errors": [],
+  "library_sha256": {
+    "mxClient.min.js": "776997760826fa8352f3935ebe5a7be90337bc33972861530f160f47948ea43f",
+    "Shapes.js": "1b826d9457cc0f500c859dbd91d973ac136c73448972f33986c97c2d9fccff39",
+    "mxArrows.js": "7a6231fe9ae7e0be22418a69671a2d428d81553b34a49dc482b8d247fc1a26d3",
+    "flowchart.xml": "115a5652f35ccc5def4ac8e3a47a13389e35e92971c9c77bf98a95abceb1d3c0"
+  }
+}

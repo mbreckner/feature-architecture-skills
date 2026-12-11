@@ -102,7 +102,6 @@
               </ul>
             </li>
           </ul>
-          <p>
           <p><strong>E) Adapt cancellation on <code>PreziusApplicationCanceledEvent</code> </strong> (AK6.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089" rel="nofollow">Cancel one invoice</a></p><ul><li data-uuid="a17317e4-3763-42b4-8f75-cd8153e9b21d">see <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089/Cancel+one+invoice">changes here</a></li><li data-uuid="d1dcaba2-46ca-4a79-9e12-28ab49642291">DRAFT → delete (#3A)</li></ul><p><strong>F) Modify <code>Finish Invoicing</code> for NE invoice uploads</strong> (AK6.14) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/805235817" rel="nofollow">Finish Invoicing</a></p><ul><li data-uuid="60f44e6e-5229-4390-b17c-fe4ffbbfe7d3">See part &quot;<a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/805235817/Finish+Invoicing#FinishInvoicing-NEInvoicesreactingtoPreziusFileUploadedEvent">NE Invoicing</a>&quot;</li><li>For invoices of NE offices (CDFC) the uploaded invoice document is processed as payment: status PAID, publish <code>PreziusInvoicePaidEvent</code></li><li data-uuid="0254e787-c781-4db1-95ec-57e6aabe0321">For corrections, set the correction status to SALES_ORDER_CREATED,<strong> do not</strong> publish <code>PreziusInvoicePaidEvent</code></li><li>Applies to all NE invoices; for order and manual invoices this has no further effect (payment is not tracked)</li></ul><p><strong>G) Extend <code>GET /ui-api/invoices</code> </strong> (AK6.11, AK6.12, AK6.13)</p><ul><li data-uuid="fa269dfb-deda-49ff-be6b-745bf1c8b1b8">Filter by status DRAFT and by <code>billableKind</code> AUDIT</li><li data-uuid="67725bef-144a-496c-93a6-abf687ba6421">Business partners never see DRAFT invoices</li><li data-uuid="7a759825-f4e9-4fe5-a9d8-c74b5e34be69">Tenant authorization stays office based (office = <code>controlOffice</code>, #3B)</li><li data-uuid="0c2a47ff-700e-40c3-abd2-156deedd9288">add <code>paymentDueOn</code> to the response. It is empty for DRAFT invoices and for invoices without a payment deadline, such as order and manual invoices.</li></ul><p><strong>H) New public invoice lookup for audit</strong> (AK5.3, AK5.8, AK6.9)</p>
           <ul>
             <li><strong>Use cases need to be defined</strong> for an authoritative read by <code>billableKind</code> (APPLICATION/AUDIT) and <code>billableId</code>, returning actual invoice identity/status or a distinct not-found outcome. No match is inferred from free-text MANUAL references.</li>
@@ -171,15 +170,7 @@
             <li>New field control office: only offices of the employee's tenant are selectable</li>
             <li>Hidden by Feature Flag <code>DFEA_4758_AGREEMENTS</code> (#9)</li>
           </ul>
-          <p>
-
           <p><strong>B) Show new invoice banners</strong> (AK5.3, #5 G)</p><ul><li>INVOICE_DRAFT (yellow): &quot;Rechnungsentwurf liegt vor. Bitte Rechnung ergänzen und freigeben&quot;</li><li>INVOICE_RELEASED (blue): &quot;Rechnung versendet. Zahlungseingang ausstehend.&quot;</li><li>INVOICE_PAID (blue): &quot;Rechnung wurde bezahlt.&quot;</li></ul>
-
-
-          <p><strong>C) Invoice deeplink in audit details</strong> (AK5.8)</p>
-          <p>For employees, show "Rechnung" when billing confirms a process-linked invoice, independent of legalBasis. Link to <code>/prezius-billing/views/invoices?billableKind=APPLICATION&amp;billableId=&lt;applicationId&gt;</code> for application audits, or <code>billableKind=AUDIT&amp;billableId=&lt;auditCaseId&gt;</code> for process-billed manual audits. No inferred link for standalone MANUAL invoices. Sections B/C do not interpret a new feature flag.</p>
-
-
           <p>
             <strong> <strong> <ac:emoticon ac:name="question"/> </strong>C) Invoice deeplink in audit details</strong> (AK5.8)</p>
           <ul>

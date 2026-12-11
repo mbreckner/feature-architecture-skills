@@ -182,3 +182,21 @@ checks passed without findings. XML, PNG and rendering.json equal their
 previously committed v2 bytes; the existing real-render source hash and macro
 dimensions match. The unchanged PNG was viewed again. No new rendering,
 deployment, staging or commit was performed.
+
+## Edited-baseline registration 2026-12-10 (same version)
+
+The user explicitly selected the currently edited v2 HTML, including removal
+of the duplicate #6C, as the authoritative baseline for v3. Its directory
+fingerprint no longer matched the previous Ready record. The authorized
+guarded adoption records both hashes in correction history, preserves approved
+inputs, and does not restore or rewrite the architect's edits.
+
+The only separately authorized HTML repairs remove the two unmatched empty
+opening `<p>` tags immediately before #3E and #6B. All wording, headings,
+links, examples, event envelopes and review markers remain exact. XML, PNG,
+rendering evidence and macro metadata remain unchanged. The existing PNG was
+viewed again; no rendering, publication, deployment or commit was performed.
+
+The helper's adoption safeguards passed the 64-test workspace suite. Normal
+artifact checks still precede Ready; the prior recorded Ready fingerprint is
+retained rather than replaced in history without an adoption record.

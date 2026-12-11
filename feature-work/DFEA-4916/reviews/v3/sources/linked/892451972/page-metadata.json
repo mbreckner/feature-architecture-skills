@@ -1,0 +1,54 @@
+{
+  "id": "892451972",
+  "title": "Use Cases",
+  "version": {
+    "number": 2,
+    "when": "2025-02-10T14:27:25.413+01:00"
+  },
+  "children": [
+    {
+      "id": "786063800",
+      "title": "analysis-scs - Use Cases"
+    },
+    {
+      "id": "1107593812",
+      "title": "application - use cases"
+    },
+    {
+      "id": "1582850778",
+      "title": "audit-scs Use Cases"
+    },
+    {
+      "id": "786624546",
+      "title": "billing-scs - Use Cases"
+    },
+    {
+      "id": "933274732",
+      "title": "businesspartner-matching - Use Cases"
+    },
+    {
+      "id": "824687249",
+      "title": "document-service - Use Cases"
+    },
+    {
+      "id": "918276293",
+      "title": "hallmarking-scs Use Cases"
+    },
+    {
+      "id": "803934510",
+      "title": "input-scs - Use Cases"
+    },
+    {
+      "id": "666086092",
+      "title": "order-scs - Use Cases"
+    },
+    {
+      "id": "892452050",
+      "title": "register - Use Cases"
+    },
+    {
+      "id": "793509312",
+      "title": "reporting-scs - Use Cases"
+    }
+  ]
+}

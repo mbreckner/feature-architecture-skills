@@ -1,0 +1,80 @@
+<mxfile host="confluence.bit.admin.ch" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0" version="29.2.6">
+  <diagram id="2x7Hv5AW9_M1c6lzM3VQ" name="Seite-1">
+    <mxGraphModel dx="2234" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-4" edge="1" parent="1" source="SWhlAGyNYMzn-Bh2vzv8-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="SWhlAGyNYMzn-Bh2vzv8-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-13" connectable="0" parent="SWhlAGyNYMzn-Bh2vzv8-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Business Partner&amp;nbsp;&lt;br&gt;provides possible &lt;b&gt;or &lt;/b&gt;alternative&lt;div&gt;options&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0727" as="geometry">
+            <mxPoint x="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vpQv4tGVe9DjKO2UrGRW-1" edge="1" parent="1" source="SWhlAGyNYMzn-Bh2vzv8-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="SWhlAGyNYMzn-Bh2vzv8-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-750" y="-200" />
+              <mxPoint x="20" y="-200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vpQv4tGVe9DjKO2UrGRW-2" connectable="0" parent="vpQv4tGVe9DjKO2UrGRW-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Business Partner confirms&amp;nbsp;&lt;div&gt;binding appointment&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.9146" y="-5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Termin prüfen" vertex="1">
+          <mxGeometry height="60" width="200" x="-850" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-6" edge="1" parent="1" source="SWhlAGyNYMzn-Bh2vzv8-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="SWhlAGyNYMzn-Bh2vzv8-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-20" y="-10" />
+              <mxPoint x="-750" y="-10" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-16" connectable="0" parent="SWhlAGyNYMzn-Bh2vzv8-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="EMK reschedules" vertex="1">
+          <mxGeometry relative="1" x="-0.0833" y="2" as="geometry">
+            <mxPoint x="-25" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Termin bestätigt" vertex="1">
+          <mxGeometry height="60" width="200" x="-80" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-5" edge="1" parent="1" source="SWhlAGyNYMzn-Bh2vzv8-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="SWhlAGyNYMzn-Bh2vzv8-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-14" connectable="0" parent="SWhlAGyNYMzn-Bh2vzv8-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="EMK chooses&amp;nbsp;&lt;div&gt;final option&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0857" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Bestätigung EMK offen" vertex="1">
+          <mxGeometry height="60" width="200" x="-430" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-8" edge="1" parent="1" source="SWhlAGyNYMzn-Bh2vzv8-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="SWhlAGyNYMzn-Bh2vzv8-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-9" connectable="0" parent="SWhlAGyNYMzn-Bh2vzv8-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="EMK creates&amp;nbsp;&lt;div&gt;initial proposal&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.3" y="-5" as="geometry">
+            <mxPoint x="14" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SWhlAGyNYMzn-Bh2vzv8-7" parent="1" style="points=[[0.145,0.145,0],[0.5,0,0],[0.855,0.145,0],[1,0.5,0],[0.855,0.855,0],[0.5,1,0],[0.145,0.855,0],[0,0.5,0]];shape=mxgraph.bpmn.event;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=standard;symbol=general;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="-1030" y="-115" as="geometry" />
+        </mxCell>
+        <mxCell id="PNj4fWMVApwyts8ocfrW-1" edge="1" parent="1" source="SWhlAGyNYMzn-Bh2vzv8-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="SWhlAGyNYMzn-Bh2vzv8-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PNj4fWMVApwyts8ocfrW-2" connectable="0" parent="PNj4fWMVApwyts8ocfrW-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="EMK updates appointment&lt;div&gt;in status &quot;AUDIT ONGOING&quot;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1625" y="-2" as="geometry">
+            <mxPoint x="63" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

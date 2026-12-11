@@ -1,0 +1,193 @@
+<mxfile host="confluence.bit.admin.ch" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0">
+  <diagram id="wcnV7AZreKfpm70J1wvW" name="Seite-1">
+    <mxGraphModel dx="1769" dy="1174" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-1" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="Bw99Zq1tkS3HX51xTSzx-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-2" connectable="0" parent="Bw99Zq1tkS3HX51xTSzx-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;div&gt;finishing audit&lt;/div&gt;action by user" vertex="1">
+          <mxGeometry relative="1" x="-0.575" y="-1" as="geometry">
+            <mxPoint x="36" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xhOtmIGocKLBug_20wzd-6" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Bw99Zq1tkS3HX51xTSzx-20">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="200" />
+              <mxPoint x="390" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-5" parent="1" style="whiteSpace=wrap;html=1;rounded=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#0000FF;fillColor=default;" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;font face=&quot;-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Fira Sans, Droid Sans, Helvetica Neue, sans-serif&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;AUDIT ONGOING&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="660.04" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-6" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="Bw99Zq1tkS3HX51xTSzx-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="345" />
+              <mxPoint x="30" y="348" />
+              <mxPoint x="30" y="348" />
+            </Array>
+            <mxPoint x="81.97000000000003" y="348" as="sourcePoint" />
+            <mxPoint x="81.97000000000003" y="418" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-7" connectable="0" parent="Bw99Zq1tkS3HX51xTSzx-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="user deletes (ZEMK)" vertex="1">
+          <mxGeometry relative="1" x="-0.2245" y="3" as="geometry">
+            <mxPoint x="-3" y="76" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-8" parent="1" style="whiteSpace=wrap;html=1;rounded=1;" value="&lt;span style=&quot;color: rgb(106, 154, 35); font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, Roboto, Oxygen, Ubuntu, &amp;quot;Fira Sans&amp;quot;, &amp;quot;Droid Sans&amp;quot;, &amp;quot;Helvetica Neue&amp;quot;, sans-serif; font-size: 14px; text-align: left; background-color: rgb(255, 255, 255);&quot;&gt;CLOSED&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="940.04" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-9" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.flowchart.or;aspect=fixed;strokeColor=#FF0000;" value="" vertex="1">
+          <mxGeometry height="39" width="39" x="10" y="489.99999999999994" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-10" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="Bw99Zq1tkS3HX51xTSzx-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-40" y="318" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-11" connectable="0" parent="Bw99Zq1tkS3HX51xTSzx-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="user (ZEMK) creates" vertex="1">
+          <mxGeometry relative="1" x="0.1398" y="1" as="geometry">
+            <mxPoint x="-16" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-12" parent="1" style="points=[[0.145,0.145,0],[0.5,0,0],[0.855,0.145,0],[1,0.5,0],[0.855,0.855,0],[0.5,1,0],[0.145,0.855,0],[0,0.5,0]];shape=mxgraph.bpmn.event;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=standard;symbol=general;" value="ZEMK plans&amp;nbsp;&lt;div&gt;new audit&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="-270" y="293" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-13" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" target="Bw99Zq1tkS3HX51xTSzx-19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-60" y="160" />
+              <mxPoint x="-60" y="303" />
+            </Array>
+            <mxPoint x="-40" y="303" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-14" connectable="0" parent="Bw99Zq1tkS3HX51xTSzx-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="system creates" vertex="1">
+          <mxGeometry relative="1" x="0.2475" y="-2" as="geometry">
+            <mxPoint x="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-15" parent="1" style="points=[[0.145,0.145,0],[0.5,0,0],[0.855,0.145,0],[1,0.5,0],[0.855,0.855,0],[0.5,1,0],[0.145,0.855,0],[0,0.5,0]];shape=mxgraph.bpmn.event;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=standard;symbol=general;" value="Application requires&lt;div&gt;audit&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="-270" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="xhOtmIGocKLBug_20wzd-5" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="82" y="200" />
+              <mxPoint x="390" y="200" />
+            </Array>
+            <mxPoint x="390" y="20" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-19" parent="1" style="whiteSpace=wrap;html=1;rounded=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#0000FF;fillColor=default;" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;font face=&quot;-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Fira Sans, Droid Sans, Helvetica Neue, sans-serif&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;PLANNING&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="21.970000000000027" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-20" parent="1" style="whiteSpace=wrap;html=1;rounded=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#0000FF;fillColor=default;" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;font face=&quot;-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Fira Sans, Droid Sans, Helvetica Neue, sans-serif&quot; style=&quot;color: rgb(255, 0, 0);&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;CANCELED&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="330" y="-40" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-21" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Bw99Zq1tkS3HX51xTSzx-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="799.8" y="330" />
+              <mxPoint x="799.8" y="397" />
+              <mxPoint x="719.8" y="397" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-22" connectable="0" parent="Bw99Zq1tkS3HX51xTSzx-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="requesting documents by ZEMK/&amp;nbsp;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;documents provided by BP&amp;nbsp;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.4308" y="-2" as="geometry">
+            <mxPoint x="90" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-23" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Bw99Zq1tkS3HX51xTSzx-19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="162" y="333" />
+              <mxPoint x="162" y="390" />
+              <mxPoint x="82" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-24" connectable="0" parent="Bw99Zq1tkS3HX51xTSzx-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="appointment requested/ defined by ZEMK/&lt;div&gt;appointment provided by BP&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.5188" y="-1" as="geometry">
+            <mxPoint x="39" y="9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xhOtmIGocKLBug_20wzd-4" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Bw99Zq1tkS3HX51xTSzx-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xhOtmIGocKLBug_20wzd-7" connectable="0" parent="xhOtmIGocKLBug_20wzd-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="application canceled/&amp;nbsp;&lt;div&gt;canceled by user (ZEMK)&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3582" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-26" parent="1" style="whiteSpace=wrap;html=1;rounded=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#0000FF;fillColor=default;" value="&lt;font face=&quot;-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Fira Sans, Droid Sans, Helvetica Neue, sans-serif&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;REVIEWING DOCUMENTS&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="330" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK2.1.1" vertex="1">
+          <mxGeometry height="20" width="60" x="-130" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK2.5" vertex="1">
+          <mxGeometry height="20" width="50" x="-90" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK3.2.C" vertex="1">
+          <mxGeometry height="20" width="60" x="1.9700000000000273" y="409" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-30" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK3.2.E" vertex="1">
+          <mxGeometry height="20" width="60" x="460" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK3.2.G" vertex="1">
+          <mxGeometry height="20" width="60" x="820" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK1.3" vertex="1">
+          <mxGeometry height="20" width="60" x="460" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK3.2.A" vertex="1">
+          <mxGeometry height="20" width="60" x="180" y="389" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK3.2.B" vertex="1">
+          <mxGeometry height="20" width="60" x="180" y="409" as="geometry" />
+        </mxCell>
+        <mxCell id="Bw99Zq1tkS3HX51xTSzx-37" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK3.2.H" vertex="1">
+          <mxGeometry height="20" width="60" x="730" y="407" as="geometry" />
+        </mxCell>
+        <mxCell id="6Gtm24lyAdj8rT9xRsgl-1" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Bw99Zq1tkS3HX51xTSzx-26" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="142" y="318" as="sourcePoint" />
+            <mxPoint x="250" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6Gtm24lyAdj8rT9xRsgl-2" connectable="0" parent="6Gtm24lyAdj8rT9xRsgl-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="appointment&amp;nbsp;&lt;div&gt;confirmed&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2288" y="-2" as="geometry">
+            <mxPoint x="-58" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6Gtm24lyAdj8rT9xRsgl-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK3.3" vertex="1">
+          <mxGeometry height="20" width="60" x="250" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="6Gtm24lyAdj8rT9xRsgl-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK5.4" vertex="1">
+          <mxGeometry height="20" width="60" x="250" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="BWLl53RddkEDiI80CvTz-1" edge="1" parent="1" source="Bw99Zq1tkS3HX51xTSzx-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Bw99Zq1tkS3HX51xTSzx-5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="318" as="sourcePoint" />
+            <mxPoint x="560" y="318" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BWLl53RddkEDiI80CvTz-2" connectable="0" parent="BWLl53RddkEDiI80CvTz-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="emk starts audit" vertex="1">
+          <mxGeometry relative="1" x="-0.0345" as="geometry">
+            <mxPoint x="-43" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BWLl53RddkEDiI80CvTz-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="AK3.2.F" vertex="1">
+          <mxGeometry height="20" width="60" x="570" y="308" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
