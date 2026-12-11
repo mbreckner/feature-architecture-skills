@@ -1,0 +1,152 @@
+Input
+| Field | Type | Validation by applicationType
+|
+|
+| NEW_REGISTRATION | RENEWAL | DELETION
+| applicationType | | NEW_REGISTRATION | RENEWAL | DELETION
+| businessPartnerId | String | required | required | required
+| registrationDetailType | | required | not used | not used
+| businessActivity | String | required | required | not used
+| markImageSourceRegistrationId | UUID | optional
+check "Mark image source input validations" below | not used | not used
+| markImageSourceType |
+MarkImageSourceType
+(UPLOAD, FROM_EXISTING_REGISTRATION)
+| optional
+check "Mark image source input validations" below | not used | not used
+| subjectRegistrationId
+| UUID |
+not used
+|
+required
+|
+required
+| controlOffice | ControlOffice |
+optional
+default BAZG
+|
+optional
+default BAZG
+|
+optional
+default BAZG
+Flow Diagram
+9-prezius-application-usecase-create-application.drawioprezius-application-usecase-create-application1512159319
+Configs
+Generation of businessId (Gesuchsnummer)
+Definition: EMK-OrderID - BAZG Architektur - Confluence
+JJMMYY = Current day
+Geschäftszeichen = AP
+Geschäftsstelle EMK = 00
+Example: 270217-PMAP-00-123456
+Generation should be done as in order-scs here
+RENEWAL Restrictions per RegistrationDetailType
+Some types do not support RENEWAL — either because they have infinite validity (no expiry to renew) or because their lifecycle is managed differently.
+This is the list of registrationDetailTypes that do not support RENEWAL
+PURCHASE_REGISTRATION - has infinited validity (defined in DFEA-4557)
+ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING - has infinite validity (defined in DFEA-4503)
+ASSAYERS_LICENCE & ASSAYERS_MARK - has infinite validity (defined in DFEA-4507)
+MELTERS_MARK - has to be renewed via MELTERS_LICENCE (defined in DFEA-4507)
+INDIVIDUAL_MELTERS_MARK - has to be renewed via INDIVIDUAL_MELTERS_LICENCE (defined in DFEA-3314)
+ApplicationFlowType
+Computed once at application creation and persisted. Never recomputed. Defines which status flow is used, see here
+| applicationType | registrationDetailType | computed applicationFlowType | When enabled?
+| DELETION | any | DELETION | DFEA-3311
+| NEW_REGISTRATION | PURCHASE_REGISTRATION | SHORT | DFEA-4557
+| NEW_REGISTRATION |
+PURCHASE_LICENCE
+ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING
+| SHORT | DFEA-4503
+| NEW_REGISTRATION | all other new registrations | FULL | DFEA-3291
+| RENEWAL | AGREEMENT_TYPE_ONE
+AGREEMENT_TYPE_TWO
+AGREEMENT_MATERIAL_PREINSPECTION
+| FULL | DFEA-4758
+| RENEWAL | all other renewals that are allowed | SHORT | DFEA-3311
+Mark image source input validations
+Depending on the RegistrationDetailType, only certain source types are allowed.
+If selected source type = FROM_EXISTING_REGISTRATION, then markImageSourceRegistration must be set. This means that the mark image of another registration of the BP can be selected, so no new mark image or physical mark image needs to be uploaded.
+If selected source type = UPLOAD, then markImageSourceRegistration must be null
+If applicable = false, then both must be null
+| RegistrationDetailType | applicable? | allowed source types | allowed types as markImageSource
+| INDIVIDUAL_MELTERS_LICENCE | yes | UPLOAD
+FROM_EXISTING_REGISTRATION | RESPONSIBILITY_MARK
+| INDIVIDUAL_MELTERS_MARK | yes | UPLOAD
+FROM_EXISTING_REGISTRATION | RESPONSIBILITY_MARK
+| others | yes | UPLOAD |
+Start conditions based on type and set requiredRegistrationId
+Both use cases (this one and DetermineApplicationStartOptionUseCase) use StartOptionRuleEngine, evaluating the business partner's active registrations.
+DetermineApplicationStartOptionUseCase returns availability, blocking reasons or required user questions.
+CreateApplicationUseCase rechecks the blocking conditions and sets requiredRegistrationId to the prerequisite registration's ID where applicable, otherwise null.
+USER_INPUT_REQUIRED guides the UID and does not itself block creation.
+| RegistrationDetailType | condition to be started | requiredRegistrationId | when enabled?
+| RESPONSIBILITY_MARK | - | - | DFEA-3291
+| COLLECTIVE_RESPONSIBILITY_MARK | - | - |
+| MELTERS_LICENCE | BP has no MELTERS_LICENCE registration or application | - | DFEA-4507
+| MELTERS_MARK | BP has a MELTERS_LICENCE registration | find MELTERS_LICENCE of given BP | DFEA-4507
+| INDIVIDUAL_MELTERS_LICENCE | BP has no INDIVIDUAL_MELTERS_LICENCE registration or application | - |
+| INDIVIDUAL_MELTERS_MARK | BP has a INDIVIDUAL_MELTERS_LICENCE registration | find INDIVIDUAL_MELTERS_LICENCE of given BP | DFEA-4503
+| ASSAYERS_LICENCE | BP has no ASSAYERS_LICENCE registration or application | - | DFEA-4507
+| ASSAYERS_MARK | BP has a ASSAYERS_LICENCE registration | find ASSAYERS_LICENCE of given BP | DFEA-4507
+| PURCHASE_LICENCE | BP has no PURCHASE_LICENCE or PURCHASE_REGISTRATION registration or application | - | DFEA-4503
+| PURCHASE_REGISTRATION | BP has no PURCHASE_LICENCE or PURCHASE_REGISTRATION registration or application | - | DFEA-4557
+| ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING | BP has no ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING registration or application |
+find ASSAYERS_LICENCE of given BP
+if no exist → null
+| DFEA-4503
+| AGREEMENT_TYPE_ONE | BP has no AGREEMENT_TYPE_ONE registration or application | - | DFEA-4758
+| AGREEMENT_TYPE_TWO | BP has no AGREEMENT_TYPE_ONE registration or application | - | DFEA-4758
+| AGREEMENT_MATERIAL_PREINSPECTION | BP has no AGREEMENT_MATERIAL_PREINSPECTION registration or application |
+| DFEA-4758
+Required document types per registrationDetailType and applicationType
+This config should be set in application.yml and will be used in the CreateApplicationUseCase
+| RegistrationDetailType | ApplicationType | SUBMISSION | APPROVAL | FINAL_APPROVAL | Introduced when?
+| EXTRACT_OF_COMMERCIAL_REGISTER
+(Handelsregisterauszug) | MARK_IMAGE
+(schwarzweisses Markenbild) | APPLICATION_FORM
+(Gesuchsformular) | PROOFS_APPLICATION_FORM
+(Nachweise) |
+PHYSICAL_MARK_IMAGE
+(physisches Markenbild)
+|
+APPLICATION_CONTRACT
+|
+| RESPONSIBILITY_MARK
+| NEW_REGISTRATION | | * | - | - | * | - |
+| RENEWAL | | - | - | - | - | - |
+| COLLECTIVE_RESPONSIBILITY_MARK
+| NEW_REGISTRATION | | * | - | - | * | - | DFEA-4756
+| RENEWAL | | - | - | - | - | - | DFEA-4756
+| INDIVIDUAL_MELTERS_LICENCE
+| NEW_REGISTRATION | | * | - | - | * | - |
+| RENEWAL | | - | - | - | - | - | DFEA-4756
+| INDIVIDUAL_MELTERS_MARK | NEW_REGISTRATION | | * | - | - | * | - |
+| MELTERS_LICENCE
+| NEW_REGISTRATION | - | * | | | * | - | DFEA-4507
+| RENEWAL | - | - | | | - | - | DFEA-4507
+| MELTERS_MARK | NEW_REGISTRATION | - | * | - | - | * | - | DFEA-4507
+| ASSAYERS_LICENCE | NEW_REGISTRATION | - | * | | | * | - | DFEA-4507
+| ASSAYERS_MARK | NEW_REGISTRATION | - | * | - | - | * | - | DFEA-4507
+| PURCHASE_REGISTRATION | NEW_REGISTRATION | | - | - | - | - | - | DFEA-4557
+| PURCHASE_LICENCE
+| NEW_REGISTRATION/
+RENEWAL | - | - | | | - | - | DFEA-4503
+| ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING | NEW_REGISTRATION | - | - | | | - | - | DFEA-4503
+| AGREEMENT_TYPE_ONE | NEW_REGISTRATION/
+RENEWAL | - | - | | | - | | DFEA-4758
+| AGREEMENT_TYPE_TWO | NEW_REGISTRATION/
+RENEWAL | - | - | | | - | | DFEA-4758
+| AGREEMENT_MATERIAL_PREINSPECTION | NEW_REGISTRATION/
+RENEWAL | - | - | | | - | | DFEA-4758
+* if markImageSourceRegistrationId is set, no MARK_IMAGE or PHYSICAL_MARK_IMAGE is needed. Currently you can only select another registration as mark image source for INDIVIDUAL_MELTERS_MARK and INDIVIDUAL_MELTERS_LICENCE, see "Mark image source input validations"
+Audit Settings
+When an audit is needed, we have to set auditStatus=PENDING
+PENDING will be set for the following applications:
+applicationType = NEW_REGISTRATION or RENEWAL and
+registrationDetailType is any of:
+MELTERS_LICENCE
+ASSAYERS_LICENCE
+AGREEMENT_TYPE_ONE (since DFEA-4758)
+AGREEMENT_TYPE_TWO (since DFEA-4758)
+AGREEMENT_MATERIAL_PREINSPECTION (since DFEA-4758)
+For all other cases we set NOT_NEEDED.

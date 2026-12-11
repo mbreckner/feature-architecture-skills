@@ -1,0 +1,421 @@
+{
+  "status": "draft",
+  "source_attachment_revision": 13,
+  "inventory": "sources/diagram-inventory.json",
+  "changes": "Stable source component layout and marker set; explicit FA event fan-out instead of invalid N:N hubs; add contract/group/publication context.",
+  "nodes": {
+    "layer": "1",
+    "canvas": "2",
+    "register-scs": "3",
+    "application-scs": "4",
+    "audit-scs": "5",
+    "billing-scs": "6",
+    "input-scs": "7",
+    "document-scs": "8",
+    "order-scs": "9",
+    "common": "10",
+    "marker-common": "11",
+    "application": "12",
+    "marker-application": "13",
+    "db-application": "14",
+    "application-ui": "15",
+    "marker-application-ui": "16",
+    "head-application-ui": "17",
+    "person-application-ui": "18",
+    "register": "19",
+    "marker-register": "20",
+    "db-register": "21",
+    "register-ui": "22",
+    "marker-register-ui": "23",
+    "head-register-ui": "24",
+    "person-register-ui": "25",
+    "audit": "26",
+    "marker-audit": "27",
+    "db-audit": "28",
+    "audit-ui": "29",
+    "marker-audit-ui": "30",
+    "head-audit-ui": "31",
+    "person-audit-ui": "32",
+    "billing": "33",
+    "marker-billing": "34",
+    "db-billing": "35",
+    "billing-ui": "36",
+    "marker-billing-ui": "37",
+    "head-billing-ui": "38",
+    "person-billing-ui": "39",
+    "input": "40",
+    "marker-input": "41",
+    "db-input": "42",
+    "input-ui": "43",
+    "marker-input-ui": "44",
+    "head-input-ui": "45",
+    "person-input-ui": "46",
+    "document": "47",
+    "marker-document": "48",
+    "order": "49",
+    "marker-order": "50",
+    "db-order": "51",
+    "datahub-container": "52",
+    "autorisaziun-container": "53",
+    "pams-container": "54",
+    "chartera-container": "55",
+    "autorisaziun": "56",
+    "marker-autorisaziun": "57",
+    "pams": "58",
+    "marker-pams": "59",
+    "datahub": "60",
+    "output": "61",
+    "application-ui-api": "62",
+    "application-public-api": "63",
+    "register-ui-api": "64",
+    "register-public-api": "65",
+    "audit-ui-api": "66",
+    "billing-ui-api": "67",
+    "input-ui-api": "68",
+    "datahub-api": "69",
+    "output-api": "70",
+    "flag-application-ui": "71",
+    "flag-register-ui": "72",
+    "flag-order": "73",
+    "accepted": "74",
+    "marker-accepted": "75",
+    "ready": "76",
+    "marker-ready": "77",
+    "created": "78",
+    "marker-created": "79",
+    "required": "80",
+    "marker-required": "81",
+    "submitted": "82",
+    "marker-submitted": "83",
+    "deleted": "84",
+    "marker-deleted": "85",
+    "rejected": "86",
+    "marker-rejected": "87",
+    "approved": "88",
+    "registration-outdated": "89",
+    "marker-registration-outdated": "90",
+    "registration-updated": "91",
+    "marker-registration-updated": "92",
+    "registration-created": "93",
+    "marker-registration-created": "94",
+    "file-uploaded": "95",
+    "application-publish-hub": "96",
+    "input-hub": "97"
+  },
+  "links": [
+    {
+      "source": "application-ui",
+      "target": "application-ui-api",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "register-ui",
+      "target": "register-ui-api",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "audit-ui",
+      "target": "audit-ui-api",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "billing-ui",
+      "target": "billing-ui-api",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "input-ui",
+      "target": "input-ui-api",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-ui",
+      "target": "audit-ui",
+      "color": "#518ad6",
+      "label": "Audit by application ID"
+    },
+    {
+      "source": "application-ui",
+      "target": "billing-ui",
+      "color": "#518ad6",
+      "label": "Invoices by application ID"
+    },
+    {
+      "source": "application",
+      "target": "application-publish-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-publish-hub",
+      "target": "accepted",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-publish-hub",
+      "target": "ready",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-publish-hub",
+      "target": "created",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-publish-hub",
+      "target": "required",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-publish-hub",
+      "target": "submitted",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-publish-hub",
+      "target": "deleted",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-publish-hub",
+      "target": "rejected",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application-publish-hub",
+      "target": "approved",
+      "color": "#666666",
+      "label": ""
+    },
+    {
+      "source": "accepted",
+      "target": "input-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "ready",
+      "target": "input-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "created",
+      "target": "input-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "required",
+      "target": "input-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "submitted",
+      "target": "input-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "deleted",
+      "target": "input-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "rejected",
+      "target": "input-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "input-hub",
+      "target": "input",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "accepted",
+      "target": "audit",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "accepted",
+      "target": "billing",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "approved",
+      "target": "register",
+      "color": "#666666",
+      "label": ""
+    },
+    {
+      "source": "approved",
+      "target": "input-hub",
+      "color": "#666666",
+      "label": ""
+    },
+    {
+      "source": "register",
+      "target": "registration-outdated",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "register",
+      "target": "registration-updated",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "register",
+      "target": "registration-created",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "registration-created",
+      "target": "application",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "registration-updated",
+      "target": "application",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "registration-created",
+      "target": "input-hub",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "registration-updated",
+      "target": "input",
+      "color": "#518ad6",
+      "label": "Agreement renewal"
+    },
+    {
+      "source": "registration-outdated",
+      "target": "document",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "registration-updated",
+      "target": "document",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "registration-created",
+      "target": "document",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "registration-updated",
+      "target": "order",
+      "color": "#518ad6",
+      "label": ""
+    },
+    {
+      "source": "registration-created",
+      "target": "order",
+      "color": "#518ad6",
+      "label": ""
+    },
+    {
+      "source": "registration-updated",
+      "target": "autorisaziun",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "registration-created",
+      "target": "autorisaziun",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "register",
+      "target": "application-public-api",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "application",
+      "target": "register-public-api",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "document",
+      "target": "register-public-api",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "order",
+      "target": "register-public-api",
+      "color": "#518ad6",
+      "label": ""
+    },
+    {
+      "source": "application",
+      "target": "datahub-api",
+      "color": "#666666",
+      "label": ""
+    },
+    {
+      "source": "input",
+      "target": "file-uploaded",
+      "color": "#666666",
+      "label": ""
+    },
+    {
+      "source": "file-uploaded",
+      "target": "document",
+      "color": "#ff9c51",
+      "label": ""
+    },
+    {
+      "source": "document",
+      "target": "output-api",
+      "color": "#666666",
+      "label": "External contract files"
+    },
+    {
+      "source": "register-ui",
+      "target": "output",
+      "color": "#666666",
+      "label": "GP documents"
+    },
+    {
+      "source": "register-ui",
+      "target": "input-ui",
+      "color": "#666666",
+      "label": "EMK documents by registration ID"
+    }
+  ],
+  "no_n_to_n_concentrators": true,
+  "no_new_database_or_release_policy": true
+}

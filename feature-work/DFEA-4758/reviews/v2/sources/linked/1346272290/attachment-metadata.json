@@ -1,0 +1,577 @@
+{
+  "results": [
+    {
+      "id": "1346272283",
+      "type": "attachment",
+      "status": "current",
+      "title": "21-status_model_registration_application.drawio.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-05-07T15:58:20.148+02:00",
+        "message": "21-status_model_registration_application.drawio exported to image",
+        "number": 5,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1346272283/version/5"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1346272283"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "21-status_model_registration_application.drawio exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1346272283/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 113020,
+        "comment": "21-status_model_registration_application.drawio exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/1346272290/21-status_model_registration_application.drawio.png?version=5&modificationDate=1778162300148&api=v2",
+        "thumbnail": "/download/thumbnails/1346272290/21-status_model_registration_application.drawio.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram?preview=%2F1346272290%2F1346272283%2F21-status_model_registration_application.drawio.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1346272283"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1346272290",
+        "operations": "",
+        "children": "/rest/api/content/1346272283/child",
+        "restrictions": "/rest/api/content/1346272283/restriction/byOperation",
+        "history": "/rest/api/content/1346272283/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1346272283/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1346272283/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1346272284",
+      "type": "attachment",
+      "status": "current",
+      "title": "21-status_model_registration_application.drawio",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-05-07T15:58:20.110+02:00",
+        "message": "",
+        "number": 5,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1346272284/version/5"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1346272284"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1346272284/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 50384,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1346272290/21-status_model_registration_application.drawio?version=5&modificationDate=1778162300110&api=v2",
+        "webui": "/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram?preview=%2F1346272290%2F1346272284%2F21-status_model_registration_application.drawio",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1346272284"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1346272290",
+        "operations": "",
+        "children": "/rest/api/content/1346272284/child",
+        "restrictions": "/rest/api/content/1346272284/restriction/byOperation",
+        "history": "/rest/api/content/1346272284/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1346272284/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1346272284/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1346272285",
+      "type": "attachment",
+      "status": "current",
+      "title": "~21-status_model_registration_application.drawio.tmp",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-05-07T15:58:09.368+02:00",
+        "message": "draw.io Draft",
+        "number": 18,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1346272285/version/18"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1346272285"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io Draft",
+        "mediaType": "application/x-drawio-draft",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1346272285/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/x-drawio-draft",
+        "fileSize": 50384,
+        "comment": "draw.io Draft"
+      },
+      "_links": {
+        "download": "/download/attachments/1346272290/~21-status_model_registration_application.drawio.tmp?version=18&modificationDate=1778162289368&api=v2",
+        "webui": "/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram?preview=%2F1346272290%2F1346272285%2F~21-status_model_registration_application.drawio.tmp",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1346272285"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1346272290",
+        "operations": "",
+        "children": "/rest/api/content/1346272285/child",
+        "restrictions": "/rest/api/content/1346272285/restriction/byOperation",
+        "history": "/rest/api/content/1346272285/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1346272285/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1346272285/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1346272289",
+      "type": "attachment",
+      "status": "current",
+      "title": "status_model_registration_application",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-01-30T14:08:35.539+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1346272289/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1346272289"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/gliffy+json",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1346272289/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/gliffy+json",
+        "fileSize": 58651,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1346272290/status_model_registration_application?version=1&modificationDate=1769778515539&api=v2",
+        "webui": "/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram?preview=%2F1346272290%2F1346272289%2Fstatus_model_registration_application",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1346272289"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1346272290",
+        "operations": "",
+        "children": "/rest/api/content/1346272289/child",
+        "restrictions": "/rest/api/content/1346272289/restriction/byOperation",
+        "history": "/rest/api/content/1346272289/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1346272289/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1346272289/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1346272288",
+      "type": "attachment",
+      "status": "current",
+      "title": "status_model_registration_application.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-01-30T14:08:35.559+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1346272288/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1346272288"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1346272288/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 95175,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1346272290/status_model_registration_application.png?version=1&modificationDate=1769778515559&api=v2",
+        "thumbnail": "/download/thumbnails/1346272290/status_model_registration_application.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram?preview=%2F1346272290%2F1346272288%2Fstatus_model_registration_application.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1346272288"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1346272290",
+        "operations": "",
+        "children": "/rest/api/content/1346272288/child",
+        "restrictions": "/rest/api/content/1346272288/restriction/byOperation",
+        "history": "/rest/api/content/1346272288/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1346272288/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1346272288/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1346272287",
+      "type": "attachment",
+      "status": "current",
+      "title": "status_model_registration_application.drawio",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-01-30T14:08:35.571+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1346272287/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1346272287"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1346272287/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 45756,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1346272290/status_model_registration_application.drawio?version=1&modificationDate=1769778515571&api=v2",
+        "webui": "/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram?preview=%2F1346272290%2F1346272287%2Fstatus_model_registration_application.drawio",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1346272287"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1346272290",
+        "operations": "",
+        "children": "/rest/api/content/1346272287/child",
+        "restrictions": "/rest/api/content/1346272287/restriction/byOperation",
+        "history": "/rest/api/content/1346272287/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1346272287/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1346272287/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1346272286",
+      "type": "attachment",
+      "status": "current",
+      "title": "status_model_registration_application.drawio.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-01-30T14:08:35.593+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1346272286/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1346272286"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1346272286/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 95175,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1346272290/status_model_registration_application.drawio.png?version=1&modificationDate=1769778515593&api=v2",
+        "thumbnail": "/download/thumbnails/1346272290/status_model_registration_application.drawio.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram?preview=%2F1346272290%2F1346272286%2Fstatus_model_registration_application.drawio.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1346272286"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1346272290",
+        "operations": "",
+        "children": "/rest/api/content/1346272286/child",
+        "restrictions": "/rest/api/content/1346272286/restriction/byOperation",
+        "history": "/rest/api/content/1346272286/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1346272286/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1346272286/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 7,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/1346272290/child/attachment?expand=version",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

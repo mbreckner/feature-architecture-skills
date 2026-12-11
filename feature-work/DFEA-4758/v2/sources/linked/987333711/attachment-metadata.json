@@ -1,0 +1,516 @@
+{
+  "results": [
+    {
+      "id": "1151192652",
+      "type": "attachment",
+      "status": "current",
+      "title": "9-prezius-application-usecase-create-application.drawio.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-19T14:19:23.768+01:00",
+        "message": "9-prezius-application-usecase-create-application.drawio exported to image",
+        "number": 19,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1151192652/version/19"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1151192652"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "9-prezius-application-usecase-create-application.drawio exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1151192652/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 160826,
+        "comment": "9-prezius-application-usecase-create-application.drawio exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/987333711/9-prezius-application-usecase-create-application.drawio.png?version=19&modificationDate=1795094363768&api=v2",
+        "thumbnail": "/download/thumbnails/987333711/9-prezius-application-usecase-create-application.drawio.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/987333711/1+Create+Application?preview=%2F987333711%2F1151192652%2F9-prezius-application-usecase-create-application.drawio.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1151192652"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/987333711",
+        "operations": "",
+        "children": "/rest/api/content/1151192652/child",
+        "restrictions": "/rest/api/content/1151192652/restriction/byOperation",
+        "history": "/rest/api/content/1151192652/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1151192652/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1151192652/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1151192651",
+      "type": "attachment",
+      "status": "current",
+      "title": "9-prezius-application-usecase-create-application.drawio",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-19T14:19:23.705+01:00",
+        "message": "draw.io mass import",
+        "number": 19,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1151192651/version/19"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1151192651"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io mass import",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1151192651/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 28065,
+        "comment": "draw.io mass import"
+      },
+      "_links": {
+        "download": "/download/attachments/987333711/9-prezius-application-usecase-create-application.drawio?version=19&modificationDate=1795094363705&api=v2",
+        "webui": "/spaces/VSESYS1/pages/987333711/1+Create+Application?preview=%2F987333711%2F1151192651%2F9-prezius-application-usecase-create-application.drawio",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1151192651"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/987333711",
+        "operations": "",
+        "children": "/rest/api/content/1151192651/child",
+        "restrictions": "/rest/api/content/1151192651/restriction/byOperation",
+        "history": "/rest/api/content/1151192651/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1151192651/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1151192651/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1150615141",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-application-usecase-create-application.drawio.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "gliffy_migration",
+          "userKey": "8a3be0b197b25a1a0198454438ec0116",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Unbekannter Benutzer (gliffy_migration)",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b197b25a1a0198454438ec0116"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2025-09-13T14:07:39.628+02:00",
+        "message": "draw.io mass import",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1150615141/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1150615141"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io mass import",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1150615141/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 50512,
+        "comment": "draw.io mass import"
+      },
+      "_links": {
+        "download": "/download/attachments/987333711/prezius-application-usecase-create-application.drawio.png?version=1&modificationDate=1757765259628&api=v2",
+        "thumbnail": "/download/thumbnails/987333711/prezius-application-usecase-create-application.drawio.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/987333711/1+Create+Application?preview=%2F987333711%2F1150615141%2Fprezius-application-usecase-create-application.drawio.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1150615141"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/987333711",
+        "operations": "",
+        "children": "/rest/api/content/1150615141/child",
+        "restrictions": "/rest/api/content/1150615141/restriction/byOperation",
+        "history": "/rest/api/content/1150615141/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1150615141/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1150615141/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1150615140",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-application-usecase-create-application.drawio",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "gliffy_migration",
+          "userKey": "8a3be0b197b25a1a0198454438ec0116",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Unbekannter Benutzer (gliffy_migration)",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b197b25a1a0198454438ec0116"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2025-09-13T14:07:39.607+02:00",
+        "message": "draw.io mass import",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1150615140/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1150615140"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io mass import",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1150615140/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 13090,
+        "comment": "draw.io mass import"
+      },
+      "_links": {
+        "download": "/download/attachments/987333711/prezius-application-usecase-create-application.drawio?version=1&modificationDate=1757765259607&api=v2",
+        "webui": "/spaces/VSESYS1/pages/987333711/1+Create+Application?preview=%2F987333711%2F1150615140%2Fprezius-application-usecase-create-application.drawio",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1150615140"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/987333711",
+        "operations": "",
+        "children": "/rest/api/content/1150615140/child",
+        "restrictions": "/rest/api/content/1150615140/restriction/byOperation",
+        "history": "/rest/api/content/1150615140/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1150615140/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1150615140/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "987333798",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-application-usecase-create-application.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2025-07-23T15:20:53.937+02:00",
+        "message": "GLIFFY ABBILDUNG",
+        "number": 9,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/987333798/version/9"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/987333798"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "GLIFFY ABBILDUNG",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/987333798/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 50512,
+        "comment": "GLIFFY ABBILDUNG"
+      },
+      "_links": {
+        "download": "/download/attachments/987333711/prezius-application-usecase-create-application.png?version=9&modificationDate=1753276853937&api=v2",
+        "thumbnail": "/download/thumbnails/987333711/prezius-application-usecase-create-application.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/987333711/1+Create+Application?preview=%2F987333711%2F987333798%2Fprezius-application-usecase-create-application.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/987333798"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/987333711",
+        "operations": "",
+        "children": "/rest/api/content/987333798/child",
+        "restrictions": "/rest/api/content/987333798/restriction/byOperation",
+        "history": "/rest/api/content/987333798/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/987333798/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/987333798/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "987333797",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-application-usecase-create-application",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2025-07-23T15:20:53.903+02:00",
+        "message": "GLIFFY DIAGRAMM",
+        "number": 9,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/987333797/version/9"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/987333797"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "GLIFFY DIAGRAMM",
+        "mediaType": "application/gliffy+json",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "convertedtodrawio",
+              "id": "1150320641",
+              "label": "convertedtodrawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/987333797/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/gliffy+json",
+        "fileSize": 22512,
+        "comment": "GLIFFY DIAGRAMM"
+      },
+      "_links": {
+        "download": "/download/attachments/987333711/prezius-application-usecase-create-application?version=9&modificationDate=1753276853903&api=v2",
+        "webui": "/spaces/VSESYS1/pages/987333711/1+Create+Application?preview=%2F987333711%2F987333797%2Fprezius-application-usecase-create-application",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/987333797"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/987333711",
+        "operations": "",
+        "children": "/rest/api/content/987333797/child",
+        "restrictions": "/rest/api/content/987333797/restriction/byOperation",
+        "history": "/rest/api/content/987333797/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/987333797/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/987333797/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 6,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/987333711/child/attachment?expand=version",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

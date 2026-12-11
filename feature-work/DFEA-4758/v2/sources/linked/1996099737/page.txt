@@ -1,0 +1,7 @@
+This usecase will lock all documents by given correlationId. Additionally we can provide documentTypes that have to be editable.
+Those documents will be added (if they do not exist yet for given correlationId) or unlocked
+Input
+| Field | Type | Mandatory
+| correlationId | String | yes
+| editableDocumentTypes | List<DocumentType> | no
+trueprezius-input-usecase-lock-documentsfalseautotoptrue7925428

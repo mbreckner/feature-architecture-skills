@@ -1,0 +1,298 @@
+INLINE
+prezius-architecturerefs/heads/masterBAZGPREZIUSmicroservices/prezius-register-scs/model.pumlplainbf729493-64fb-3a42-a84b-475313c44675
+Ongoing changes
+| Class | What is the change | Feature
+| Registration |
+BlueNEW New field controlOffice
+| DFEA-4758 - Gesuche für Vereinbarungen
+| Registration |
+BlueNEW New field pdfDocumentId.lastGeneratedAt
+| DFEA-3318 - Begleitdokumente Registrierung
+Domain Model
+Registrations
+Registration
+| Column | Type | Column from Legacy ERM | Note | When introduced?
+| PK: id | UUID | - | newly generated technical uuid |
+| businessId | String | - | newly generated businessId by new rules for Autorisaziun |
+| shabSequenceNumber | long | ZEICHEN.SEQNR
+BEWILLIGUNG.SEQNR |
+|
+| businessPartnerId | String | - | link to matched BusinessPartner |
+| legacyOwnerId | UUID | - |
+FK: LegacyOwner
+link by LegacyOwner.intermediary=false and:
+(LegacyOwner.legacySequenceNumber=ZEICHEN.INH_SEQNR
+OR
+LegacyOwner.legacySequenceNumber=BEWILLIGUNG.INH_SEQNR)
+|
+| pdfDocumentId.en | UUID |
+-
+| id of the exported EN PDF (Chartera Output) |
+| pdfDocumentId.de | UUID |
+-
+| id of the exported DE PDF (Chartera Output) |
+| pdfDocumentId.fr | UUID |
+-
+| id of the exported FR PDF (Chartera Output) |
+| pdfDocumentId.it | UUID |
+-
+| id of the exported IT PDF (Chartera Output) |
+| pdfDocumentId.lastGeneratedAt | LocalDateTime |
+| when was the pdfDocument generated the last time | DFEA-3875
+| appliedOn | LocalDate |
+ZEICHEN.EINGANG
+BEWILLIGUNG.EINGANG
+| In application-service this is the moment, when the application changes status to SUBMITTED
+(Application.submittedAt) |
+| registeredOn | LocalDate |
+ZEICHEN.EINTRAG
+BEWILLIGUNG.EINTRAG
+|
+|
+| validFrom | LocalDate |
+ZEICHEN.GUELTAB
+BEWILLIGUNG.GUELTAB
+|
+|
+| lastRenewalOn | LocalDate |
+ZEICHEN.ERNEUDAT
+BEWILLIGUNG.ERNEUDAT
+|
+|
+| expiresOn | LocalDate |
+ZEICHEN.VERFALL
+BEWILLIGUNG.VERFALL
+|
+|
+| deletedOn | LocalDate |
+ZEICHEN.GELOESCHT
+BEWILLIGUNG.GELOESCHT
+|
+|
+| remark | String |
+ZEICHEN.BEMERKUNG
+BEWILLIGUNG.BEMERKUNG
+|
+|
+| createdAt | LocalDateTime | ZEICHEN.DC
+BEWILLIGUNG.DC |
+|
+| modifiedAt | LocalDateTime | ZEICHEN.DM
+BEWILLIGUNG.DM |
+|
+| expirationWarningSentAt | LocalDateTime |
+|
+Timestamp of when the warning notification of upcoming expiration was sent.
+Currently it's 90 days before expiration but this can change.
+Notification may only be sent once.
+|
+DFEA-3311
+| expirationNoticeSentAt | LocalDateTime |
+|
+Timestamp of when the notification was sent that informs the user that the registration has already been expired.
+Notification may only be sent once.
+|
+DFEA-3311
+| nextSurveillanceDueOn | LocalDate |
+|
+BlueNEW in DFEA-4557
+Sets the date, when the next market surveillance of the registration is due.
+If null → no surveillance needed
+|
+DFEA-4557
+| licenceRegistrationId | UUID |
+|
+BlueNEW in DFEA-4503
+FK → LicenceRegistration.id
+|
+DFEA-4503
+| controlOffice | ControlOffice |
+|
+Was introduced later, existing applications got the default ControlOffice.BAZG
+|
+DFEA-4758
+MarkRegistration
+| Column | Type | Column from Legacy ERM | Note
+| markType |
+| ZEICHEN.TYP |
+1 and KM=0 → RESPONSIBILITY_MARK
+2 → INDIVIDUAL_MELTERS_MARK
+3 → ASSAYERS_MARK
+4 → MELTERS_MARK
+1 and KM=1 → COLLECTIVE_RESPONSIBILITY_MARK
+| charactersCombination | String | ZEICHEN.BUKOMBI | Characters in the picture of the mark, used for searching
+| numbersCombination | String | ZEICHEN.ZAHKOMBI | Numbers in the picture of the mark, used for searching
+| elevated | boolean | ZEICHEN.ERHABEN | N = true
+J = false
+| markImageSourceRegistrationId | UUID |
+| If not null it means the user did not upload a new image but reused the image of the given registration
+LicenceRegistration
+| Column | Type | Column from Legacy ERM | Note
+| licenceType | | BEWILLIGUNG.TYP | 1 = ignore, will not be synchronized
+2 = ASSAYER_LICENCE = Berufsausübungsbewilligung als Handelsprüfer
+3 = MELTERS_LICENCE = Schmelzbewilligung
+Owners
+OnboardedBusinessPartner
+| Column | Type | Description
+| id | String |
+| name | String |
+| addressStreet | String |
+| addressNumber | String |
+| addressZipCode | String |
+|
+addressCity
+| String |
+| addressCountry | String |
+| phoneNumber | String |
+| email | String |
+| correspondenceLanguage | String |
+| uid | String |
+Not UUID
+Swiss UID (Unternehmens-Identifikationsnummer) in the format CHE-XXX.XXX.XXX,
+uniquely identifying this business partner in Switzerland, see here
+| uidValidUntil | LocalDate | Date until which the business partner is registered as an active company in the Swiss commercial register (Handelsregister)
+LegacyOwner
+| Column | Type | Column from Legacy ERM
+| PK: id | UUID | -
+| legacySequenceNumber | long | INHABER.SEQNR
+| matchedBusinessPartnerId | String | -
+| name | String | INHABER.NAME
+| addressStreet1 | String | INHABER.ADRESS1
+| addressStreet2 | String | INHABER.ADRESS2
+| addressStreet3 | String | INHABER.ADRESS3
+| addressZipCode |
+| INHABER.PLZ_PLZ
+| addressCity | String | INHABER.PLZ_ORT
+| addressCountry | String | INHABER.LAND
+| phoneNumber1 | String | INHABER.TELEFON1
+| phoneNumber2 | String | INHABER.TELEFON2
+| phoneNumberInternational | String | INHABER.INTTEL
+| email | String | INHABER.E_MAIL
+| correspondenceLanguage | String | INHABER.SPC
+| contactPerson | String | INHABER.KONPERSON
+| businessType | String | INHABER.GESCHART
+| remark | String | INHABER.BEMERKUNG
+| createdAt | LocalDate | INHABER.DC
+| modifiedAt | LocalDate | INHABER.DM
+| Methods |
+|
+| isMatched() | boolean | if matchedBusinessPartnerId is not null
+Mark Attributes
+MarkFrame
+| Column | Type | Column from Legacy ERM | Note
+| PK: id | long | RAHMEN.SEQNR |
+| description_de | String | RAHMEN.BESCHREIB_D |
+| description_en | String | RAHMEN.BESCHREIB_E |
+| description_fr | String | RAHMEN.BESCHREIB_F |
+| description_it | String | RAHMEN.BESCHREIB_I |
+| remark | String | RAHMEN.BEMERKUNG |
+| createdAt | LocalDateTime | RAHMEN.DC |
+| modifiedAt | LocalDateTime | RAHMEN.DM |
+MarkDescriptor
+| Column | Type | Column from Legacy ERM | Note
+| PK: id | long | MERKMAL.SEQNR |
+| description_de | String | MERKMAL.BEZEICH_D |
+| description_en | String | MERKMAL.BEZEICH_E |
+| description_fr | String | MERKMAL.BEZEICH_F |
+| description_it | String | MERKMAL.BEZEICH_I |
+| remark | String | RAHMEN.BEMERKUNG |
+| createdAt | LocalDateTime | RAHMEN.DC |
+| modifiedAt | LocalDateTime | RAHMEN.DM |
+MarkRegistrationToFrame
+| Column | Type | Column from Legacy ERM | Note
+| PK: registrationId | UUID | - | FK to MarkRegistration.id
+| PK: frameId | long |
+| FK to MarkFrame.id
+| createdAt | LocalDate | ZU_RAHMEN.DC |
+| modifiedAt | LocalData | ZU_RAHMEN.DM |
+MarkRegistrationToDescriptor
+| Column | Type | Column from Legacy ERM | Note
+| PK: registrationId | UUID | - | FK to MarkRegistration.id
+| PK: descriptorId | long |
+| FK to MarkDescriptor.id
+| createdAt | LocalDate | ZU_MERKMAL.DC |
+| modifiedAt | LocalData | ZU_MERKMAL.DM |
+Registration info
+RegistrationChangeLog
+| Column | Type | Column from Legacy ERM | Note | When introduced?
+| PK id | UUID | - |
+|
+| legacyShabSeqNo | long | SHAB.SEQNR
+| Can be deleted when connection to old Oracle DB is removed |
+| type | RegistrationChangeType | SHAB.PUBLART
+|
+1 = REGISTRATION
+2 = RENEWAL
+3 = DELETION
+5 = TRANSFER_OF_MARK
+|
+| trigger | RegistrationChangeTrigger | - |
+APPLICATION
+EXPIRATION
+LEGACY_DATA_SYNCHRONIZATION
+EMPLOYEE_ACTION
+BP_UID_EXPIRATION
+|
+DFEA-3311
+| applicationId | UUID | - |
+if reason=APPLICATION, the applicationId will be linked here
+|
+DFEA-3311
+| registrationId | UUID |
+|
+FK to Registration
+|
+| changedOn | LocalDate | SHAB.SHAB_DAT
+INHABER_JN.JN_DATETIME |
+Date when the event was published on SHAB
+|
+| oldLegacyOwnerId | UUID |
+|
+FK: LegacyOwner
+LegacyOwner.legacySequenceNumber=SHAB.INH_SEQNR
+OR
+LegacyOwner.legacySequenceNumber=INHABER_JN.INH_SEQNR)
+|
+| oldBusinessPartnerName | String |
+|
+|
+| oldBusinessPartnerId | String |
+|
+FK to BusinessPartner
+|
+RegistrationComment
+| Column | Type
+| id | UUID
+| registration | Registration
+| comment | String
+| createdBy |
+UserAuditMetadata {
+String fullName;
+String preferredUserName;
+}
+| createdAt | LocalDateTime
+Enums
+| Enum Class | Values | Note
+| MarkType |
+RESPONSIBILITY_MARK
+INDIVIDUAL_MELTERS_MARK
+ASSAYERS_MARK
+MELTERS_MARK
+COLLECTIVE_RESPONSIBILITY_MARK
+| 1
+2
+3
+4
+5
+| LicenceType | ASSAYER_LICENCE
+MELTERS_LICENCE | 2
+3
+| RegistrationChangeType | REGISTRATION
+RENEWAL
+DELETION
+ADDRESS_CHANGE
+TRANSFER_OF_MARK | 1
+2
+3
+4
+5

@@ -1,0 +1,120 @@
+{
+  "results": [
+    {
+      "id": "1151178519",
+      "type": "attachment",
+      "status": "current",
+      "title": "7-prezius-order-usecase-activity-markassent.drawio.png",
+      "position": -1,
+      "metadata": {
+        "comment": "7-prezius-order-usecase-activity-markassent.drawio exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1151178519/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 118109,
+        "comment": "7-prezius-order-usecase-activity-markassent.drawio exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/824685331/7-prezius-order-usecase-activity-markassent.drawio.png?version=12&modificationDate=1793607661785&api=v2",
+        "thumbnail": "/download/thumbnails/824685331/7-prezius-order-usecase-activity-markassent.drawio.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/824685331/Create+context+and+documents?preview=%2F824685331%2F1151178519%2F7-prezius-order-usecase-activity-markassent.drawio.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1151178519"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/824685331",
+        "operations": "",
+        "children": "/rest/api/content/1151178519/child",
+        "restrictions": "/rest/api/content/1151178519/restriction/byOperation",
+        "history": "/rest/api/content/1151178519/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1151178519/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1151178519/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1151178518",
+      "type": "attachment",
+      "status": "current",
+      "title": "7-prezius-order-usecase-activity-markassent.drawio",
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io mass import",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1151178518/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 28946,
+        "comment": "draw.io mass import"
+      },
+      "_links": {
+        "download": "/download/attachments/824685331/7-prezius-order-usecase-activity-markassent.drawio?version=12&modificationDate=1793607661738&api=v2",
+        "webui": "/spaces/VSESYS1/pages/824685331/Create+context+and+documents?preview=%2F824685331%2F1151178518%2F7-prezius-order-usecase-activity-markassent.drawio",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1151178518"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/824685331",
+        "operations": "",
+        "children": "/rest/api/content/1151178518/child",
+        "restrictions": "/rest/api/content/1151178518/restriction/byOperation",
+        "history": "/rest/api/content/1151178518/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/1151178518/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1151178518/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 8,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/824685331/child/attachment",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_sha256": "ac7496a085654c256b8e66addb98119d2e815d263ffbd730b38ccf1af0dd10a7",
+  "changed_events": 10,
+  "unchanged_context_events": 2,
+  "event_consumer_checks": [
+    {
+      "event": "PreziusApplicationCreatedEvent",
+      "consumers": [
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusApplicationSubmittedEvent",
+      "consumers": [
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusApplicationAcceptedEvent",
+      "consumers": [
+        "5",
+        "7a",
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusApplicationDeletedEvent",
+      "consumers": [
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusApplicationDocumentsRejectedEvent",
+      "consumers": [
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusApplicationReadyForApprovalEvent",
+      "consumers": [
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusDraftApplicationRequiredDocumentsChangedEvent",
+      "consumers": [
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusRegistrationCreatedEvent",
+      "consumers": [
+        "10",
+        "11",
+        "12",
+        "2",
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusRegistrationUpdatedEvent",
+      "consumers": [
+        "10",
+        "11",
+        "12",
+        "2",
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusRegistrationDocumentOutdatedEvent",
+      "consumers": [
+        "10"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusApplicationApprovedEvent",
+      "consumers": [
+        "4a",
+        "8"
+      ],
+      "status": "passed"
+    },
+    {
+      "event": "PreziusFileUploadedEvent",
+      "consumers": [
+        "10"
+      ],
+      "status": "passed"
+    }
+  ],
+  "no_n_to_n_concentrators": true,
+  "persistent_backend_glyphs": 6,
+  "document_backend_has_no_database_glyph": true,
+  "stable_distinct_marker_count": 16
+}

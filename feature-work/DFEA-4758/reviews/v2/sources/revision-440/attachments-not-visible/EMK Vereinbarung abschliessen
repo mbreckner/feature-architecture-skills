@@ -1,0 +1,219 @@
+<mxfile host="confluence.bit.admin.ch">
+  <diagram id="DhRC1-KerWPW4IJq2MHz" name="Seite-1">
+    <mxGraphModel dx="3410" dy="3248" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="IIS494Bhen_ayfVFYhHb-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;dashed=1;dashPattern=8 8;" value="Kontext Audit" vertex="1">
+          <mxGeometry height="560" width="1330" x="600" y="-235" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;dashed=1;dashPattern=8 8;" value="Kontext Gesuch" vertex="1">
+          <mxGeometry height="550" width="450" x="-100" y="-230" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-29" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="IIS494Bhen_ayfVFYhHb-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="GP" vertex="1">
+          <mxGeometry height="60" width="30" x="-178" y="-130" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-20" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-10" y="60" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;" value="Gesuch für Vereinbarung einreichen" vertex="1">
+          <mxGeometry height="60" width="120" x="-70" y="-130" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-4" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;align=left;" value="EMK&lt;div&gt;- Zentralamt&lt;/div&gt;&lt;div&gt;- Kantonalamt&lt;/div&gt;&lt;div&gt;- Kontrollamt&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="30" x="-177" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-19" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-28" connectable="0" parent="IIS494Bhen_ayfVFYhHb-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Gesuch&amp;nbsp;&lt;div&gt;akzeptieren&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.106" y="4" as="geometry">
+            <mxPoint x="-4" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Gesuch prüfen und akzeptieren" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-11" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Prezius" vertex="1">
+          <mxGeometry height="60" width="30" x="-177" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-41" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-35">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="260" />
+              <mxPoint x="570" y="55" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Audit anlegen" vertex="1">
+          <mxGeometry height="60" width="120" x="420" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-24" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-21">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1363" y="-125" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-26" connectable="0" parent="IIS494Bhen_ayfVFYhHb-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="zur Prüfung&amp;nbsp;&lt;div&gt;einreichen&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.5163" y="-4" as="geometry">
+            <mxPoint x="3" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Nachweise für Audit zur Verfügung stellen" vertex="1">
+          <mxGeometry height="60" width="120" x="1181" y="-155" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;" value="Nachweise für Vereinbarung zur Verfügung stellen?" vertex="1">
+          <mxGeometry height="60" width="120" x="70" y="-130" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-33" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="IIS494Bhen_ayfVFYhHb-32" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Nachweise prüfen" vertex="1">
+          <mxGeometry height="60" width="120" x="1333" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-23" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1411" y="-175" />
+              <mxPoint x="1242" y="-175" />
+            </Array>
+            <mxPoint x="1242" y="-155" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-25" connectable="0" parent="IIS494Bhen_ayfVFYhHb-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Nachweise&amp;nbsp;&lt;div&gt;anfordern&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.5413" as="geometry">
+            <mxPoint x="9" y="35" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-31" parent="1" style="shape=callout;whiteSpace=wrap;html=1;perimeter=calloutPerimeter;" value="ich möchte eine neue Vereinbarung abschliessen" vertex="1">
+          <mxGeometry height="80" width="120" x="-250" y="-210" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-52" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-51">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1750" y="15" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-54" connectable="0" parent="IIS494Bhen_ayfVFYhHb-52" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Nachweise&amp;nbsp;&lt;div&gt;anfordern&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.4327" y="-4" as="geometry">
+            <mxPoint x="-14" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-59" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-58">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-60" connectable="0" parent="IIS494Bhen_ayfVFYhHb-59" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Audit&amp;nbsp;&lt;div&gt;abschliessen&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.3391" y="-5" as="geometry">
+            <mxPoint x="-16" y="-36" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Audit durchführen" vertex="1">
+          <mxGeometry height="60" width="120" x="1532" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-37" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-39" connectable="0" parent="IIS494Bhen_ayfVFYhHb-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Termin anfragen" vertex="1">
+          <mxGeometry relative="1" x="-0.7407" y="-5" as="geometry">
+            <mxPoint x="15" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-43" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-42">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="75" />
+              <mxPoint x="900" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-44" connectable="0" parent="IIS494Bhen_ayfVFYhHb-43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Termin bestätigen" vertex="1">
+          <mxGeometry relative="1" x="-0.8128" y="2" as="geometry">
+            <mxPoint x="14" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Termin planen" vertex="1">
+          <mxGeometry height="60" width="120" x="660" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-38" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="IIS494Bhen_ayfVFYhHb-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-40" connectable="0" parent="IIS494Bhen_ayfVFYhHb-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Terminvorschläge&amp;nbsp;&lt;div&gt;senden&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.5907" y="2" as="geometry">
+            <mxPoint x="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-48" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-42">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="-125" />
+              <mxPoint x="990" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Termin mit EMK vereinbaren" vertex="1">
+          <mxGeometry height="60" width="120" x="840" y="-155" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-50" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-42" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="GP benachrichtigen" vertex="1">
+          <mxGeometry height="60" width="120" x="1020" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-49" connectable="0" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Termin bestätigen" vertex="1">
+          <mxGeometry x="1000" y="-85" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-53" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-51" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="IIS494Bhen_ayfVFYhHb-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-55" connectable="0" parent="IIS494Bhen_ayfVFYhHb-53" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Nachweise&amp;nbsp;&lt;div&gt;nachreichen&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3349" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-51" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Nachweise für Audit zur Verfügung stellen" vertex="1">
+          <mxGeometry height="60" width="120" x="1690" y="-165" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-68" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="IIS494Bhen_ayfVFYhHb-61">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-58" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="GP benachrichtigen (Audit abschliessen)" vertex="1">
+          <mxGeometry height="60" width="120" x="1788" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;dashed=1;dashPattern=8 8;" value="Kontext Gesuch" vertex="1">
+          <mxGeometry height="560" width="560" x="1940" y="-235" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-64" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="IIS494Bhen_ayfVFYhHb-63" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-69" connectable="0" parent="IIS494Bhen_ayfVFYhHb-64" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Zahlung&amp;nbsp;&lt;div&gt;eingegangen&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0679" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-61" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Zahlungseingang&lt;div&gt;prüfen&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="1970" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-66" edge="1" parent="1" source="IIS494Bhen_ayfVFYhHb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="IIS494Bhen_ayfVFYhHb-65" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-63" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="Gesuch in APPROVED schalten" vertex="1">
+          <mxGeometry height="60" width="120" x="2190" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-65" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="GP benachrichtigen" vertex="1">
+          <mxGeometry height="60" width="120" x="2370" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="IIS494Bhen_ayfVFYhHb-67" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=18;" value="Vereinbarung abschliessen" vertex="1">
+          <mxGeometry height="60" width="450" x="-100" y="-295" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

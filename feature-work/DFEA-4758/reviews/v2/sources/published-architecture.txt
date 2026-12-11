@@ -1,0 +1,707 @@
+truedfea-4758-architecturefalseautotoptrue188116122
+Extend existing services; no new microservices. The diagram follows DFEA-3319: dashed SCS boundaries contain separate backend and UI components, with only the main integrations shown. Backend and UI changes are separated below. New use cases are not specified here and need to be defined during detailed preparation. FF? refers to the new user-facing functionality, not background processing.
+Architecture references: DaziT Architecture DoR and Prezius Kafka messaging.
+# | Component | FF? | Description |
+1 | prezius-common
+Domain |
+|
+Create new version v4.13.0
+A) Adapt AgreementType
+see here
+add value AGREEMENT_MATERIAL_PREINSPECTION with code AH
+all three values should use the same code AH (AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION)
+B) Add new value in DocumentType
+APPLICATION_CONTRACT("application-contract", "MBGDB", "MBGDB", List.of(REGISTRATION_APPLICATION), true, false, 3), // finaler Vertrag
+|
+2 | prezius-application-service | no |
+A) Extend domain model
+Add non-nullable field controlOffice to Application (for flyway migration, existing applications shall get the value BAZG as default)
+Add non-nullable field controlOffice to RegistrationReference (for flyway migration, existing registrationReferences shall get the value BAZG as default)
+Import newest version of prezius-common (see #1) to get the new AgreementType.AGREEMENT_MATERIAL_PREINSPECTION
+Add DocumentGate.FINAL_APPROVAL
+Add new TransitionGuard for READY_FOR_APPROVAL → APPROVED
+see here
+All documents for Gate FINAL_APPROVAL need to be uploaded (if no documents exist then it is also fulfilled, same as for Gates APPROVAL and SUBMISSION)
+Existing guard "AuditStatus is not PENDING" will stay
+B) Extend CreateApplicationUseCase
+see documentation here
+Add input controlOffice for NEW_REGISTRATION/RENEWAL and DELETION and save it in the newly created Application
+also add controlOffice to the request body of POST /ui-api/application for applicationType NEW_REGISTRATION
+controlOffice is optional, default is BAZG
+for mark and licence application we do not set controlOffice and use the default
+for agreements, a controlOffice has to be set (all controlOffice values can be set except BAZG and ZEMK)
+Start conditions for agreement applications
+Apply the following rule to AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION
+A BP my have at most one active registration per agreement type. A new-registration application cannot be started if an active registration of the selected type already exists. Agreements of different types may coexist (Similar to licences)
+Same start options apply to DetermineApplicationStartOptionsUseCase, it uses the same StartOptionRuleEngine.
+Add a new value AGREEMENT_MATERIAL_PREINSPECTION to domain enum ApplicationStartOption and also to the enum in the endpoint GET /ui-api/application-start-options
+Add logic, that an application cannot be started if an application for the same type already exists
+NEW_REGISTRATON
+applies to all registrationDetailTypes, that can only be registered once. Now an application also cannot be started when an application for this registrationDetailType already exists
+MELTERS_LICENCE
+INDIVIDUAL_MELTERS_LICENCE
+ASSAYERS_LICENCE
+PURCHASE_LICENCE
+PURCHASE_REGISTRATION
+ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING
+AGREEMENT_TYPE_ONE
+AGREEMENT_TYPE_TWO
+AGREEMENT_MATERIAL_PREINSPECTION
+See definition in config "Start conditions based on type and set requiredRegistrationId"
+Create new ApplicationStartBlockReason.ALREADY_APPLIED for those cases here
+RENEWAL/DELETION
+only one RENEWAL and DELETION application can exist per subjectRegistrationId
+Example: if a user wants to create a new RENEWAL application for subjectRegistrationId=XY, but a RENEWAL or DELETION application already exists for this subjectRegistrationId, then an exception should be thrown
+see change in diagram here
+Configure applicationFlowType
+so far all RENEWALs used applicationFlowType SHORT, here it changes for the all agreement types
+AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION use applicationFlowType FULL for NEW_REGISTRATION and RENEWAL
+Configure audit settings for agreement types
+For AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION we need to set AuditStatus to PENDING (see Audit Settings)
+Configure required documents
+Same logic applies for all three agreement types
+Required document types for SUBMISSION
+APPLICATION_FORM
+PROOFS_APPLICATION_FORM
+Required document types for APPROVAL
+none
+Required document types for FINAL_APPROVAL (new gate, see #2A)
+APPLICATION_CONTRACT
+C) Add tenant based authorisation
+if the user role contains a tenant (BAZG or NE), only applications with controlOffices from those tenants can be accessed. If a role has no tenant, applications with any tenant can be accessed. Logic is similar to the one in prezius-order-scs
+Examples
+prezius_%NE_@agreement-application can only access agreement applications with controlOffice of tenant NE
+prezius_%BAZG_@agreement-application can only access agreement applications with controlOffice of tenant BAZG
+prezius_@agreement-application can access agreement applications of any controlOffice
+Tenant authorization has to be added to the following use cases / endpoints. The use case input has to be extended by new field "List<Tenant> allowedTenants"
+GetApplicationForUserQuery - GET /ui-api/applications/{applicationId}
+SearchApplicationsUseCase - GET /ui-api/applications - only return applications with allowed tenant
+AcceptApplicationUseCase - POST /ui-api/applications/{applicationId}/transitions/accept
+ApproveApplicationUseCase - POST /ui-api/applications/{applicationId}/transitions/approve
+CancelApplicationUseCase - POST /ui-api/applications/{applicationId}/transitions/cancel
+RequestCustomerRevisionUseCase - POST /ui-api/applications/{applicationId}/transitions/request-revision
+D) Extract CompleteCustomerActionsService and reuse it in AcceptApplicationUseCase
+In CompleteCustomerActionsUseCase, extract the following logic into a new CompleteCustomerActionsService with actor type as input (see greenbox in diagram)
+Logic of CompleteCustomerActionsService
+Call ApplicationStatusTransitionService to change status to AWATING_PAYMENT
+Try to call ApplicationStatusTransitionService to change status directly to READY_FOR_APPROVAL
+only works if application is paid
+if it worked, publish PreziusApplicationReadyForApprovalEvent
+Call CompleteCustomerActionsService with actorType=BUSINESS_PARTNER
+In AcceptApplicationUseCase, call new CompleteCustomerActionsService with actorType=SYSTEM if no required documents in gate APPROVAL are needed
+allow transition AWAITING_CUSTOMER_ACTION → AWAITING_PAYMENT in workflow FULL also for actorType=SYSTEM (so far only allowed for BUSINESS_PARTNER)
+E) Publish new version of PreziusApplicationReadyForApprovalEvent with editableDocumentTypes
+publish new version 1.1.0 of PreziusApplicationReadyForApprovalEvent (see #13B)
+in builder set editableDocumentTypes be retrieving all required documents of gate FINAL_APPROVAL)
+for agreement types this should be currently APPLICATION_CONTRACT, for marks and licences it should be empty
+used in the following use cases, but no change necessary because the change will be done in the builder
+CompleteCustomerActionsUseCase
+MarkApplicationsAsPaidUseCase
+SubmitForApprovalUseCase
+F) Extend endpoints
+GET /ui-api/applications
+Add three new types to registrationDetailType in the response (AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION)
+Add controlOffice to response (using enum defined in #2B)
+Add controlOffice as filter (multi-select)
+GET /public-api/applications/{applicationId}
+Add field controlOffice to response
+Extend RegistrationDetailType enum by value AGREEMENT_MATERIAL_PREINSPECTION
+G) Consume new kafka event versions
+See new events in #13
+Since compatibilityMode=BACKWARD, we need to update the consumer first
+PreziusRegistrationCreatedEvent 1.5.0
+PreziusRegistrationUpdatedEvent 1.3.0
+H) Save and return customsOffice in RegistrationReference
+Extend SynchronizeSingleRegistrationReferenceUseCase
+get controlOffice from endpoint GET /public-api/registrations/{registrationId} (extended in #4E)
+persist in RegistrationReference (on update and create)
+Extend GET /ui-api/registration-references/{registrationId}
+add field ControlOffice controlOffice to response
+add field boolean hasOpenApplication to response
+it is true when an application exists with:
+the same subjectRegistrationId
+a non-terminal status (not APPROVED or CANCELED)
+|
+3 |
+prezius-application-ui
+Open:
+E)
+| yes
+(only C,D) |
+Application detail view
+A) Add Infobanner translations
+Add translations for types AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION for all status
+see texts for GP View in AK2.8
+see texts for EMK View in AK3.2
+B) Add Progress table translations
+Add translations for types AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION for all steps
+see texts for GP View in AK2.9
+see texts for EMK View in AK3.5
+C) Add info to the application detail view
+Hide all new info behind FF
+Add deeplink to the auditCase detail view in the "Application Details Section"
+show only if
+auditStatus is not NOT_NEEDED
+applicationStatus phase is 3 or higher
+see phases here
+includes AWAITING_CUSTOMER_ACTION, AWAITING_PAYMENT, READY_FOR_APPROVAL, FINAL_REWORK_REQUESTED, APPROVED
+deeplink defined in #5A
+see UI mockup in AK1.5
+Add controlOffice in "Application Details Section"
+see AK2.5
+Application main view
+D) Add control office to main view table
+Only in EMK View (tabs "Inbox", "At Businesspartner" and "All applications")
+Add controlOffice as filter
+hide behind FF
+see AK3.1
+Add controlOffice as column
+hide behind FF
+see AK3.1
+Start option view
+E) Add texts for agreement tiles
+For agreement types AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION
+See placement of tiles in AK2.1
+Add info text in tile - see AK2.1.A (**** check when AK is updated)
+Add text for dialog after clocking "Further information" - see AK2.1.A (**** check when AK is updated)
+Click on "Submit application" will open a modal to select a controlOffice - see AK2.2
+ControlOffice values will be retrieved from the enum in the openApiSpec
+Not all controlOffice values can be selected, BAZG and ZEMK should not appear in the dropdown
+Modal from deeplink /views/create-application?...
+F) Create new modal for agreement types
+when deeplink /views/create-application?... is opened and registrationDetailType is any agreementType, then show the dialog created in #3E
+get controlOffice and hasOpenApplication from GET /ui-api/registration-references/{registrationId} (response is extended in #2H)
+controlOffice is preselected by retrieved value, but can still be changed
+can only be changed within tenant, if a BAZG controlOffice is preselected no NE controlOffice can be selected and the other way round
+if hasOpenApplication is false → button "Create Application" is disabled
+|
+4 | prezius-register-service
+Use cases | no |
+A) Set expiry config for new agreement types
+see config here
+AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION expire in 3 years
+B) Extend domain model
+Add non-nullable field controlOffice to Registration (for flyway migration, existing registrations shall get the value BAZG as default)
+Import newest version of prezius-common (see #1) to get the new AgreementType.AGREEMENT_MATERIAL_PREINSPECTION
+C) Extend CreateRegistrationsUseCase/RenewRegistrationsUseCase/DeleteRegistrationsUseCase
+see documentations here: CreateRegistrationsUseCase, RenewRegistrationsUseCase, DeleteRegistrationsUseCase
+for all three use cases
+get value from new field "controlOffice" (see #2F) from public endpoint GET /public-api/applications/{applicationId} and save to Registration.controlOffice
+change notification texts
+see documentation here
+see AK3.6
+Only for CreateRegistrationsUseCase
+add configs "Which registrations to create" for new agreement types
+D) Merge endpoints for different registrations types to one and extend response and action checks
+Merge endpoints
+Currently we have two different endpoints GET /ui-api/mark-registrations/{id} and GET /ui-api/licence-registrations/{id} to get details about a registration
+We want to merge those endpoints to one GET /ui-api/registrations/{id} which also supports agreements (so we do not need a third endpoint)
+The only difference is the response per registrationType, therefore we will use oneOf with type (required) as discriminator in the OpenApiSpec so we keep specific responses per registrationType
+registrationDetailType replaces the top-level markType/licenceType/agreementType fields. Its value must match the category (type)
+Mark and licence variants retain their additional attributes and linked registrations. The agreement variant needs no additional agreement-only fields for the scope discussed
+The UI will still keep separate mark, licence and agreement detail components
+Extend response of new merged endpoint
+Add controlOffice (type ControlOffice) to the response
+Add all three agreement types for deletable and renewable flags - see "Can a registration be deleted or renewed?"
+Availability of registration actions based on registration type and tenant.
+The two employee actions "Registrierung deaktivieren" and "Merkmale bearbeiten" are available only when (see in column "Who can see it"):
+The update permission covers the registration's type: MARK, LICENCE or AGREEMENT
+The permission covers the tenant derived from its controlOffice, or is tenant-unrestricted
+The existing business eligibiliy rules remain applicable. The authorization change does not alter the business rules for marks and licences
+Examples
+Given: We have 4 registrations
+R1 has type MARK and tenant BAZG
+R2 has type LICENCE and tenant BAZG
+R3 has type AGREEMENT and tenant BAZG
+R4 has type AGREEMENT and tenant NE
+User's roles | May deactivate | May edit mark attributes |
+prezius_@agreement-registration_#update
+prezius_@marklicence-registration_#update
+| R1, R2, R3, R4 | R1 |
+prezius_%BAZG_@marklicence-registration_#update | R1, R2 | R1 |
+prezius_%NE_@agreement-registration_#update | R4 | None |
+E) Extend GET /public-api/registrations/{registrationId}
+add controlOffice to response
+F) Migrate existing agreements
+The base is the config file (xlsx) from AK4.8
+49 agreements of type AGREEMENT_TYPE_ONE (see column "contract type 1")
+9 agreements of type AGREEMENT_TYPE_TWO (see column "contract type 2")
+Create a temporal devops endpoint that will import all agreement types from the config file
+POST /devops-api/imports/agreements?dryRun=<true/false> → see openApi spec below
+if dryRun=true → Return validation results and how many registrations would be created. Write nothing
+if dryRun=false →
+Revalidate and for each entry
+create registration, see mapping here:
+businessPartner = fetched by "ID Portal PROD"
+controlOffice = BCMP
+remark = null
+appliedOn = EINTRAG
+registeredOn = EINTRAG
+validFrom = EINTRAG
+lastRenewalOn = null
+expiresOn = VERFALL
+deletedOn = null
+modifiedOn = now
+create migration history (changeType=NEW_REGISTRATION, trigger=LEGACY_DATA_SYNCHRONIZATION, changedOn=registeredOn)
+publish PreziusRegistrationCreatedEvent
+After successful execution in PROD (only PROD because the GP IDs are only valid in PROD) the endpoint and use case can be deleted
+yamlPOST /devops-api/imports/agreementstruepaths:
+/devops-api/imports/agreements:
+post:
+operationId: importAgreementRegistrations
+tags:
+- Agreement Import
+summary: Validate or import existing agreement registrations
+description: |
+Requires the existing DevOps authorization
+hasRole('errorhandling', 'retry').
+Dry-run is enabled by default. It validates the request without
+persisting data, consuming registration sequence numbers or
+emitting events. Execution always repeats validation.
+businessPartnerId is supplied by the migration dataset.
+No format or existence validation is performed for this field.
+With dryRun=false, registrations, migration history and
+RegistrationCreated event outbox entries are persisted in one
+transaction. Validation errors or conflicts reject the entire
+request; no partial import is performed.
+Registration UUIDs and business IDs are generated by Register.
+Imported registrations have no originating application. Importing
+does not execute the application-approval workflow or send
+new-registration customer notifications.
+This endpoint does not provide import-level idempotency.
+If the outcome of an execution is unknown, verify the persisted
+registrations before repeating the request.
+parameters:
+- name: dryRun
+in: query
+required: false
+description: Set false explicitly to execute the import.
+schema:
+type: boolean
+default: true
+requestBody:
+required: true
+content:
+application/json:
+schema:
+type: object
+additionalProperties: false
+required:
+- agreements
+properties:
+agreements:
+type: array
+minItems: 1
+description: One entry per existing agreement.
+items:
+type: object
+additionalProperties: false
+required:
+- businessPartnerId
+- agreementType
+- controlOffice
+- registeredOn
+- validFrom
+properties:
+businessPartnerId:
+type: string
+description: |
+Business partner ID from the migration dataset.
+No format or existence check is performed.
+agreementType:
+type: string
+description: |
+AGREEMENT_TYPE_ONE denotes certified material.
+AGREEMENT_TYPE_TWO denotes hallmarking at the
+manufacturer's domicile.
+enum:
+- AGREEMENT_TYPE_ONE
+- AGREEMENT_TYPE_TWO
+controlOffice:
+type: string
+minLength: 1
+description: |
+Responsible control office. Must be a ControlOffice
+value supported by Prezius common and valid for
+this agreement.
+example: ZEMK
+registeredOn:
+type: string
+format: date
+description: Original registration date, not the import date.
+validFrom:
+type: string
+format: date
+description: Original start date of the agreement.
+expiresOn:
+type: string
+format: date
+nullable: true
+description: |
+Original expiration date.
+Omit or set null if there is no expiration date.
+example:
+agreements:
+- businessPartnerId: '1234567890'
+agreementType: AGREEMENT_TYPE_ONE
+controlOffice: ZEMK
+registeredOn: '2023-01-15'
+validFrom: '2023-01-15'
+expiresOn: null
+responses:
+'200':
+description: |
+Validation or import completed successfully.
+Results correspond to entries in request order.
+During dry-run, all entries have status WOULD_CREATE and
+created is zero. During execution, all entries have status
+CREATED and wouldCreate is zero.
+received equals the number of results and the sum of
+wouldCreate and created.
+content:
+application/json:
+schema:
+type: object
+additionalProperties: false
+required:
+- dryRun
+- received
+- wouldCreate
+- created
+- results
+properties:
+dryRun:
+type: boolean
+received:
+type: integer
+format: int32
+minimum: 1
+description: Number of entries received.
+wouldCreate:
+type: integer
+format: int32
+minimum: 0
+description: Number of entries that would be created during dry-run.
+created:
+type: integer
+format: int32
+minimum: 0
+description: Number of registrations created.
+results:
+type: array
+minItems: 1
+items:
+oneOf:
+- type: object
+additionalProperties: false
+required:
+- status
+properties:
+status:
+type: string
+enum:
+- WOULD_CREATE
+description: |
+Validated entry. No registration identifiers
+have been generated.
+- type: object
+additionalProperties: false
+required:
+- status
+- registrationId
+- businessId
+properties:
+status:
+type: string
+enum:
+- CREATED
+registrationId:
+type: string
+format: uuid
+description: Generated registration UUID.
+businessId:
+type: string
+description: Generated registration business ID.
+examples:
+dryRun:
+summary: Validation of one agreement
+value:
+dryRun: true
+received: 1
+wouldCreate: 1
+created: 0
+results:
+- status: WOULD_CREATE
+imported:
+summary: Successful import
+value:
+dryRun: false
+received: 1
+wouldCreate: 0
+created: 1
+results:
+- status: CREATED
+registrationId: 5e1c4d2a-7031-4ad7-8cb9-69385336f721
+businessId: PMCA-000001
+'400':
+description: |
+Malformed request or invalid import data. The message identifies
+the zero-based entry index and field when applicable.
+No entries are imported.
+content:
+text/plain:
+schema:
+type: string
+example: 'agreements[0].controlOffice: Unknown control office.'
+'401':
+description: Authentication is required.
+'403':
+description: Missing DevOps authorization.
+content:
+text/plain:
+schema:
+type: string
+'409':
+description: |
+An agreement conflicts with existing registration constraints.
+No entries are imported.
+content:
+text/plain:
+schema:
+type: string
+'500':
+description: |
+Unexpected failure. Processing failures roll back the transaction.
+If the commit outcome is unknown, verify the persisted
+registrations before repeating the request.
+content:
+text/plain:
+schema:
+type: string
+|
+5 | prezius-audit-service | no |
+A) Consume new kafka event versions
+See new events in #13
+Since compatibilityMode=BACKWARD, we need to update the consumer first
+PreziusApplicationAcceptedEvent 1.3.0
+B) Update prezius-common
+Import newest version of prezius-common (see #1) to get the new AgreementType.AGREEMENT_MATERIAL_PREINSPECTION
+|
+6 | prezius-audit-ui | no |
+A) Create a deeplink to an auditCase detail view by applicationId
+/prezius-audit/views/audit-case?applicationId={applicationId}
+Open the auditCase detail view by resolving the auditCaseId from the provided applicationId. If the audit case has not been created yet, display an appropriate message
+|
+7 | prezius-billing-service | no |
+A) Consume new kafka event versions
+See new events in #13
+Since compatibilityMode=BACKWARD, we need to update the consumer first
+PreziusApplicationAcceptedEvent 1.3.0
+B) Update prezius-common
+Import newest version of prezius-common (see #1) to get the new AgreementType.AGREEMENT_MATERIAL_PREINSPECTION
+C) Set registration costs and payment deadline
+see config in CreateInvoiceItemForApplicationUseCase
+AGREEMENT_TYPE_ONE
+registrationCosts = 2000 CHF
+feeRubric = HALLMARKING
+payment due within 30 days
+AGREEMENT_TYPE_TWO
+registrationCosts = 250 CHF
+feeRubric = HALLMARKING
+payment due within 30 days
+AGREEMENT_MATERIAL_PREINSPECTION
+registrationCosts = 500 CHF
+feeRubric = HALLMARKING
+payment due within 30 days
+|
+8 | prezius-input-service | no |
+A) Consume new kafka event versions
+See new events in #13
+Since compatibilityMode=BACKWARD, we need to update the consumer first
+PreziusApplicationCreatedEvent 1.5.0
+PreziusApplicationSubmittedEvent 1.1.0
+PreziusApplicationAcceptedEvent 1.3.0
+PreziusApplicationDocumentsRejectedEvent 1.3.0
+PreziusApplicationReadyForApprovalEvent 1.1.0
+PreziusApplicationDeletedEvent 1.1.0
+PreziusRegistrationCreatedEvent 1.5.0
+B) Add new DocumentType APPLICATION_CONTRACT and its role
+Import newest version of prezius-common (see #1) to get the new DocumentType.APPLICATION_CONTRACT
+In the prezius-input-scs-ui-api.yml the enum DocumentType has to be extended by APPLICATION_CONTRACT
+In ResourceAuthorizationInfoMapService the new role "application-contract" has to be added
+Allow new role "application-contract" in DocumentUiRestController
+C) Add new LockAndAddDocumentsUseCase and consume new event version to set controlOffice
+Modify AddDocumentsForExistingContexUseCase
+changes marked in flow diagram with box
+remove fields from use case input
+controlOffice
+businessPartnerId
+intermediaryBusinessPartnerId
+we get the first document by correlationId to extract the values for "controlOffice", "businessPartnerId" and "intermediaryBusinessPartnerId"
+those values are always the same for all documents with the same correlationId
+when a document (from documentTypesToCreate) already exists, we just unlock the document
+Create new LockAndAddDocumentsUseCase
+Consumption of PreziusApplicationReadyForApprovalEvent will not call LockDocumentsUseCase anymore, but new LockAndAddDocumentsUseCase
+Calls LockDocumentsUseCase and AddDocumentsForExistingContexUseCase to lock all documents and then create/unlock the documents given by the event
+in the case of agreements its APPLICATION_CONTRACT that has to be uploaded after the application is moved to READY_FOR_APPROVAL
+Use controlOffice in new PreziusApplicationCreatedEvent v1.5.0 and PreziusRegistrationCreatedEvent v1.5.0
+consume new versions which contain new controlOffice (see #13A)
+extract this controlOffice to set this as input for CreateContextAndDocumentsUseCase (no default ZEMK anymore)
+Add controlOffice to PreziusDraftApplicationRequiredDocumentsChangedEvent
+consume new version 1.1.0 which contains new controlOffice (see #13A)
+extract this controlOffice to set this as input for SynchronizeRequiredDocumentsHandler (no default ZEMK anymore)
+|
+9 | prezius-input-ui | no |
+Extend view to support agreement types
+Extend typescript enum RegistrationDetailType by new values AGREEMENT_TYPE_ONE, AGREEMENT_TYPE_TWO and AGREEMENT_MATERIAL_PREINSPECTION
+Set agreement specific texts and links in view ApplicationInputListComponent
+for GP view see AK2.11
+|
+10 | prezius-document-service | no |
+A) Consume new kafka event versions
+See new events in #13
+Since compatibilityMode=BACKWARD, we need to update the consumer first
+PreziusRegistrationCreatedEvent 1.5.0
+PreziusRegistrationUpdatedEvent 1.3.0
+PreziusRegistrationDocumentOutdatedEvent 1.1.0
+B) Update prezius-common
+Import newest version of prezius-common (see #1) to get the new AgreementType.AGREEMENT_MATERIAL_PREINSPECTION
+|
+11 | prezius-order-service | yes |
+A) Extend domain model by AgreementReference
+add AgreementReference entity, see fields in domain model here
+Import newest version of prezius-common (see #1) to get the new AgreementType.AGREEMENT_MATERIAL_PREINSPECTION
+B) Create SynchronizeAgreementReferenceUseCase
+Create new use cases, see here
+Consume PreziusRegistrationCreatedEvent 1.5.0 and PreziusRegistrationUpdatedEvent 1.3.0 to call usecase
+C) Replace contract config by agreementReferences
+GetBusinessPartnerContractsPort obtain its GP list from active AgreementReference records instead of the config (prezius.business-partners)
+getCertifiedMaterialContracts() → eligible active agreement types are AGREEMENT_TYPE_ONE and AGREEMENT_MATERIAL_PREINSPECTION
+getClientHallmarkingLocationContracts() → eligible active agreement types are AGREEMENT_TYPE_TWO
+only if FF is true (when false then use old config)
+port should stay like that but underlying adapter should be changed to use agreement references or config as source
+after contracting the FF the config (prezius.business-partners.certified-material-contracts and prezius.business-partners.client-hallmarking-location-contracts) can be deleted
+GetBusinessPartnerContractsPort is used in several places, no changes needed there since the changes in the port logic are already enough
+CreateHallmarkingOrderUseCase - to verify if certain inputs are allowed
+UpdateHallmarkingOrderUseCase - to verify if certain inputs are allowed
+GetBusinessPartnersQuery - to give the information to the FE to allow certain fields for creating or updating an order
+Extend AutomaticCertificateCheckService
+see documentation here
+hidden behind FF
+add check "BP has agreement of type AGREEMENT_TYPE_ONE", if false → no certificate check required
+Examples:
+order.certifiedMaterial=true and BP has AGREEMENT_TYPE_ONE → check required (existing behaviour)
+order.certifiedMaterial=true and BP has no AGREEMENT_TYPE_ONE → no check required (before check was required here)
+|
+12 | autorisaziun-permit-service | no |
+Consume new kafka event versions
+See new events in #13
+Since compatibilityMode=BACKWARD, we need to update the consumer first
+PreziusRegistrationCreatedEvent 1.5.0
+PreziusRegistrationUpdatedEvent 1.3.0
+|
+13 | Kafka Events | no |
+A) Extend events by controlOffice
+A mandatory field "string controlOffice" has to be added to BusinessPartnerReference
+CompatibilityMode=FORWARD (because we add a mandatory field)
+PreziusApplicationCreatedEvent 1.4.0
+we will also create a backend compatible version 1.5.0 (see #13B), so the consumer (prezius-input-scs) can directly migrate to 1.5.0, the producer has to do two steps
+PreziusDraftApplicationRequiredDocumentsChangedEvent 1.1.0
+PreziusRegistrationCreatedEvent 1.4.0
+we will also create a backend compatible version 1.5.0 (see #13B), so the consumers (prezius-input-scs, prezius-document-service, prezius-application-scs, autorisaziun-permit-scs) can directly migrate to 1.5.0, the producer has to do two steps
+A) Extend events by new agreement type
+The enum RegistrationDetailType/RegistrationSubType has to be extended by the value AGREEMENT_MATERIAL_PREINSPECTION for the following events and the newest version hast to be published
+publisher prezius-application-scs
+PreziusApplicationCreatedEvent 1.5.0
+PreziusApplicationSubmittedEvent 1.1.0
+PreziusApplicationAcceptedEvent 1.3.0
+PreziusApplicationDeletedEvent 1.1.0
+PreziusApplicationDocumentsRejectedEvent 1.3.0
+PreziusApplicationReadyForApprovalEvent 1.1.0
+additionally add optional field "array<string> editableDocumentTypes" to payload
+publisher prezius-register-scs
+PreziusRegistrationCreatedEvent 1.5.0
+PreziusRegistrationUpdatedEvent 1.3.0
+PreziusRegistrationDocumentOutdatedEvent 1.1.0
+CompatibilityMode=BACKWARD
+|
+14 | PAMS profiles |
+|
+Benutzerprofile "dbgr_emk_basis" (BAZG Kontrollamt Basis)
+Remove roles
+"prezius_@agreement-application"
+"prezius_@marklicence-application"
+Benutzerprofil "dbgr_emk_experte" (BAZG Kontrollamt Experte)
+Remove role "prezius_@marklicence-application"
+Change role "prezius_@agreement-application" to "prezius_%BAZG_@agreement-application"
+Add roles
+"prezius_%BAZG_@agreement-registration"
+"prezius_%BAZG_@application-contract"
+Benutzerprofil "dbgr_emk_fachadmin" (ZEMK)
+Add roles
+"prezius_@agreement-registration"
+"prezius_@application-contract"
+Benutzerprofil "NE_emk_admin" (NE Kontrollamt Admin)
+Add roles
+"prezius_%NE_@agreement-application"
+"prezius_%NE@agreement-registration"
+"prezius_%NE_@application-contract"
+|
+Acceptance criteria status
+Topic | AKs | Status | Comment |
+Allgemeines | AK1.0 (Vereinbarungstypen)
+AK1.2 (Handhabung Gültigkeit)
+AK1.3 (Reminder Erneuerung an den Geschätspartner)
+AK1.4 (Vorhandensein Vereinbarungen)
+AK1.5 (Deeplink Audit↔ Gesuch)
+AK1.6 (Eindeutigkeit eines Gesuchs)
+| GreenDONE |
+|
+| AK1.1.A (Zuordnung Rollen und EMK Group) | RedDESCRIBE |
+application-scs roles
+audit-scs roles
+billing-scs roles
+register-scs roles
+input-scs roles
+|
+| AK1.1 (Rollen, Zuständigkeiten und Sichtbarkeit in Prezius Info) | RedDESCRIBE |
+|
+GP Sicht - Gesuch erstellen und Prozessabwicklung |
+AK2.1 (Kachel aktiveren)
+AK2.2 (Gesuchangaben machen)
+AK2.3 (Gesuch ID)
+AK2.6 (Prozessablauf)
+AK2.6.A (Ablauf Löschungen)
+AK2.6.B (GP Aktion Erneuerung beantragen)
+AK2.7 (Aktionen im Gesuchprozess je Status und Rolle)
+AK2.8 (Infobanner Geschäftspartner für Gesuch zum Abschluss einer Vereinbarung)
+AK2.9 (Fortschritttabelle für Gesuch zur Registrierung einer Vereinbarung Sicht GP)
+AK2.10 (Fakturierung Gesuch)
+AK2.11 (GP Sicht - Aufbau Input Aktion Dokumente verwalten)
+AK2.13 (GP löscht Gesuch im Entwurf)
+AK2.14 (Stornierung bei Nichtzahlung)
+| GreenDONE |
+|
+| AK2.1.A (Infotexte Kacheln neu) | BlueDONE BUT AK NEEDS REWORK |
+Offener Kommentar: Dialog- und Infotexte fehlen für die einzelnen Vereinbarungstypen → warten bis sie hinzugefügt werden
+Die Info, dass neue Texte definiert müssen mit Verweis auf dieses AK2.1.A ist in FA beschrieben
+|
+| AK2.5 (Detailseite Gesuch Vereinbarung) |
+YellowOFFENE KOMMENTARE
+|
+Offener Kommentar: Deeplink zu Rechnung, wohin genau?
+|
+EMK Sicht - Gesuch "Vereinbarungen abschliessen" |
+AK3.1 (Übersicht Gesuche)
+AK3.2 (Infobanner EMK für Gesuch zum Abschluss einer Vereinbarung)
+AK3.3 (Aufbau Input Aktion Dokumente verwalten EMK Sicht)
+AK3.4 (Abschluss Gesuch)
+AK3.5 (Fortschritttabelle für Gesuch zur Registrierung einer Vereinbarung Sicht EMK)
+AK3.6 (Freigabe Vereinbarung)
+AK3.7 (EMK lehnt Gesuch in READY FOR APPROVAL ab)
+AK4.8 (Ablösung Config-File)
+AK4.8.A (Migration bestehende Verträge)
+| GreenDONE |
+|
+Publication: upload the diagram and use its actual attachment revision in the macro (1 for first publication). Replace only the existing architecture-cell content; leave the rest of the feature page unchanged.
+|

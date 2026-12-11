@@ -1,0 +1,119 @@
+{
+  "results": [
+    {
+      "id": "2067509018",
+      "type": "attachment",
+      "status": "current",
+      "title": "7-prezius-order-usecase-activity-markassent.drawio.png",
+      "position": -1,
+      "metadata": {
+        "comment": "7-prezius-order-usecase-activity-markassent.drawio exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2067509018/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 262398,
+        "comment": "7-prezius-order-usecase-activity-markassent.drawio exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/2067509048/7-prezius-order-usecase-activity-markassent.drawio.png?version=4&modificationDate=1796917649701&api=v2",
+        "thumbnail": "/download/thumbnails/2067509048/7-prezius-order-usecase-activity-markassent.drawio.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/2067509048/Copy+application+contract+to+registration?preview=%2F2067509048%2F2067509018%2F7-prezius-order-usecase-activity-markassent.drawio.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2067509018"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/2067509048",
+        "operations": "",
+        "children": "/rest/api/content/2067509018/child",
+        "restrictions": "/rest/api/content/2067509018/restriction/byOperation",
+        "history": "/rest/api/content/2067509018/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/2067509018/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/2067509018/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "2067509019",
+      "type": "attachment",
+      "status": "current",
+      "title": "7-prezius-order-usecase-activity-markassent.drawio",
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2067509019/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 14446,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/2067509048/7-prezius-order-usecase-activity-markassent.drawio?version=4&modificationDate=1796917649661&api=v2",
+        "webui": "/spaces/VSESYS1/pages/2067509048/Copy+application+contract+to+registration?preview=%2F2067509048%2F2067509019%2F7-prezius-order-usecase-activity-markassent.drawio",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2067509019"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/2067509048",
+        "operations": "",
+        "children": "/rest/api/content/2067509019/child",
+        "restrictions": "/rest/api/content/2067509019/restriction/byOperation",
+        "history": "/rest/api/content/2067509019/history",
+        "ancestors": "",
+        "body": "",
+        "version": "",
+        "descendants": "/rest/api/content/2067509019/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/2067509019/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 8,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/2067509048/child/attachment",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

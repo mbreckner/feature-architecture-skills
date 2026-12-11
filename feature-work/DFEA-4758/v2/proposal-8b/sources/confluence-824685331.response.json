@@ -1,0 +1,48 @@
+{
+  "id": "824685331",
+  "type": "page",
+  "status": "current",
+  "title": "Create context and documents",
+  "position": -1,
+  "body": {
+    "storage": {
+      "value": "<h3>Input</h3><table class=\"wrapped\"><colgroup class=\"\"><col class=\"\" /><col class=\"\" /><col class=\"\" /></colgroup><tbody class=\"\"><tr class=\"\"><th>Name</th><th>Type</th><th>mandatory?</th></tr><tr class=\"\"><td>documentSource</td><td><ac:inline-comment-marker ac:ref=\"3a3a24d7-7f88-4d91-9e0b-f3b5ce0ce56e\"><a href=\"https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982864901/Common+Value+Objects\">DocumentSource</a></ac:inline-comment-marker></td><td style=\"vertical-align: middle;\">yes</td></tr><tr><td>documentTypes</td><td><ac:inline-comment-marker ac:ref=\"3a3a24d7-7f88-4d91-9e0b-f3b5ce0ce56e\">List&lt;<a href=\"https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982864901/Common+Value+Objects\">DocumentType</a>&gt;</ac:inline-comment-marker></td><td style=\"vertical-align: middle;\">no</td></tr><tr class=\"\"><td>correlationId</td><td>String</td><td>yes</td></tr><tr class=\"\"><td>controlOffice</td><td>ControlOffice</td><td>yes</td></tr><tr><td>businessPartnerId</td><td>String</td><td>yes</td></tr><tr><td>intermediaryBusinessPartnerId</td><td>String</td><td>no</td></tr></tbody></table><p><br /></p><p><ac:structured-macro ac:name=\"drawio\" ac:schema-version=\"1\" ac:macro-id=\"569bd3a9-ff08-4def-a8fc-036855079b50\"><ac:parameter ac:name=\"diagramName\">7-prezius-order-usecase-activity-markassent.drawio</ac:parameter><ac:parameter ac:name=\"diagramDisplayName\">prezius-input-usecase-activity-create-context-and-documents</ac:parameter><ac:parameter ac:name=\"diagramWidth\">1469</ac:parameter><ac:parameter ac:name=\"height\">912</ac:parameter><ac:parameter ac:name=\"revision\">12</ac:parameter></ac:structured-macro></p><p><br /></p><h2><strong>DocumentSource Overview</strong></h2><table class=\"wrapped\"><colgroup><col /><col /><col /><col /><col /></colgroup><tbody><tr><th scope=\"col\">DocumentSource</th><th scope=\"col\">Event-Trigger</th><th scope=\"col\">Condition</th><th scope=\"col\">Creates which document types?</th><th scope=\"col\">Remark</th></tr><tr><td>INVOICE</td><td><p>PreziusBillingCreatedEvent</p></td><td>billableKind = MANUAL</td><td><ul><li data-uuid=\"d96bbdf2-be0d-4179-a57e-383792bb21eb\">ADDITIONAL_INVOICE_DOCUMENTS</li></ul></td><td>Used for manual invoices</td></tr><tr><td>INVOICE</td><td>PreziusInvoiceCreatedEvent</td><td>-</td><td><p>all by documentSource</p></td><td><p>Used for NE Order Invoices</p></td></tr><tr><td>HALLMARKING_POSITION<br />ANALYSIS_POSITION</td><td>PreziusBatchCreatedEvent</td><td>-</td><td><p>all by documentSource</p></td><td><p>Used for Order Positions</p></td></tr><tr><td>ANALYSIS_SERIES</td><td>PreziusAnalysisSeriesSubmittedEvent</td><td>-</td><td><p>all by documentSource</p></td><td><p>Used for Analysis Series</p></td></tr><tr><td>REGISTRATION_APPLICATION</td><td>PreziusApplicationCreatedEvent</td><td>-</td><td><p>depends on registrationDetailType and applicationType<br />(see &quot;DocumentTypes for Application&quot;)</p></td><td><p>Used for Application</p></td></tr><tr><td>REGISTRATION</td><td>PreziusRegistrationCreatedEvent</td><td>-</td><td><ul><li data-uuid=\"4b20baee-d841-4ea7-939a-0026e0be6506\">ADDITIONAL_REGISTRATION_DOCUMENTS</li></ul></td><td><p>Used for Registrations</p></td></tr></tbody></table><p><br /></p><p><br /></p>",
+      "representation": "storage",
+      "_expandable": {
+        "content": "/rest/api/content/824685331"
+      }
+    },
+    "_expandable": {
+      "editor": "",
+      "view": "",
+      "export_view": "",
+      "styled_view": "",
+      "anonymous_export_view": ""
+    }
+  },
+  "extensions": {
+    "position": "none"
+  },
+  "_links": {
+    "webui": "/spaces/VSESYS1/pages/824685331/Create+context+and+documents",
+    "edit": "/pages/resumedraft.action?draftId=824685331",
+    "tinyui": "/x/E7MnMQ",
+    "collection": "/rest/api/content",
+    "base": "https://confluence.bit.admin.ch",
+    "context": "",
+    "self": "https://confluence.bit.admin.ch/rest/api/content/824685331"
+  },
+  "_expandable": {
+    "container": "/rest/api/space/VSESYS1",
+    "metadata": "",
+    "operations": "",
+    "children": "/rest/api/content/824685331/child",
+    "restrictions": "/rest/api/content/824685331/restriction/byOperation",
+    "history": "/rest/api/content/824685331/history",
+    "ancestors": "",
+    "version": "",
+    "descendants": "/rest/api/content/824685331/descendant",
+    "space": "/rest/api/space/VSESYS1",
+    "relevantViewRestrictions": "/rest/api/content/824685331/restriction/relevantViewRestrictions"
+  }
+}

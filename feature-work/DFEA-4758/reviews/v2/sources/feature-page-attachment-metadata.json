@@ -1,0 +1,2603 @@
+{
+  "results": [
+    {
+      "id": "2013924510",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-11-24_16-12-46.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-24T16:12:46.693+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/2013924510/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/2013924510"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/2013924510/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 65183,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-11-24_16-12-46.png?version=1&modificationDate=1795533166693&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-11-24_16-12-46.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F2013924510%2Fimage-2026-11-24_16-12-46.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/2013924510"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/2013924510/child",
+        "restrictions": "/rest/api/content/2013924510/restriction/byOperation",
+        "history": "/rest/api/content/2013924510/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/2013924510/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/2013924510/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1651654937",
+      "type": "attachment",
+      "status": "current",
+      "title": "EMK Use-Cases Vereinbarungen.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T16:49:25.286+01:00",
+        "message": "EMK Use-Cases Vereinbarungen exported to image",
+        "number": 19,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1651654937/version/19"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1651654937"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "EMK Use-Cases Vereinbarungen exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1651654937/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 304471,
+        "comment": "EMK Use-Cases Vereinbarungen exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/EMK%20Use-Cases%20Vereinbarungen.png?version=19&modificationDate=1795189765286&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/EMK%20Use-Cases%20Vereinbarungen.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1651654937%2FEMK+Use-Cases+Vereinbarungen.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1651654937"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1651654937/child",
+        "restrictions": "/rest/api/content/1651654937/restriction/byOperation",
+        "history": "/rest/api/content/1651654937/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1651654937/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1651654937/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1651654936",
+      "type": "attachment",
+      "status": "current",
+      "title": "EMK Use-Cases Vereinbarungen",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T16:49:25.248+01:00",
+        "message": "draw.io diagram",
+        "number": 19,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1651654936/version/19"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1651654936"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io diagram",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1651654936/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 11194,
+        "comment": "draw.io diagram"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/EMK%20Use-Cases%20Vereinbarungen?version=19&modificationDate=1795189765248&api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1651654936%2FEMK+Use-Cases+Vereinbarungen",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1651654936"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1651654936/child",
+        "restrictions": "/rest/api/content/1651654936/restriction/byOperation",
+        "history": "/rest/api/content/1651654936/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1651654936/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1651654936/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1997931156",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-11-20_15-55-31.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T15:55:31.543+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1997931156/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1997931156"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1997931156/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 73575,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-11-20_15-55-31.png?version=1&modificationDate=1795186531543&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-11-20_15-55-31.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1997931156%2Fimage-2026-11-20_15-55-31.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1997931156"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1997931156/child",
+        "restrictions": "/rest/api/content/1997931156/restriction/byOperation",
+        "history": "/rest/api/content/1997931156/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1997931156/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1997931156/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1651654847",
+      "type": "attachment",
+      "status": "current",
+      "title": "EMK-Statusnetzwerk Vereinbarung.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T15:44:38.767+01:00",
+        "message": "EMK-Statusnetzwerk Vereinbarung exported to image",
+        "number": 20,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1651654847/version/20"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1651654847"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "EMK-Statusnetzwerk Vereinbarung exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1651654847/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 157735,
+        "comment": "EMK-Statusnetzwerk Vereinbarung exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/EMK-Statusnetzwerk%20Vereinbarung.png?version=20&modificationDate=1795185878767&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/EMK-Statusnetzwerk%20Vereinbarung.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1651654847%2FEMK-Statusnetzwerk+Vereinbarung.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1651654847"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1651654847/child",
+        "restrictions": "/rest/api/content/1651654847/restriction/byOperation",
+        "history": "/rest/api/content/1651654847/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1651654847/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1651654847/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1651654846",
+      "type": "attachment",
+      "status": "current",
+      "title": "EMK-Statusnetzwerk Vereinbarung",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T15:44:38.644+01:00",
+        "message": "draw.io diagram",
+        "number": 20,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1651654846/version/20"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1651654846"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io diagram",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1651654846/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 108180,
+        "comment": "draw.io diagram"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/EMK-Statusnetzwerk%20Vereinbarung?version=20&modificationDate=1795185878644&api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1651654846%2FEMK-Statusnetzwerk+Vereinbarung",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1651654846"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1651654846/child",
+        "restrictions": "/rest/api/content/1651654846/restriction/byOperation",
+        "history": "/rest/api/content/1651654846/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1651654846/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1651654846/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1997930625",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-11-20_15-37-56.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T15:37:56.794+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1997930625/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1997930625"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1997930625/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 103603,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-11-20_15-37-56.png?version=1&modificationDate=1795185476794&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-11-20_15-37-56.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1997930625%2Fimage-2026-11-20_15-37-56.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1997930625"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1997930625/child",
+        "restrictions": "/rest/api/content/1997930625/restriction/byOperation",
+        "history": "/rest/api/content/1997930625/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1997930625/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1997930625/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1996259233",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-11-20_15-29-22.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T15:29:22.573+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1996259233/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1996259233"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1996259233/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 129535,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-11-20_15-29-22.png?version=1&modificationDate=1795184962573&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-11-20_15-29-22.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1996259233%2Fimage-2026-11-20_15-29-22.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1996259233"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1996259233/child",
+        "restrictions": "/rest/api/content/1996259233/restriction/byOperation",
+        "history": "/rest/api/content/1996259233/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1996259233/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1996259233/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1996259209",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-11-20_15-28-4.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T15:28:04.765+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1996259209/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1996259209"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1996259209/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 131277,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-11-20_15-28-4.png?version=1&modificationDate=1795184884765&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-11-20_15-28-4.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1996259209%2Fimage-2026-11-20_15-28-4.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1996259209"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1996259209/child",
+        "restrictions": "/rest/api/content/1996259209/restriction/byOperation",
+        "history": "/rest/api/content/1996259209/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1996259209/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1996259209/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1996259195",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-11-20_15-27-33.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T15:27:33.608+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1996259195/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1996259195"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1996259195/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 134369,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-11-20_15-27-33.png?version=1&modificationDate=1795184853608&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-11-20_15-27-33.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1996259195%2Fimage-2026-11-20_15-27-33.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1996259195"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1996259195/child",
+        "restrictions": "/rest/api/content/1996259195/restriction/byOperation",
+        "history": "/rest/api/content/1996259195/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1996259195/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1996259195/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1986385904",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-11-19_15-26-8.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-19T15:26:08.214+01:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1986385904/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1986385904"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1986385904/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 74439,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-11-19_15-26-8.png?version=1&modificationDate=1795098368214&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-11-19_15-26-8.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1986385904%2Fimage-2026-11-19_15-26-8.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1986385904"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1986385904/child",
+        "restrictions": "/rest/api/content/1986385904/restriction/byOperation",
+        "history": "/rest/api/content/1986385904/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1986385904/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1986385904/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1831356828",
+      "type": "attachment",
+      "status": "current",
+      "title": "dfea-4758-architecture.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-12T13:02:06.989+01:00",
+        "message": "dfea-4758-architecture exported to image",
+        "number": 2,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1831356828/version/2"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1831356828"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "dfea-4758-architecture exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1831356828/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 172835,
+        "comment": "dfea-4758-architecture exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/dfea-4758-architecture.png?version=2&modificationDate=1794484926989&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/dfea-4758-architecture.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1831356828%2Fdfea-4758-architecture.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1831356828"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1831356828/child",
+        "restrictions": "/rest/api/content/1831356828/restriction/byOperation",
+        "history": "/rest/api/content/1831356828/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1831356828/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1831356828/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1831356827",
+      "type": "attachment",
+      "status": "current",
+      "title": "dfea-4758-architecture",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-12T13:02:06.934+01:00",
+        "message": "draw.io diagram",
+        "number": 2,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1831356827/version/2"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1831356827"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io diagram",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1831356827/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 35838,
+        "comment": "draw.io diagram"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/dfea-4758-architecture?version=2&modificationDate=1794484926934&api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1831356827%2Fdfea-4758-architecture",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1831356827"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1831356827/child",
+        "restrictions": "/rest/api/content/1831356827/restriction/byOperation",
+        "history": "/rest/api/content/1831356827/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1831356827/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1831356827/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1821792643",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-10-6_7-54-42.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-10-06T07:54:42.266+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1821792643/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1821792643"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1821792643/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 50063,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-10-6_7-54-42.png?version=1&modificationDate=1791266082266&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-10-6_7-54-42.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1821792643%2Fimage-2026-10-6_7-54-42.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1821792643"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1821792643/child",
+        "restrictions": "/rest/api/content/1821792643/restriction/byOperation",
+        "history": "/rest/api/content/1821792643/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1821792643/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1821792643/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1824080878",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-10-5_15-19-50.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "u80763692",
+          "userKey": "8a06e78e4271526701427152ed6e1536",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Humbert Steeve BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a06e78e4271526701427152ed6e1536"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-10-05T15:19:50.228+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1824080878/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1824080878"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1824080878/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 15363,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-10-5_15-19-50.png?version=1&modificationDate=1791206390228&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-10-5_15-19-50.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1824080878%2Fimage-2026-10-5_15-19-50.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1824080878"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1824080878/child",
+        "restrictions": "/rest/api/content/1824080878/restriction/byOperation",
+        "history": "/rest/api/content/1824080878/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1824080878/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1824080878/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1819561549",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-10-2_16-25-29.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60039077",
+          "userKey": "8a5f47ff89bce35e018a18f409430065",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Gancarz Konrad BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff89bce35e018a18f409430065"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-10-02T16:25:29.825+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1819561549/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1819561549"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1819561549/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 52757,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-10-2_16-25-29.png?version=1&modificationDate=1790951129825&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-10-2_16-25-29.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1819561549%2Fimage-2026-10-2_16-25-29.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1819561549"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1819561549/child",
+        "restrictions": "/rest/api/content/1819561549/restriction/byOperation",
+        "history": "/rest/api/content/1819561549/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1819561549/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1819561549/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1819607505",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-10-1_15-34-23.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-10-01T15:34:23.590+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1819607505/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1819607505"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1819607505/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 177203,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-10-1_15-34-23.png?version=1&modificationDate=1790861663590&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-10-1_15-34-23.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1819607505%2Fimage-2026-10-1_15-34-23.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1819607505"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1819607505/child",
+        "restrictions": "/rest/api/content/1819607505/restriction/byOperation",
+        "history": "/rest/api/content/1819607505/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1819607505/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1819607505/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1817086701",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-30_18-31-53.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-30T18:31:53.793+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1817086701/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1817086701"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1817086701/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 84312,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-30_18-31-53.png?version=1&modificationDate=1790785913793&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-30_18-31-53.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1817086701%2Fimage-2026-9-30_18-31-53.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1817086701"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1817086701/child",
+        "restrictions": "/rest/api/content/1817086701/restriction/byOperation",
+        "history": "/rest/api/content/1817086701/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1817086701/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1817086701/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1812755855",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-30_13-45-5.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-30T13:45:05.586+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1812755855/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1812755855"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1812755855/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 49946,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-30_13-45-5.png?version=1&modificationDate=1790768705586&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-30_13-45-5.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1812755855%2Fimage-2026-9-30_13-45-5.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1812755855"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1812755855/child",
+        "restrictions": "/rest/api/content/1812755855/restriction/byOperation",
+        "history": "/rest/api/content/1812755855/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1812755855/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1812755855/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1812753229",
+      "type": "attachment",
+      "status": "current",
+      "title": "Config-File_Contrats_V1_20240501.xlsx",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-30T11:30:19.981+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1812753229/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1812753229"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1812753229/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "fileSize": 17656,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/Config-File_Contrats_V1_20240501.xlsx?version=1&modificationDate=1790760619981&api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1812753229%2FConfig-File_Contrats_V1_20240501.xlsx",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1812753229"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1812753229/child",
+        "restrictions": "/rest/api/content/1812753229/restriction/byOperation",
+        "history": "/rest/api/content/1812753229/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1812753229/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1812753229/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1806251367",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-28_14-25-17.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-28T14:25:17.641+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1806251367/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1806251367"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1806251367/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 89199,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-28_14-25-17.png?version=1&modificationDate=1790598317641&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-28_14-25-17.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1806251367%2Fimage-2026-9-28_14-25-17.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1806251367"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1806251367/child",
+        "restrictions": "/rest/api/content/1806251367/restriction/byOperation",
+        "history": "/rest/api/content/1806251367/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1806251367/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1806251367/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1789846527",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-21_22-6-14.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-21T22:06:14.569+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1789846527/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1789846527"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1789846527/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 58963,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-21_22-6-14.png?version=1&modificationDate=1790021174569&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-21_22-6-14.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1789846527%2Fimage-2026-9-21_22-6-14.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1789846527"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1789846527/child",
+        "restrictions": "/rest/api/content/1789846527/restriction/byOperation",
+        "history": "/rest/api/content/1789846527/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1789846527/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1789846527/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1789846526",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-21_22-4-2.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-21T22:04:03.020+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1789846526/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1789846526"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1789846526/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 45326,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-21_22-4-2.png?version=1&modificationDate=1790021043020&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-21_22-4-2.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1789846526%2Fimage-2026-9-21_22-4-2.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1789846526"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1789846526/child",
+        "restrictions": "/rest/api/content/1789846526/restriction/byOperation",
+        "history": "/rest/api/content/1789846526/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1789846526/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1789846526/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1789844482",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-21_16-9-29.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-21T16:09:29.483+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1789844482/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1789844482"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1789844482/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 87776,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-21_16-9-29.png?version=1&modificationDate=1789999769483&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-21_16-9-29.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1789844482%2Fimage-2026-9-21_16-9-29.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1789844482"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1789844482/child",
+        "restrictions": "/rest/api/content/1789844482/restriction/byOperation",
+        "history": "/rest/api/content/1789844482/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1789844482/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1789844482/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1789844462",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-21_16-8-30.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-21T16:08:30.509+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1789844462/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1789844462"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1789844462/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 88159,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-21_16-8-30.png?version=1&modificationDate=1789999710509&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-21_16-8-30.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1789844462%2Fimage-2026-9-21_16-8-30.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1789844462"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1789844462/child",
+        "restrictions": "/rest/api/content/1789844462/restriction/byOperation",
+        "history": "/rest/api/content/1789844462/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1789844462/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1789844462/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1789844425",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-21_16-4-25.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-21T16:04:25.515+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1789844425/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1789844425"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1789844425/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 117539,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-21_16-4-25.png?version=1&modificationDate=1789999465515&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-21_16-4-25.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1789844425%2Fimage-2026-9-21_16-4-25.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1789844425"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1789844425/child",
+        "restrictions": "/rest/api/content/1789844425/restriction/byOperation",
+        "history": "/rest/api/content/1789844425/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1789844425/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1789844425/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1789844416",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-9-21_16-3-38.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-09-21T16:03:38.732+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1789844416/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1789844416"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1789844416/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 83210,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-9-21_16-3-38.png?version=1&modificationDate=1789999418732&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-9-21_16-3-38.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1789844416%2Fimage-2026-9-21_16-3-38.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1789844416"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1789844416/child",
+        "restrictions": "/rest/api/content/1789844416/restriction/byOperation",
+        "history": "/rest/api/content/1789844416/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1789844416/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1789844416/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1689447372",
+      "type": "attachment",
+      "status": "current",
+      "title": "~EMK Vereinbarung abschliessen.tmp",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-08-10T18:35:37.953+02:00",
+        "message": "draw.io Draft",
+        "number": 74,
+        "minorEdit": true,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1689447372/version/74"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1689447372"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io Draft",
+        "mediaType": "application/x-drawio-draft",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1689447372/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/x-drawio-draft",
+        "fileSize": 17836,
+        "comment": "draw.io Draft"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/~EMK%20Vereinbarung%20abschliessen.tmp?version=74&modificationDate=1786379737953&api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1689447372%2F~EMK+Vereinbarung+abschliessen.tmp",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1689447372"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1689447372/child",
+        "restrictions": "/rest/api/content/1689447372/restriction/byOperation",
+        "history": "/rest/api/content/1689447372/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1689447372/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1689447372/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1689447587",
+      "type": "attachment",
+      "status": "current",
+      "title": "EMK Vereinbarung abschliessen.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-08-10T18:35:37.625+02:00",
+        "message": "EMK Vereinbarung abschliessen exported to image",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1689447587/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1689447587"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "EMK Vereinbarung abschliessen exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1689447587/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 361474,
+        "comment": "EMK Vereinbarung abschliessen exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/EMK%20Vereinbarung%20abschliessen.png?version=1&modificationDate=1786379737625&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/EMK%20Vereinbarung%20abschliessen.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1689447587%2FEMK+Vereinbarung+abschliessen.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1689447587"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1689447587/child",
+        "restrictions": "/rest/api/content/1689447587/restriction/byOperation",
+        "history": "/rest/api/content/1689447587/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1689447587/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1689447587/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1689447586",
+      "type": "attachment",
+      "status": "current",
+      "title": "EMK Vereinbarung abschliessen",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-08-10T18:35:37.608+02:00",
+        "message": "draw.io diagram",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1689447586/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1689447586"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "draw.io diagram",
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1689447586/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 17836,
+        "comment": "draw.io diagram"
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/EMK%20Vereinbarung%20abschliessen?version=1&modificationDate=1786379737608&api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1689447586%2FEMK+Vereinbarung+abschliessen",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1689447586"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1689447586/child",
+        "restrictions": "/rest/api/content/1689447586/restriction/byOperation",
+        "history": "/rest/api/content/1689447586/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1689447586/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1689447586/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1689446335",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-7-16_10-39-52-1.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-08-10T16:36:29.890+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1689446335/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1689446335"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1689446335/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 98028,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-7-16_10-39-52-1.png?version=1&modificationDate=1786372589890&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-7-16_10-39-52-1.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1689446335%2Fimage-2026-7-16_10-39-52-1.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1689446335"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1689446335/child",
+        "restrictions": "/rest/api/content/1689446335/restriction/byOperation",
+        "history": "/rest/api/content/1689446335/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1689446335/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1689446335/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1689446334",
+      "type": "attachment",
+      "status": "current",
+      "title": "image-2026-7-16_10-40-3-1.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60042479",
+          "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+          "profilePicture": {
+            "path": "/images/icons/profilepics/default.svg",
+            "width": 48,
+            "height": 48,
+            "isDefault": true
+          },
+          "displayName": "Terörde Frederic BAZG",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-08-10T16:36:29.855+02:00",
+        "message": "",
+        "number": 1,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1689446334/version/1"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1689446334"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1689446334/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 74018,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1651654809/image-2026-7-16_10-40-3-1.png?version=1&modificationDate=1786372589855&api=v2",
+        "thumbnail": "/download/thumbnails/1651654809/image-2026-7-16_10-40-3-1.png?api=v2",
+        "webui": "/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen?preview=%2F1651654809%2F1689446334%2Fimage-2026-7-16_10-40-3-1.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1689446334"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1651654809",
+        "operations": "",
+        "children": "/rest/api/content/1689446334/child",
+        "restrictions": "/rest/api/content/1689446334/restriction/byOperation",
+        "history": "/rest/api/content/1689446334/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1689446334/descendant",
+        "space": "/rest/api/space/EMK",
+        "relevantViewRestrictions": "/rest/api/content/1689446334/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 32,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/1651654809/child/attachment?expand=version",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

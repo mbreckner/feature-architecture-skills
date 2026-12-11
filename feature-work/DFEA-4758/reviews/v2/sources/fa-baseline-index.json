@@ -1,0 +1,851 @@
+{
+  "feature_key": "DFEA-4758",
+  "baseline": {
+    "page_id": "1651654809",
+    "revision": 440,
+    "file": "/home/markusbreckner/.copilot/session-state/3f847b26-9dec-495d-9134-b767b828ce8a/files/agreements-plan/sources/confluence-1651654809.storage.html",
+    "sha256": "4767bf3ebb2706650964d5c0feb53732c6d013e86f859cc3165616402fc7c656",
+    "offset_units": "Unicode characters in verbatim UTF-8 storage"
+  },
+  "stage": "plan-only; no FA blocks edited",
+  "rows": [
+    {
+      "id": "#1",
+      "component": "prezius-commonDomain",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 19695,
+        "end_character": 20728,
+        "sha256": "85e2eddc93f64478a256a1ecac72ed0c821043b8c0997d3bdc2d34ef4dcacef9"
+      },
+      "raw_description": {
+        "start_character": 19785,
+        "end_character": 20723,
+        "sha256": "847ceb97e778ba265f520939c5a055c720f6e050ce5b152af1106be5538a79e4"
+      },
+      "sections": [
+        {
+          "id": "#1A",
+          "row_id": "#1",
+          "letter": "A",
+          "heading": "Adapt AgreementType",
+          "raw_block": {
+            "start_character": 19822,
+            "end_character": 20442,
+            "sha256": "31d9f0963b70b9b5cd9877f91505069c8ac758c33374d8f08a81e86f8da4cb27"
+          }
+        },
+        {
+          "id": "#1B",
+          "row_id": "#1",
+          "letter": "B",
+          "heading": "Add new value in DocumentType",
+          "raw_block": {
+            "start_character": 20442,
+            "end_character": 20718,
+            "sha256": "5880d515616f4f23fd7279a46bca230dc7360a3168ebab2ce9df9a005e28ead5"
+          }
+        }
+      ],
+      "unchanged_description_prefix": {
+        "start_character": 19789,
+        "end_character": 19822,
+        "sha256": "e64ca1cb9da1c70fc593eb384dabdcfbe24d10954d92222ab0df5f06e8deee41"
+      }
+    },
+    {
+      "id": "#2",
+      "component": "prezius-application-service",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 20728,
+        "end_character": 39078,
+        "sha256": "f471cb5a1bfabbb509fa63689d9ab9cc6b5e4413ef0dd0acb4e42abd217c0440"
+      },
+      "raw_description": {
+        "start_character": 20819,
+        "end_character": 39073,
+        "sha256": "2ad1f8bfbb7d9b300d120401f0818a1974ee3d6178cb0ac8b2872a6310b1d2dc"
+      },
+      "sections": [
+        {
+          "id": "#2A",
+          "row_id": "#2",
+          "letter": "A",
+          "heading": "Extend domain model",
+          "raw_block": {
+            "start_character": 20823,
+            "end_character": 22398,
+            "sha256": "d16456a7201adaf53f1df3b4fbd9d71968f21b465991eb40207634c61784bcbb"
+          }
+        },
+        {
+          "id": "#2B",
+          "row_id": "#2",
+          "letter": "B",
+          "heading": "Extend CreateApplicationUseCase",
+          "raw_block": {
+            "start_character": 22398,
+            "end_character": 30438,
+            "sha256": "64c1780b44511d0f34f85034dd6d774af5481b8dd5215ca4bf2a9277fe129521"
+          }
+        },
+        {
+          "id": "#2C",
+          "row_id": "#2",
+          "letter": "C",
+          "heading": "Add tenant based authorisation",
+          "raw_block": {
+            "start_character": 30438,
+            "end_character": 33454,
+            "sha256": "d12f3cf5ce3b5aa42a10ca72ec3e607e5e9f04c1d9a793bab108a653d400a831"
+          }
+        },
+        {
+          "id": "#2D",
+          "row_id": "#2",
+          "letter": "D",
+          "heading": "Extract CompleteCustomerActionsService and reuse it in AcceptApplicationUseCase",
+          "raw_block": {
+            "start_character": 33454,
+            "end_character": 35084,
+            "sha256": "48a260734bbb58397aea0952b9161abd3e9624caa14154365a4f1dad210f8a5b"
+          }
+        },
+        {
+          "id": "#2E",
+          "row_id": "#2",
+          "letter": "E",
+          "heading": "Publish new version of PreziusApplicationReadyForApprovalEvent with editableDocumentTypes",
+          "raw_block": {
+            "start_character": 35084,
+            "end_character": 36179,
+            "sha256": "3e36ce217cf6c0ed678be822b274f26cedae24187e2825cd158f15494d28d6d6"
+          }
+        },
+        {
+          "id": "#2F",
+          "row_id": "#2",
+          "letter": "F",
+          "heading": "Extend endpoints",
+          "raw_block": {
+            "start_character": 36179,
+            "end_character": 37045,
+            "sha256": "504bd5179a6d036435db3e1c234b0d8b8e54fd889b23e4bd60985bb12ff14a28"
+          }
+        },
+        {
+          "id": "#2G",
+          "row_id": "#2",
+          "letter": "G",
+          "heading": "Consume new kafka event versions",
+          "raw_block": {
+            "start_character": 37045,
+            "end_character": 38002,
+            "sha256": "5aa620068ed2559fe6f2f85a5aca626ceaf09b926cef850f21880d7c15c4ed91"
+          }
+        },
+        {
+          "id": "#2H",
+          "row_id": "#2",
+          "letter": "H",
+          "heading": "Save and return customsOffice in RegistrationReference",
+          "raw_block": {
+            "start_character": 38002,
+            "end_character": 39068,
+            "sha256": "a60a85bac7ba806dea4e8b0b4f09cbb7cee615c9446586673208c2fa666bdbf3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#3",
+      "component": "prezius-application-uiOpen:E)",
+      "ff": "yes(only C,D)",
+      "raw_row": {
+        "start_character": 39078,
+        "end_character": 45333,
+        "sha256": "89b8b89712c21b76836ccdb5d70daa839b782d274f14d1a82a8d1c90c3d05c0e"
+      },
+      "raw_description": {
+        "start_character": 39244,
+        "end_character": 45328,
+        "sha256": "15934db84bf8dd22a2d3116962fe6ac4d7fbc75ef25ccedcd63bc5bd86fa1555"
+      },
+      "sections": [
+        {
+          "id": "#3A",
+          "row_id": "#3",
+          "letter": "A",
+          "heading": "Add Infobanner translations",
+          "raw_block": {
+            "start_character": 39295,
+            "end_character": 39736,
+            "sha256": "2c425032b138bc880cd4a5690af4cdeebcb75e6cae3f325c5c7a900517b21aea"
+          }
+        },
+        {
+          "id": "#3B",
+          "row_id": "#3",
+          "letter": "B",
+          "heading": "Add Progress table translations",
+          "raw_block": {
+            "start_character": 39736,
+            "end_character": 40180,
+            "sha256": "b0f68f2e16b6d7aa0e76370d19f01f08f33643afe4f83c6913553ee9f7092070"
+          }
+        },
+        {
+          "id": "#3C",
+          "row_id": "#3",
+          "letter": "C",
+          "heading": "Add info to the application detail view",
+          "raw_block": {
+            "start_character": 40180,
+            "end_character": 41883,
+            "sha256": "094e24dad5484412bc1482b78e9bc1c4ed0f7a2d32961821695880e99300e306"
+          }
+        },
+        {
+          "id": "#3D",
+          "row_id": "#3",
+          "letter": "D",
+          "heading": "Add control office to main view table",
+          "raw_block": {
+            "start_character": 41883,
+            "end_character": 42635,
+            "sha256": "0acef14b5c946959ae7bd54fec4bcbf11ef6cddc02c1b64d99c6b3dc7e353c50"
+          }
+        },
+        {
+          "id": "#3E",
+          "row_id": "#3",
+          "letter": "E",
+          "heading": "Add texts for agreement tiles",
+          "raw_block": {
+            "start_character": 42635,
+            "end_character": 44386,
+            "sha256": "df0b902fe0181509df7c6eed0f16d2ffd9219849ab95b7761efb27710c1ded44"
+          }
+        },
+        {
+          "id": "#3F",
+          "row_id": "#3",
+          "letter": "F",
+          "heading": "Create new modal for agreement types",
+          "raw_block": {
+            "start_character": 44386,
+            "end_character": 45323,
+            "sha256": "3b5bffe24e513b7a399f30ea4f8414127c33875f624fd0d6d79be1af6778dfe3"
+          }
+        }
+      ],
+      "unchanged_description_prefix": {
+        "start_character": 39248,
+        "end_character": 39295,
+        "sha256": "2bf7cde92f752834175809225b1d4ef410c0217e8acc05b25be13c6171ead7af"
+      }
+    },
+    {
+      "id": "#4a",
+      "component": "prezius-register-serviceUse cases",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 45333,
+        "end_character": 66945,
+        "sha256": "06371659df4f3c05638db0cba337eb5323008bc28458b9633e89b7ab68f429b9"
+      },
+      "raw_description": {
+        "start_character": 45444,
+        "end_character": 66940,
+        "sha256": "655edb691eee63d6bc05f8ec86dad58050303e8e58e44de04a674817b88d117c"
+      },
+      "sections": [
+        {
+          "id": "#4aA",
+          "row_id": "#4a",
+          "letter": "A",
+          "heading": "Set expiry config for new agreement types",
+          "raw_block": {
+            "start_character": 45448,
+            "end_character": 45891,
+            "sha256": "49b7ed4c6d2459c1ce22003276471c6e5bf3e2855e27a3336c9fd12584c4bc9c"
+          }
+        },
+        {
+          "id": "#4aB",
+          "row_id": "#4a",
+          "letter": "B",
+          "heading": "Extend domain model",
+          "raw_block": {
+            "start_character": 45891,
+            "end_character": 46423,
+            "sha256": "59a93de6c24ff9d872a75691a2fa6281e5d31ea847785f6d77897a11a9708905"
+          }
+        },
+        {
+          "id": "#4aC",
+          "row_id": "#4a",
+          "letter": "C",
+          "heading": "Extend CreateRegistrationsUseCase/RenewRegistrationsUseCase/DeleteRegistrationsUseCase",
+          "raw_block": {
+            "start_character": 46423,
+            "end_character": 48446,
+            "sha256": "d2a2330739a1808d2b9d85f63066db322a55d30428977d61232488be4a776c0c"
+          }
+        },
+        {
+          "id": "#4aD",
+          "row_id": "#4a",
+          "letter": "D",
+          "heading": "Merge endpoints for different registrations types to one and extend response and action checks",
+          "raw_block": {
+            "start_character": 48446,
+            "end_character": 53755,
+            "sha256": "3fc2a2904c4209267f83a1687d8b746ec5d46de092e543a25a9add445e8292fe"
+          }
+        },
+        {
+          "id": "#4aE",
+          "row_id": "#4a",
+          "letter": "E",
+          "heading": "Extend get endpoints GET /public-api/registrations/{registrationId}",
+          "raw_block": {
+            "start_character": 53755,
+            "end_character": 54536,
+            "sha256": "9b13b811d9f8cea84fb4a0af9d3bfe1d28249921e9a480c854c018e6231041b2"
+          }
+        },
+        {
+          "id": "#4aF",
+          "row_id": "#4a",
+          "letter": "F",
+          "heading": "Migrate existing agreements",
+          "raw_block": {
+            "start_character": 54536,
+            "end_character": 66935,
+            "sha256": "effad82d2249be016a0d74fa53752ee3a2e6f7fdda8d713a94a4a8b139fb4a62"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#4b",
+      "component": "prezius-register-ui",
+      "ff": "yes",
+      "raw_row": {
+        "start_character": 66945,
+        "end_character": 68198,
+        "sha256": "0b61bb2615c10236bcb218503aac8032d6abf828048e7d74d985191e3b0daadb"
+      },
+      "raw_description": {
+        "start_character": 67037,
+        "end_character": 68193,
+        "sha256": "3a0daefa0edcfcd163c8f66b7fddefe77b5a947abddbb123185a7575948d6456"
+      },
+      "sections": [
+        {
+          "id": "#4bA",
+          "row_id": "#4b",
+          "letter": "A",
+          "heading": "Add new tab \"Vereinbarungen\"",
+          "raw_block": {
+            "start_character": 67041,
+            "end_character": 68025,
+            "sha256": "3d7850f7330441e50228347287c10f74ccbc86523769d2e63a36e39f9d851111"
+          }
+        },
+        {
+          "id": "#4bB",
+          "row_id": "#4b",
+          "letter": "B",
+          "heading": "Detail view for agreements",
+          "raw_block": {
+            "start_character": 68025,
+            "end_character": 68188,
+            "sha256": "724f6b4e27c3cbedcc18713eeb282c8b208acaa03099e4a9c8ea33134fd98285"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#5",
+      "component": "prezius-audit-service",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 68198,
+        "end_character": 77045,
+        "sha256": "c1a6158027248e0c64196154225faf31df20eb61da791134d45ba647289924fb"
+      },
+      "raw_description": {
+        "start_character": 68283,
+        "end_character": 77040,
+        "sha256": "7f755f3e0edb32e97165f623d36859238c82a8f0afbecf7c920f356da33a05bd"
+      },
+      "sections": [
+        {
+          "id": "#5A",
+          "row_id": "#5",
+          "letter": "A",
+          "heading": "Consume new kafka event versions",
+          "raw_block": {
+            "start_character": 68287,
+            "end_character": 68899,
+            "sha256": "84b755c3dc9f1dd6d0d8571d099511a3e0e9ef548ccdcb2863c41610943f1b8a"
+          }
+        },
+        {
+          "id": "#5B",
+          "row_id": "#5",
+          "letter": "B",
+          "heading": "Update prezius-common",
+          "raw_block": {
+            "start_character": 68899,
+            "end_character": 69132,
+            "sha256": "f2ad8b5df66c4ab3d1da8504bcf93d5c0b8d63d002e4e47bc9705b3426f56ab0"
+          }
+        },
+        {
+          "id": "#5C",
+          "row_id": "#5",
+          "letter": "C",
+          "heading": "Add controlOffice new LegalBasis to auditcase",
+          "raw_block": {
+            "start_character": 69132,
+            "end_character": 70866,
+            "sha256": "fa4fdd94814e33c9dc18749fbf9109b97a9b99326db08d1d0a0de2540f357989"
+          }
+        },
+        {
+          "id": "#5D",
+          "row_id": "#5",
+          "letter": "D",
+          "heading": "Split employee roles by legalBasis and add tenant-based authorisation",
+          "raw_block": {
+            "start_character": 70866,
+            "end_character": 77035,
+            "sha256": "ee8b83d53d0ea78a48b6e6433f44f57826d93b81a4b780f95f616f9592a96fd3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#6",
+      "component": "prezius-audit-ui",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 77045,
+        "end_character": 77626,
+        "sha256": "786cb1c47f4feceee986fab659db75cd67973e7e3ec75fd5686b310cadd9f068"
+      },
+      "raw_description": {
+        "start_character": 77125,
+        "end_character": 77621,
+        "sha256": "f6819192d578285ba8b149681b08d1cbf453bc675c95091148372339421ba16e"
+      },
+      "sections": [
+        {
+          "id": "#6A",
+          "row_id": "#6",
+          "letter": "A",
+          "heading": "Create a deeplink to an auditCase detail view by applicationId",
+          "raw_block": {
+            "start_character": 77129,
+            "end_character": 77616,
+            "sha256": "652cbf5497fd150f09ade191aee727a2bcebd913b05f2173b4775a0642a45d8e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#7a",
+      "component": "prezius-billing-service",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 77626,
+        "end_character": 80601,
+        "sha256": "2509eb7e3ff7ec9d42889eca0626c2fabc73f5fde7a8a3ea0cac0e7447f32b9a"
+      },
+      "raw_description": {
+        "start_character": 77714,
+        "end_character": 80596,
+        "sha256": "97e133cc62a1fd13c3976b620c95255a454499485f1686773a2711b2fff48c86"
+      },
+      "sections": [
+        {
+          "id": "#7aA",
+          "row_id": "#7a",
+          "letter": "A",
+          "heading": "Consume new kafka event versions",
+          "raw_block": {
+            "start_character": 77718,
+            "end_character": 78331,
+            "sha256": "37e7d9de0f9cab71c54dd79dade30ece09693baf8d12cf07698ca603c387ca07"
+          }
+        },
+        {
+          "id": "#7aB",
+          "row_id": "#7a",
+          "letter": "B",
+          "heading": "Update prezius-common",
+          "raw_block": {
+            "start_character": 78331,
+            "end_character": 78564,
+            "sha256": "09cbe87d9dab87899c6f200ad534a14a015afd144622809d8140098b3b8f3f2a"
+          }
+        },
+        {
+          "id": "#7aC",
+          "row_id": "#7a",
+          "letter": "C",
+          "heading": "Set registration costs and payment deadline and controlOffice",
+          "raw_block": {
+            "start_character": 78564,
+            "end_character": 80360,
+            "sha256": "3e11091a74fc6c746ace6efec0ff7bc4b56fb7ad2f284eac5a42f454578b40f5"
+          }
+        },
+        {
+          "id": "#7aD",
+          "row_id": "#7a",
+          "letter": "D",
+          "heading": "Modify search endpoint GET /ui-api/invoices",
+          "raw_block": {
+            "start_character": 80360,
+            "end_character": 80591,
+            "sha256": "efebdabcee60483b6582513ff997acd3851cfc875383cfe44f1989dde52a1a6d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#7b",
+      "component": "prezius-billing-ui",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 80601,
+        "end_character": 81175,
+        "sha256": "2e9e907497d2a75ba2d69f804bec8ad6ef40eb02b4f753a09b09d2fa94fe2a7c"
+      },
+      "raw_description": {
+        "start_character": 80684,
+        "end_character": 81170,
+        "sha256": "2337c1f86090ea5a80afe6f870ac3211c1cc74bef5f2490f13c8903980523150"
+      },
+      "sections": [
+        {
+          "id": "#7bA",
+          "row_id": "#7b",
+          "letter": "A",
+          "heading": "Extend deeplink for main view",
+          "raw_block": {
+            "start_character": 80688,
+            "end_character": 81165,
+            "sha256": "8bbf9f4778d4ca32f426a800eb7b141049c9c086b2db54cc7a37e816a6786814"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#8",
+      "component": "prezius-input-service",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 81175,
+        "end_character": 88315,
+        "sha256": "368265bf7c18cbf48ceac5557f8571fec7c6a8fdd84287184fdd4d47cbdb5835"
+      },
+      "raw_description": {
+        "start_character": 81260,
+        "end_character": 88310,
+        "sha256": "19d8bc24f20155e8d32709566dc87caced059645c55f297d88c52d51ac86c285"
+      },
+      "sections": [
+        {
+          "id": "#8A",
+          "row_id": "#8",
+          "letter": "A",
+          "heading": "Consume new kafka event versions",
+          "raw_block": {
+            "start_character": 81264,
+            "end_character": 84076,
+            "sha256": "178e6d4d2475a9fa25513204c01f4d034da658f480ca2f4e157dc7058890d6f8"
+          }
+        },
+        {
+          "id": "#8B",
+          "row_id": "#8",
+          "letter": "B",
+          "heading": "Add new DocumentType APPLICATION_CONTRACT and its role",
+          "raw_block": {
+            "start_character": 84076,
+            "end_character": 84814,
+            "sha256": "775831b1424cf9cf2d43e7e3792c08aa3144bc33802d876eba73cf7804042cc9"
+          }
+        },
+        {
+          "id": "#8C",
+          "row_id": "#8",
+          "letter": "C",
+          "heading": "Add new LockAndAddDocumentsUseCase and consume new event version to set controlOffice",
+          "raw_block": {
+            "start_character": 84814,
+            "end_character": 88305,
+            "sha256": "7a589606a5cb4e407acaae8bceb54c1df621f9b87b80d64af21cfb453930f7e8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#9",
+      "component": "prezius-input-ui",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 88315,
+        "end_character": 89298,
+        "sha256": "ea5718b6958b1edaae93aa5c68d28e4498886bf6da73beb9f01281c37d50e758"
+      },
+      "raw_description": {
+        "start_character": 88395,
+        "end_character": 89293,
+        "sha256": "aeca1e1b03aa2e24616a12147158710e3ca67d02df87093c28afb35d120e72a6"
+      },
+      "sections": []
+    },
+    {
+      "id": "#10",
+      "component": "prezius-document-service",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 89298,
+        "end_character": 90879,
+        "sha256": "ae0e24c743535cc873f8804e887e1d47741a78b749aa57902ff7ef9f5c6639a7"
+      },
+      "raw_description": {
+        "start_character": 89387,
+        "end_character": 90874,
+        "sha256": "b473bb5c7c94825f4e2d95a330893a293506589ba217adb19ee68c01a0639580"
+      },
+      "sections": [
+        {
+          "id": "#10A",
+          "row_id": "#10",
+          "letter": "A",
+          "heading": "Consume new kafka event versions",
+          "raw_block": {
+            "start_character": 89391,
+            "end_character": 90636,
+            "sha256": "a469a70a40ad53268c36a76f10c2bd8da028a4cdb5a7e6f48b23f41c66fb61dc"
+          }
+        },
+        {
+          "id": "#10B",
+          "row_id": "#10",
+          "letter": "B",
+          "heading": "Update prezius-common",
+          "raw_block": {
+            "start_character": 90636,
+            "end_character": 90869,
+            "sha256": "184cf2f2646b8d1d311614e1e5de47ae3fea08fc783bc05d1cb42d207fd6ff48"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#11",
+      "component": "prezius-order-service",
+      "ff": "yes",
+      "raw_row": {
+        "start_character": 90879,
+        "end_character": 94272,
+        "sha256": "5a2a2bb8c6d5362f3d1052a7a429b95828cee5a729812bb0b7406b9f0cfa42db"
+      },
+      "raw_description": {
+        "start_character": 90966,
+        "end_character": 94267,
+        "sha256": "4fda42f5339edfb6bf15afadf9449ae74e64afd490f05b9d3a56cc9277b808e3"
+      },
+      "sections": [
+        {
+          "id": "#11A",
+          "row_id": "#11",
+          "letter": "A",
+          "heading": "Extend domain model by AgreementReference",
+          "raw_block": {
+            "start_character": 90970,
+            "end_character": 91441,
+            "sha256": "fd2dd6db735bcd937c22232a612e7a4a76858567e62dd4fd6ec3b0eabf7ec9d0"
+          }
+        },
+        {
+          "id": "#11B",
+          "row_id": "#11",
+          "letter": "B",
+          "heading": "Create SynchronizeAgreementReferenceUseCase",
+          "raw_block": {
+            "start_character": 91441,
+            "end_character": 91781,
+            "sha256": "9d630023d2ac536a5dc514afa56077271335034480ab9d52e814ff7d6b1dad99"
+          }
+        },
+        {
+          "id": "#11C",
+          "row_id": "#11",
+          "letter": "C",
+          "heading": "Replace contract config by agreementReferences",
+          "raw_block": {
+            "start_character": 91781,
+            "end_character": 94262,
+            "sha256": "ec677ed260c9d5924d81aad6f05117d7e24043ab70176d97026c19d37daa3899"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#12",
+      "component": "autorisaziun-permit-service",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 94272,
+        "end_character": 95431,
+        "sha256": "052fe0114af55c80db530f70279b5dc06a8c674ed8c55c6fd089e4f429d8c814"
+      },
+      "raw_description": {
+        "start_character": 94463,
+        "end_character": 95426,
+        "sha256": "4555741496e09fc4ee30a9cb2e6f910d90ed3d0d9589a203dfac7f468008c8a1"
+      },
+      "sections": []
+    },
+    {
+      "id": "#13",
+      "component": "Kafka Events",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 95431,
+        "end_character": 100955,
+        "sha256": "50c0226bf913a5597da925dd8194e5a345685e209cd0506e5077159ee2c9f048"
+      },
+      "raw_description": {
+        "start_character": 95495,
+        "end_character": 100950,
+        "sha256": "3e210a912d1602ce22590418bb70229908620cb530acbc685991b8d50f893a97"
+      },
+      "sections": [
+        {
+          "id": "#13A",
+          "row_id": "#13",
+          "letter": "A",
+          "heading": "Extend events by controlOffice",
+          "raw_block": {
+            "start_character": 95499,
+            "end_character": 98019,
+            "sha256": "376ef127bb8ed41323b2c2893514f048c700b48e474b5060e4e8a55ba8830fea"
+          }
+        },
+        {
+          "id": "#13B",
+          "row_id": "#13",
+          "letter": "B",
+          "heading": "Extend events by new agreement type",
+          "raw_block": {
+            "start_character": 98019,
+            "end_character": 100945,
+            "sha256": "59cd10a9095221e557fd69817e9b86d3f7f7247d9a011cf74b3ddfba4b454e80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "#14",
+      "component": "PAMS profiles",
+      "ff": "no",
+      "raw_row": {
+        "start_character": 100955,
+        "end_character": 108956,
+        "sha256": "16fd9e5102eba58c6c5caa34efd17c417a38292b85ba5e68831fb715333f43a0"
+      },
+      "raw_description": {
+        "start_character": 101071,
+        "end_character": 108951,
+        "sha256": "ec411c4b42f02027271625bde9ca98e530d6d0e60369c8fe3f9c3ad60b53b5a9"
+      },
+      "sections": []
+    }
+  ],
+  "planned_changed_existing_points": [
+    "#1B",
+    "#2A",
+    "#2B",
+    "#2F",
+    "#3E",
+    "#3F",
+    "#4bB",
+    "#8A",
+    "#9"
+  ],
+  "planned_added_points": [
+    "#2I",
+    "#8D",
+    "#10C"
+  ],
+  "planned_changed_parent_rows": [
+    "#1",
+    "#10",
+    "#2",
+    "#3",
+    "#4b",
+    "#8",
+    "#9"
+  ],
+  "unchanged_parent_rows": [
+    "#4a",
+    "#5",
+    "#6",
+    "#7a",
+    "#7b",
+    "#11",
+    "#12",
+    "#13",
+    "#14"
+  ],
+  "unchanged_existing_sections": [
+    "#1A",
+    "#2C",
+    "#2D",
+    "#2E",
+    "#2G",
+    "#2H",
+    "#3A",
+    "#3B",
+    "#3C",
+    "#3D",
+    "#4aA",
+    "#4aB",
+    "#4aC",
+    "#4aD",
+    "#4aE",
+    "#4aF",
+    "#4bA",
+    "#5A",
+    "#5B",
+    "#5C",
+    "#5D",
+    "#6A",
+    "#7aA",
+    "#7aB",
+    "#7aC",
+    "#7aD",
+    "#7bA",
+    "#8B",
+    "#8C",
+    "#10A",
+    "#10B",
+    "#11A",
+    "#11B",
+    "#11C",
+    "#13A",
+    "#13B"
+  ],
+  "preservation": "All other existing text is verbatim; #9 is append-only; accurate paragraphs inside changed sections are preserved."
+}

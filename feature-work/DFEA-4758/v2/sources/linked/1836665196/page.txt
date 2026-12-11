@@ -1,0 +1,615 @@
+art_feature
+Feature Beschreibung
+| Titel des Features | EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung
+| Link zum gleichnamigen Feature in Jira |
+Jiraissuekey,summary,issuetype,created,updated,duedate,assignee,reporter,priority,status,resolutionkey,summary,type,created,updated,due,assignee,reporter,priority,status,resolutionedb5d89c-a7c0-3ad9-8d19-5c4797a2779fDFEA-4916
+| Link zum (führenden) Portfolio Epic in Confluence |
+Jiraissuekey,summary,issuetype,created,updated,duedate,assignee,reporter,priority,status,resolutionkey,summary,type,created,updated,due,assignee,reporter,priority,status,resolutionedb5d89c-a7c0-3ad9-8d19-5c4797a2779fBAZGEPIC-68
+| Link zu weiteren betroffene Portfolio Epics in Confluence (falls relevant) | (Hier die Links zu weiteren betroffenen Portfolio Epics in Confluence einfügen)
+| Link zu den betroffenen Test Cases in Jira (Zephyr Scale) | (Hier die Links zu den betroffenen Test Cases in Jira (Test Managment for Jira) einfügen)
+| Verantwortlicher Epic Owner |
+| Verantwortlicher Feature Architekt |
+| End-zu-End Fach Verantwortung |
+| Test Accountable | (Wer ist für den Test des Features verantwortlich?)
+| Bearbeitungsstatus (optional) |
+RedRequirements Architektur
+| Funktionale Anforderung (optional) | (Kann verwendet werden, um auf Ursprungsquellen von Anforderungen hinzuweisen)
+|
+Releaseverantwortliche/r
+|
+(Team/PO/RM, z. Bsp. Suvretta/Joel Sidler)
+|
+Zeitraum Release/Aktivierung
+| (Definitiver oder provisorischer Zeitraum)
+BlueCheck Fach Architektur YellowVSC Check GreenReady
+art_checklist
+Value Stream Check
+| Check (@Person // Datum) | Bemerkung
+| Vor der Umsetzung durch den ART → Voraussetzung für Status R4Backlog |
+|
+32
+incomplete
+Freigabe Value Stream Owner
+|
+|
+33
+incomplete
+Freigabe Value Stream Manager
+|
+|
+34
+incomplete
+Freigabe Value Stream Architekt
+|
+|
+35
+incomplete
+Freigabe Epic Owner
+47
+a2552646-e1a6-439c-b4af-244a0ee8d006
+incomplete
+Freigabe Fach
+|
+|
+36
+incomplete
+Freigabe Feature Architekt
+|
+|
+37
+incomplete
+Freigabe Service Manager
+|
+|
+38
+incomplete
+Freigabe Product Owner(s)
+|
+|
+39
+incomplete
+Geben Sie Ihre Aufgabe hier ein, verwenden Sie "@", um sie einem Benutzer zuzuweisen, und "//", um ein Fälligkeitsdatum auszuwählen
+| (Falls sinnvoll können noch weitere, feature-spezifische Check-Boxen ergänzt werden)
+| Nach der Umsetzung durch den ART → Voraussetzung für den Status Validating |
+|
+40
+incomplete
+fachliche Freigabe (Feature Owner, Epic Owner, End-zu-End Fach Verantwortung)
+|
+art_anforderung
+Anforderung
+|
+Kurzbeschreibung
+|
+Mit diesem Feature werden folgende Funktionalitäten implementiert:
+Geschäftspartner und Mitarbeitende EMK sehen bestehende Vereinbarungen in Prezius Info (Übersicht, Detail, Dokumente, Deaktivierung, Erneuerung beantragen).
+Bestehende Vereinbarungen aus dem Config-File werden migriert, das Config-File wird abgelöst.
+Für Vereinbarungsgesuche (Registrierung und Erneuerung) wird automatisch ein Audit erstellt; Kontrollämter können manuelle Audits für Vereinbarungsinhaber anlegen.
+Prezius erstellt für Vereinbarungsgesuche und manuelle Audits die Rechnung teil- oder vollautomatisch. Mitarbeitende EMK vervollständigen Rechnungsentwürfe und geben sie frei.
+Gesuch, Audit und Rechnung sind gegenseitig verlinkt; Zahlungseingang, Stornierung und Rückerstattung wirken auf den Status von Gesuch und Audit.
+Die Funktionalität zur Erstellung manueller Rechnungen bleibt unverändert (DFEA-4857).
+Grundlage: Abhängigkeiten Gesuch und Rechnung (DFEA-4916) - VS E - Service Edelmetallkontrolle - Confluence
+trueUnbenanntes Diagramm-1795188603143falseautotoptrue12117824
+|
+Nutzenhypothese
+|
+Abwicklung von Audits für Geschäftspartner mit Vereinbarungen in allen EMK Ämtern
+Ablösung manuell gepflegtes Config-File
+Einheitliche, durch Prezius erstellte Verrechnung für Vereinbarungsgesuche und manuelle Audits ohne manuelle Rechnungserstellung ausserhalb des Prozesses
+|
+Betroffene Systeme (Feature Architektur) -
+|
+truedfea-4758-architecturefalseautotoptrue188114421
+Extend existing services; no new microservices. The diagram follows DFEA-3319: dashed SCS boundaries contain separate backend and UI components, with only the main integrations shown. Backend and UI changes are separated below. New use cases are not specified here and need to be defined during detailed preparation. FF? refers to the new user-facing functionality, not background processing.
+Architecture references: DaziT Architecture DoR and Prezius Kafka messaging.
+| # | Component | FF? | Description
+| 1a | prezius-application-scs
+Domain / use cases | No |
+Agreement applications and renewals
+A) Modify creation and start options
+CreateApplicationUseCase, DetermineStartOptionsUseCase: support all three agreement types and office-derived tenant; enforce uniqueness globally per business partner/type. Agreement renewals use the full workflow, not the current short renewal flow.
+B) Modify submission, payment and approval
+SubmitApplicationUseCase, CompleteCustomerActionsUseCase, AcceptApplicationUseCase, MarkApplicationsAsPaidUseCase: apply agreement document rules and require payment before audit creation.
+SubmitForApprovalUseCase, ApproveApplicationUseCase, CancelApplicationUseCase: require a completed audit and uploaded final contract; retain linked cancellation. Allow a pending renewal to finish after the existing agreement expires. Reuse audit-result processing from DFEA-3319.
+C) Modify queries and document tracking
+SearchApplicationsUseCase, DetermineAvailableActionsUseCase, DetermineProgressUseCase, MarkDocumentsAsUploadedUseCase, SynchronizeRegistrationReferenceUseCase: extend agreement metadata, permissions, progress, completeness and registration links. Expose office/tenant in public application details for Audit and Input.
+Use cases need to be defined for any missing file-deletion tracking required to keep application completeness correct.
+| 1b | prezius-application-ui | Yes |
+Application start, overview and detail views
+Add the agreements tile and type/office selection; extend new/renewal views, office filters, actions, documents, banners and progress.
+Link to Audit using the application ID, including other audit-bearing application types. Recognize tenant-scoped grants in navigation and route guards.
+| 2a | prezius-audit-scs
+Domain / use cases | No |
+Application-linked and manual agreement audits
+A) Modify audit creation
+CreateApplicationAuditCaseUseCase, CreateManualAuditCaseUseCase: add an agreement category, office/tenant and agreement-holder eligibility. Reuse the Register eligibility REST lookup from DFEA-3319; no agreement projection in Audit.
+Add a consumer of PreziusApplicationReadyForApprovalEvent on prezius-application-ready-for-approval-event to create agreement audits after payment. Exclude agreements from the earlier PreziusApplicationAcceptedEvent trigger on prezius-application-accepted; preserve other audit types.
+B) Modify access, actions and review
+SearchAuditCasesUseCase, GetAuditCaseQuery, DetermineAvailableAuditCaseActionsUseCase, ResolveInfobannerUseCase, StartAuditCaseUseCase and scheduling use cases: enforce tenant/category/operation permissions and agreement-specific actions and banners.
+SubmitDocumentsForReviewUseCase, TrackFileUploadUseCase, TrackFileDeletionUseCase, CloseAuditCaseUseCase: reuse application evidence for linked agreement audits. Only these linked audits bypass the fresh-upload requirement; both linked and manual agreement audits may close without a final report. Other review conditions remain.
+C) New functionality
+Use cases need to be defined to resolve and authorize an audit by application ID for the deeplink. Add the corresponding REST lookup; no audit-created event or application-side audit-ID projection.
+| 2b | prezius-audit-ui | Yes |
+Audit overview, creation and detail views
+Add agreement-audit selection, tenant-filtered eligible partners and office/category-aware actions. Extend evidence links, banners and optional-report handling.
+Resolve the application-ID deeplink, authorize access and show an explicit not-yet-available state before asynchronous audit creation.
+| 3a | prezius-register-scs
+Domain / use cases | No |
+Register as the agreement source of truth
+A) Extend the domain model
+Add agreement registrations for preinspection, certified material and domicile hallmarking: business partner, AH business ID, office/tenant, validity, active/inactive state and history. Global uniqueness per partner/type; three-year validity and a reminder three months before expiry.
+B) Modify lifecycle and queries
+CreateRegistrationUseCase, RenewRegistrationsUseCase, DeleteRegistrationsUseCase, ProcessExpiredRegistrationsUseCase, NotifyAboutUpcomingExpirationUseCase: support agreements through the existing approval and registration lifecycle. Ensure renewal, deactivation and expiry publish registration updates.
+SearchRegistrationsUseCase, GetRegistrationQuery, GetEligibleBusinessPartnerIdsQuery: add private agreement reads, tenant-filtered audit eligibility and employee deactivation permissions. Extend public REST details with agreement type, owner, office/tenant, state and validity.
+Reuse PreziusApplicationApprovedEvent on prezius-application-approved-event to create/renew agreements. Keep PreziusRegistrationCreatedEvent / prezius-registration-created-event and PreziusRegistrationUpdatedEvent / prezius-registration-updated-event as reference notifications, not full agreement-state events.
+C) New functionality
+Use cases need to be defined to import existing configured/legacy agreements with their dates, office and history, and provide notifications or replay for initial Order synchronization.
+| 3b | prezius-register-ui | Yes |
+Agreement overview and detail views
+Add private business-partner and employee agreement tabs, tables/filters, detail/history, Output links and permitted document/deactivation actions. No anonymous agreement search.
+Add renewal with fixed agreement type and selectable office; permit completion after the previous agreement expires.
+| 4a | prezius-order-scs
+Domain / use cases | No |
+Synchronize agreements instead of reading contract properties
+A) Modify order eligibility
+CreateHallmarkingOrderUseCase, UpdateHallmarkingOrderUseCase, GetBusinessPartnersUseCase, SetOrderStatusSentUseCase and BusinessPartnerContractService: use active, unexpired agreements across offices in the same tenant.
+Keep certified-material certificate checks unchanged; preinspection has no certificate check. Expose pricing eligibility separately in order REST data used by Billing.
+B) New functionality
+Use cases need to be defined to synchronize and initialize/rebuild a local agreement projection. Add consumers of the existing registration-created/updated events; fetch full details from Register REST and store agreement ID/type, partner, tenant, state and validity.
+Replace certifiedMaterialContracts and clientHallmarkingLocationContracts only after import and synchronization are complete. Preserve unrelated intermediary relationship configuration.
+| 4b | prezius-order-ui | Yes |
+Hallmarking order form
+Extend material and hallmarking-location choices to use tenant-specific agreement eligibility. Support preinspection without implying certified-material certificate checks.
+| 5 | prezius-billing-scs
+Use cases / fee display | No |
+Agreement invoicing exception and order pricing
+A) Modify application invoicing
+CreateInvoiceItemForApplicationUseCase: do not automatically invoice agreement applications. The required payment-confirmation path remains open.
+B) Modify order pricing
+CreateInvoiceItemForOrderUseCase, GetHallmarkingFeeSummaryQuery and HallmarkingPositionCalculationService: apply reduced conformity-assessment pricing for preinspection or certified-material agreements; retain domicile hallmarking reductions. Update fee displays.
+Use extended Order REST data, not a Billing agreement projection. Existing PreziusOrderSealedEvent on prezius-order-sealed-event remains the invoice trigger; no agreement payload or new event is required.
+| 6a | prezius-input-scs
+Document use cases | No |
+Agreement evidence and final-contract handling
+A) Modify contexts and document access
+CreateContextAndDocumentsUseCase, AddDocumentsForExistingContextUseCase, LockDocumentsUseCase, ResetDocumentsUseCase, ConfirmContextUseCase: add agreement document categories and office/tenant metadata, including NE document mappings.
+UploadFileUseCase, DeleteFileUseCase, DownloadFileUseCase and document listing: apply lifecycle and tenant permissions, with internal/external classification.
+Linked agreement audits share application evidence; manual audits keep separate contexts. Ready-for-approval handling must leave final-contract upload and permitted audit document operations available.
+B) Extend existing integrations
+Extend agreement routing for PreziusApplicationCreatedEvent on prezius-application-created-event, application/registration lifecycle events and DFEA-4727 audit events. Obtain office/tenant from authoritative REST details instead of a fixed office.
+Reuse PreziusFileUploadedEvent / prezius-file-uploaded-event and PreziusFileDeletedEvent / prezius-file-deleted-event; new document categories do not require new generic file-event types.
+| 6b | prezius-input-ui | Yes |
+Application, audit and registration input views
+Add agreement evidence/final-contract collectors, instructions and form links. Extend origin/back-links, employee tenant access, internal/external classification and lifecycle-dependent actions.
+| 7 | prezius-document-service | No |
+Publish the uploaded agreement contract and external attachments
+A) Modify publication and event routing
+PublishFileForBusinessPartnerUseCase: use the agreement business ID, owner and office/tenant. Extend both existing registration-created/updated consumers; exclude agreements from inappropriate CreateRegistrationCertificateUseCase processing.
+B) New functionality
+Use cases need to be defined to associate final-contract files from the approved application with the resulting agreement and publish them and external attachments through Chartera Output. Internal documents stay internal; no generated contract template is assumed.
+Reuse Input download REST and the existing Output API: PUT /docbox-adapter-service/api/v1/customer-documents/{doc-type-id}/{source-id}.
+| 8 | Shared types / authorization / configuration | No |
+Agreement types and tenant-scoped access
+prezius-common and dazit-message-type-registry: add the third agreement type and compatible enum/mapper updates; extend document, office and audit mappings, including NE codes. Reuse existing event types.
+Reuse PreziusAuthorizationService/AuthorizationInfo tenant grants. Extend Application, Audit and Register checks by tenant, category and operation; enforce them in searches, direct reads, actions, files and audit-ID resolution. Tenant-only employees must not receive unrelated licence-audit access.
+Extend PAMS/Keycloak and prezius-oauth-mock-server mappings for dbgr_emk_fachadmin, dbgr_emk_experte and NE_emk_admin. Update shared navigation, service-client grants, Kafka ACLs and nivel-prezius-* configuration. BOTH means BAZG plus NE, not a third tenant.
+Reuse notification transport for agreement lifecycle/reminder messages. Extend prezius-automated-tests for agreement lifecycle, asymmetric tenant rights, document publication, audit/payment and order eligibility. No new agreement projection in Audit, Billing, Validation or Hallmarking.
+| 9 | Release | Yes |
+Feature flag DFEA_4758_AGREEMENTS
+DFEA_4758_AGREEMENTS hides new user-facing functionality in Application, Register, Audit, Input and Order. Existing functionality remains available when it is off.
+Do not gate background synchronization, migration, document publication or pricing integrations. Authorization remains independent of the flag.
+Deploy compatible APIs/contracts/consumers, import existing agreements and verify the Order projection before removing contract properties. Activate new applications only after DFEA-3319/4727 and payment confirmation are ready.
+Authorization scope (8)
+| Actor | Applications / audits | Register agreements | Documents
+| Central office | Read BOTH/all categories; edit BAZG/all categories. | Read and deactivate BOTH. | Read/edit BOTH, subject to lifecycle rules.
+| BAZG expert | Read/edit BAZG agreement category only. | Read BOTH; deactivate BAZG. | Application/audit reads BAZG; register reads BOTH; edits BAZG.
+| NE admin | Read/edit NE agreement category only. | Read BOTH; deactivate NE. | Application/audit reads NE; register reads BOTH; edits NE.
+| Business partner | Own objects only. | Own agreements only. | Own documents under category/status rules; external documents through Output.
+Dependencies and open architecture questions
+Payment confirmation (1a/2a/5): activation blocker. Agreement applications require payment but have no automatic invoice. Current manual invoices use a random billable ID and MANUAL kind; the Application consumer of PreziusInvoicePaidEvent on prezius-invoice-paid requires the real application ID and APPLICATION kind. Define the confirmation/linking mechanism; manual billing extensions belong to DFEA-4857.
+Audit prerequisites (1a/2a/6a): DFEA-3319 supplies the audit lifecycle, eligibility lookup and result/cancellation processing. DFEA-4727 supplies document review, file tracking and Input/progress UI. Extend these capabilities, do not rebuild them or assume all planned parts are already on master. Use the released dependency descriptors for audit topic names.
+Migration and validity (3a/4a): verify the migration spreadsheet and exact status transitions, which were unavailable during the original analysis. Define renewal start/end dates, especially when completed after expiry.
+Agreement combinations and office assignment (2a/4a): decide precedence for simultaneous preinspection/certified-material agreements and office selection for manual audits where agreements span offices. Confirmed: existing certified-material certificate checks remain unchanged.
+Detailed preparation: define the new use cases, audit lookup URI, final DTO/enum names and compatible schema versions. No new microservices or standalone agreement-state/audit-created events are planned.
+Acceptance criteria mapping
+| Criteria on the existing feature page | Architecture references
+| AK1.0; AK4.10 | 4a, 4b, 5, 8
+| AK1.1.A; AK1.1; AK4.1.A | 1a, 2a, 3a, 6a, 8
+| AK1.2; AK1.3; AK1.4 | 1a, 3a, 4a
+| AK1.5; AK5.1 | 1a, 2a
+| AK2.1; AK2.1.A; AK2.2; AK2.3; AK2.5; AK2.6; AK2.7; AK2.8; AK2.9; AK2.12; AK3.1; AK3.2; AK3.5 | 1a, 1b, 2a, 6a, 8, 9
+| AK2.10 | 1a, 2a, 5; payment path open
+| AK2.11; AK3.3; AK3.4; AK3.6 | 1a, 1b, 6a, 6b, 7
+| AK4.1; AK4.2; AK4.3; AK4.4; AK4.5; AK4.6; AK4.7; AK4.7.1; AK4.8; AK4.8.A; AK4.9 | 3a, 3b, 4a, 6a, 6b, 7, 8, 9
+| AK5.2; AK5.3; AK5.4; AK5.6; AK5.7 | 2a, 2b, 6a, 6b, 8, 9
+Publication: upload the diagram and use its actual attachment revision in the macro (1 for first publication). Replace only the existing architecture-cell content; leave the rest of the feature page unchanged.
+| Datenarchitektur |
+Betrifft dieses Feature eines der folgenden Themen:
+Prozessartefakte ()
+46
+incomplete
+Ja
+2
+complete
+Nein
+Geschäftspartnerrollen
+3
+incomplete
+Ja
+4
+complete
+Nein
+Benutzerprofile, AD-Gruppen (Berechtigungen)
+5
+incomplete
+Ja
+6
+complete
+Nein
+Anderen Datenthemen, die eine Abstimmung mit der Datenarchitektur benötigen
+7
+incomplete
+Ja
+8
+complete
+Nein
+Wende dich bei "Ja" an die Datenarchitektur architektur@bazg.admin.ch
+9
+incomplete
+Freigabe durch erfolgt
+|
+Anforderungen UI / Quadrel -
+|
+--> Figma Vereinbarungen
+art_akzeptanz
+Akzeptanzkriterien
+Funktionale Akzeptanzkriterien
+Hinweis zur Aufteilung: AK4.x (Prezius Info) und AK5.x (Audits) stammen aus dem ursprünglichen DFEA-4758. Die Verweise AK1.x–AK3.x beziehen sich auf DFEA-4758. Neue AKs zur Verrechnung sind als AK6.x nummeriert.
+| Id | Funktionales Akzeptanzkriterium | Ergebnis Testing | Bemerkungen (z.B. Link zu BUC, Anforderungen usw.)
+| Vereinbarungen in Prezius Info
+| AK4.0 |
+(Prozesse und Statusdiagramme)
+trueEMK Statusnetzwerk Vereinbarungen DFEA-4916false400autotoptrue303432291 | |
+| AK4.1 |
+(GP eingeloggt Tab "Meine Vereinbarungen")
+Angenommen ein eingeloggter GP betrachtet Prezius Info,
+wenn er über mindestens eine Vereinbarung verfügt,
+dann wird ihm in der Übersichtsseite in register-scs neben "Meine Marken/ Bewilligungen" ein neuer Tab angezeigt:
+"Meine Vereinbarungen"
+Es öffnet sich eine Tabellenansicht:
+Tabelle mit Spalten
+"Nummer" (ID-Vereinbarung)
+Typ (Vereinbarung [ABC] - Typen gemäss AK1.0)
+Inhaber (Geschäftspartner)
+Zuständiges Kontrollamt (Gewähltes Amt gemäss AK2.2, bzw. gemäss Migration AK4.8.A)
+Datum Abschluss (Datum Eintragung der Vereinbarung)
+Datum Gültig bis
+Status (Aktiv/ Inaktiv)
+Filter:
+Nummer
+Typ
+Inhaber
+Zuständiges Kontrollamt
+Datum Abschluss (Range)
+Datum Gültig bis (Range)
+Status
+| |
+---
+für Steuerung der Sichtbarkeit von Vereinbarungen neuer Tab anstatt gleiche Liste
+| AK4.1.A |
+(Sichtbarkeit Vereinbarungen)
+Ein GP kann nur seine eigenen Vereinbarungen einsehen.
+| |
+| AK4.2 |
+(EMK View Tab "Vereinbarungen")
+Angenommen Mitarbeitende EMK* betrachten Prezius Info,
+dann wird ihnen der Tab "Vereinbarungen" angezeigt:
+Es öffnet sich eine Tabellenansicht
+Tabelle mit Spalten
+"Nummer" (ID-Vereinbarung)
+Typ (Vereinbarung [ABC] - Typen gemäss AK1.0)
+Inhaber (Geschäftspartner)
+Zuständiges Kontrollamt (Gewähltes Amt gemäss AK2.2, bzw. gemäss Migration AK4.8.A)
+Datum Abschluss (Datum Eintragung der Vereinbarung)
+Datum Gültig bis
+Status (Aktiv/ Inaktiv)
+Filter:
+Nummer
+Typ
+Inhaber
+Zuständiges Kontrollamt
+Datum Abschluss (Range)
+Datum Gültig bis (Range)
+Status
+---
+Sichtbarkeit gemäss DFEA-4758 AK1.1: alle EMK-Rollen sehen BOTH (alle Vereinbarungen).
+| |
+---
+für Steuerung der Sichtbarkeit von Vereinbarungen neuer Tab anstatt gleiche Liste
+| AK4.4 |
+(Status Vereinbarung)
+Mögliche Status
+Aktiv
+Inaktiv
+| |
+| AK4.5 |
+(Detailansicht Vereinbarung GP)
+Angenommen Geschäftspartner betrachten die Detailseite mit folgendem Aufbau angezeigt:
+Header:
+Status
+Nummer (gemäss fachlicher ID)
+Typ
+Datum Registriert
+Zuständiges Kontrollamt
+Aktionen:
+Dokumente abrufen
+Erneuerung beantragen
+Kachel mit GP Informationen
+Änderungshistorie
+Vorschau
+| |
+| AK4.6 |
+(GP Aktion "Dokumente abrufen")
+Angenommen ein eingeloggter Geschäftspartner betrachtet die Detailansicht einer seiner Vereinbarungen
+dann kann er via Aktion "Dokumente abrufen" die zugehörigen Dokumente in Chartera Output abrufen.
+| |
+| AK4.7 |
+(EMK Aktionen in Detailansicht )
+Angenommen Mitarbeitende EMK betrachten die Detailansicht einer Vereinbarung (Aufbau gemäss AK4.5)
+dann haben sie folgende Optionen
+Dokumente verwalten
+Vereinbarung deaktivieren
+Wenn Mitarbeitende EMK die Aktion "Vereinbarung deaktivieren"** wählen, erscheint ein Dialog angezeigt
+"Vereinbarung deaktivieren"
+Soll die vorliegende Vereinbarung wirklich deaktiviert werden? Dieser Vorgang ist unwiderruflich.
+Wenn mit "Vereinbarung deaktivieren" bestätigt wird,
+dann die Vereinbarung auf den Status "Inaktiv" gesetzt.
+Vorschau
+Wenn Mitarbeitende EMK die Aktion "Dokumente verwalten" wählen
+dann können sie analog zu DFEA-3318 Dokumente hochladen, als intern/ extern klassifizieren.
+Externe Dokumente werden dem GP via Chartera Output zur Verfügung gestellt.
+---
+Deaktivieren nur für berechtigte EMK Group (DFEA-4758 AK1.1: EMKA nur eigene Gruppe, ZEMK alle). Für andere Rollen ist die Aktion ausgegraut.
+| |
+| AK4.7.1 |
+(Benachrichtigung bei Deaktivierung)
+GP erhält Benachrichtigung gemäss 3a) Delete registrations - System Prezius - Confluence
+| |
+| AK4.10 |
+(Abhängigkeiten Contract - Order)
+Eine Vereinbarung gilt EMK weit
+Wenn ein GP eine Vereinbarung mit zuständigem Kontrollamt Chiasso abgeschlossen/ vorliegen hat
+dann gilt diese auch für EMK Dienstleistungen an anderen Standorten der gleichen Gruppe gemäss AK1.1.A
+| |
+| Audits
+| AK5.1 |
+(Audit-Pflicht + Erstellen Audit Case)
+Angenommen ein audit-pflichtiges Gesuch (inklusive Neuregistrierung und Erneuerung von Vereinbarungen) wird durch die EMK angenommen (Wechsel SUBMITTED → AWAITING PAYMENT),
+dann wird ein neuer Audit-Case im Status PLANNING mit Audit-Typ „Audit Vereinbarungen“ angelegt.
+Vorschau
+| |
+| AK5.2 |
+(Kontrollamt kann Audit anlegen)
+Alle Kontrollämter können manuelle Audits anlegen.
+Wenn Mitarbeitende der Rollen
+NE_ emk _admin (Kontrollamt)
+dbgr_ emk _experte (Kontrollamt)
+die Aktion "Audit anlegen" wählen,
+dann öffnet sich ein Dialog mit zwei Dropdown-Menüs
+Geschäftspartner (Dropdown)*
+Audit-Typ ist mit "Audit Vereinbarungen" read-only vorausgefüllt
+"Abbrechen"
+"Audit anlegen"
+*Die Auswahl der Geschäftspartner beschränkt sich auf Vereinbarungsinhaber
+---
+Neuer Audit Typ "Audit Vereinbarungen" zur Formularsteuerung
+Der Audit-Prozess bleibt wie in definiert (Berichte, wenn vorhanden, verbleiben intern wie bei EMKG)
+Mit „Audit anlegen“ erstellt Prezius den Rechnungsentwurf.
+| |
+| AK5.3 |
+(Infobanner)
+Gemäss Umsetzung mit DFEA-4727 / DFEA-3319
+Ausnahme . Für Vereinbarungsgesuch ist nur folgendes Infobanner ohne Prüfung weiter Bedingungen relevant:
+| Status | Titel | Inhalt | Farbe | Bedingung
+| AUDIT ONGOING | Audit abschliessen |
+Wenn alle offenen Prüfungen durchgeführt wurden, ist dieses Audit bereit für den Abschluss.
+|
+Gelb
+|
+| CLOSED | Auditkosten erfassen | Das Audit ist abgeschlossen. Erfassen Sie die Auditkosten im Rechnungsentwurf und geben Sie die Rechnung frei: [Link Rechnung] | Gelb | Rechnungsentwurf offen
+| CLOSED | Audit beendet | Das vorliegende Audit wurde erfolgreich abgeschlossen. | Grün | Rechnung versendet oder bezahlt
+| |
+| AK5.4 |
+(Fortschritttabelle)
+Gemäss Umsetzung mit DFEA-4727 / DFEA-3319
+| |
+| AK5.6 |
+(Dokumente verwalten)
+Angenommen ein Audit befindet sich im Status REVIEWING DOCUMENTS oder AUDIT ONGOING und ein Geschäftspartner wählt Aktion "Dokumente verwalten"
+dann wird der input-scs mit folgenden Inhalten angezeigt
+Guten Tag
+Für die Durchführung des Audits werden Nachweise benötigt. Die notwendigen Informationen zu den benötigten Unterlagen finden Sie im Formular.
+Formular herunterladen: [Link Audit-Formular für Audit-Typ mit Titel gemäss URL unten]
+Weiteres Vorgehen:
+Bitte laden Sie zunächst das Formular herunter.
+Stellen Sie dann bitte alle notwendigen Unterlagen zusammen.
+Hinweis: Bitte orientieren Sie sich für die Benennung der Dateinamen an den Angaben aus dem obigen Formular.
+Laden Sie bitte alle Nachweise auf dieser Seite hoch.
+Kehren Sie anschliessend bitte zurück zur Hauptseite, um die Dokumente zur Prüfung an Ihr zuständiges Kontrollamt zu übermitteln.
+File-collector mit Kategorien:
+"Nachweisdokumente Audit" + Option "Hinzufügen"
+GP kann Dokumente "Hinzufügen"
+GP kann Dokumente herunterladen
+GP kann Dokumente löschen wenn Status REVIEWING DOCUMENTS oder AUDIT ONGOING
+---
+hier wird inputs-scs des zugehörigen Vereinbarungs-Gesuch mit Nachweisdokumenten angezeigt.
+Für Gesuch-Audits: Es muss nicht geprüft werden, ob der GP bereits Dokumente hochgeladen hat, da dies ggf. bereits im Gesuch geschieht. Der GP kann somit sein Audit auch direkt einreichen
+Für manuelle Audits: die Prüfung, ob ein Dokument unter "Nachweise" hochgeladen wurde, bleibt bestehen.
+Link URL Gesuchformular-Audit:
+| DE | FR | IT | EN
+| @TEAM EMK bitte ergänzen |
+|
+|
+| |
+| AK5.7 |
+(Audit Abschluss Bedingung)
+Ein Audit für Vereinbarungen (manuelle und Gesuch-Audits) kann abgeschlossen werden, ohne das Hochladen eines Abschlussberichts.
+| |
+| AK5.8 |
+(Zahlungsinfo im Audit)
+Angenommen Mitarbeitende EMK betrachten die Detailansicht eines Vereinbarungs-Audits (Gesuch-Audit oder manuelles Audit),
+dann wird im Header ein Flag (Chip) „Zahlung“ mit dem Status der zugehörigen Rechnung (Entwurf, versendet, bezahlt, storniert)
+und in den Audit-Details ein Deeplink auf die Rechnung angezeigt. Bei Gesuch-Audits ist es die Rechnung des Gesuchs.
+| |
+| AK5.9 |
+(Stornierung und Löschung manuelles Audit)
+Angenommen ein manuelles Vereinbarungsaudit wird gelöscht (DFEA-3319 AK3.2.C)
+oder abgebrochen (AK3.2.E),
+dann wird ein zugehöriger Rechnungsentwurf gelöscht. Ist die Rechnung bereits versendet wird sie storniert
+| |
+| AK5.10 |
+(Audit-Flag im Gesuch)
+Angenommen ein Vereinbarungsgesuch befindet sich in AWAITING PAYMENT oder READY FOR APPROVAL,
+dann zeigt das Gesuch ein Flag (Chip) „Audit offen“ bzw. „Audit abgeschlossen“. Der Wechsel zu „Audit abgeschlossen“ erfolgt mit Schliessen des Audits (DFEA-3319 AK1.1). Status APPROVED des Gesuchs ist nur mit „Audit abgeschlossen“ möglich.
+| |
+| Fakturierungen
+| AK6.0 |
+(Verrechnungsmodell je Gesuch- und Audittyp) Prezius erstellt für jedes Vereinbarungsgesuch und jedes manuelle Vereinbarungsaudit eine eigene Rechnung gemäss folgender Tabelle:
+| Typ | Rechnungstellung | Kostenzusammenstellung (Default-Positionen) | Verknüpfung | Zahlungsfrist
+| (V1.1/V1.2) Registrierung/Erneuerung Vereinbarung zertifiziertes Material | Teilautomatisiert | Gesuch: CHF 2'000 (Audit-Gebühr) |
+Deeplink Audit in Gesuchdetails
+Deeplink Rechnung in Gesuchdetails
+| 30 Tage
+| (V2.1/V2.2) Registrierung/Erneuerung Vereinbarung amtliche Punzierung am Domizil | Teilautomatisiert | Gesuch: CHF 250 + Audit nach Aufwand + opt. weitere Kosten | Deeplink Audit in Gesuchdetails
+Deeplink Rechnung in Gesuchdetails
+| 30 Tage
+| (V3.1/V3.2) Registrierung/Erneuerung Vereinbarung Vorprüfung des Materials | Teilautomatisiert | Gesuch: CHF 500 (Audit-Gebühr) | Deeplink Audit in Gesuchdetails
+Deeplink Rechnung in Gesuchdetails
+| 30 Tage
+| (AV1.x–AV3.x) Audits für auditpflichtige Gesuche | über Rechnung des zugehörigen Gesuchs | — | Deeplink auf Gesuch | —
+| (M1) Manuelles Audit | Teilautomatisiert | (Auditkosten + opt. weitere Kosten) | Deeplink in Auditdetails | 30 Tage
+| (B1.1, B1.2, B2, B3) Bewilligungsgesuche | Automatisiert (unverändert) | gemäss DFEA-4507 / DFEA-4503 | Deeplink in Gesuchdetails | gemäss bestehender Umsetzung
+Automatisiert = Prezius erstellt und versendet die Rechnung.
+Teilautomatisiert = Prezius erstellt einen Rechnungsentwurf mit Default-Positionen; Mitarbeitende EMK vervollständigen und geben frei (AK6.2).
+---
+SAP Elemente?
+| |
+| AK6.1 |
+(Rechnung bei Annahme Vereinbarungsgesuch)
+Angenommen Mitarbeitende EMK nehmen ein Vereinbarungsgesuch an (SUBMITTED → AWAITING PAYMENT),
+dann erstellt Prezius einen Rechnungsentwurf den Gebühren gemäss AK6.0
+---
+Die Rechnung referenziert das Gesuch (Gesuch-ID).
+| |
+| AK6.2 |
+(Rechnungsentwurf vervollständigen und freigeben)
+Angenommen eine Rechnung befindet sich im Status INVOICE DRAFT,
+dann können berechtigte Mitarbeitende EMK (AK6.13)
+Positionen hinzufügen, ändern und entfernen (Auditkosten nach Aufwand, weitere Kosten, Default-Positionen aus AK6.0 sind vorausgefüllt),
+die Rechnung via „Rechnung freigeben“ mit Bestätigungsdialog versenden (INVOICE DRAFT → INVOICE SENT).
+Wenn die Rechnung freigegeben wird,
+dann erhält der GP die bestehende Rechnungsbenachrichtigung und die Zahlungsfrist beginnt.
+| |
+| AK6.3 |
+(Statusnetzwerk Rechnung)
+Rechnungen zu Vereinbarungsgesuchen und manuellen Audits folgen diesem Statusnetzwerk siehe auch AK2.6 DFEA-4758
+| Von | Ereignis | Nach
+| (Start) | Annahme Gesuch Vereinbarungen | INVOICE DRAFT
+| (Start) | Annahme Gesuch mit automatisierten Rechnungen | INVOICE SENT
+| INVOICE DRAFT | EMK gibt Rechnung frei | INVOICE SENT
+| INVOICE DRAFT | Gesuch storniert / manuelles Audit gelöscht oder abgebrochen | (gelöscht)
+| INVOICE SENT | GP bezahlt innert Frist | INVOICE PAID (Fakturierung abgeschlossen)
+| INVOICE SENT | GP bezahlt nicht innert Frist | INVOICE CANCELLED (Fakturierung storniert)
+| INVOICE PAID | zugehöriges Gesuch storniert | INVOICE REFUNDED
+| |
+| AK6.4 |
+(Zahlungsfrist und Nichtzahlung)
+Angenommen eine Rechnung zu einem Vereinbarungsgesuch ist versendet,
+wenn nach Ablauf der jeweiligen Zahlungsfrist kein Zahlungseingang vorliegt, dann wird die Rechnung storniert (INVOICE CANCELLED) und das zugehörige Gesuch wechselt in CANCELLED
+| |
+| AK6.5 |
+(Zahlungseingang Gesuch)
+Angenommen die Rechnung eines Vereinbarungsgesuchs wechselt in INVOICE PAID,
+dann wechselt das zugehörige Gesuch von AWAITING PAYMENT zu READY FOR APPROVAL, unabhängig vom Stand des Audits.
+| |
+| AK6.6 |
+(Deeplink Rechnung)
+Angenommen zu einem Vereinbarungsgesuch oder manuellen Audit existiert eine Rechnung,
+dann wird in den Gesuchdetails ein Deeplink „Rechnung“ angezeigt.
+GP sieht den Link erst ab INVOICE SENT.
+EMK sieht den Link ab INVOICE DRAFT.
+---
+Verlinkung von Rechnung zurück auf Gesuch?
+| |
+| AK6.7 |
+(Stornierung Gesuch und Rechnung)
+Angenommen ein Vereinbarungsgesuch wechselt in CANCELLED (Ablehnung EMK, Audit abgebrochen),
+dann gilt für die zugehörige Rechnung:
+| Rechnungsstatus | Auswirkung
+| INVOICE DRAFT | Entwurf wird gelöscht
+| INVOICE SENT | Rechnung wird storniert (INVOICE CANCELLED)
+| INVOICE PAID | Rückerstattung wird ausgelöst (INVOICE REFUNDED)
+| |
+| AK6.8 |
+(Rechnungsentwurf manuelles Audit)
+Angenommen Mitarbeitende EMK legen ein manuelles Audit „Audit Vereinbarungen“ an (AK5.2),
+dann erstellt Prezius einen Rechnungsentwurf referenziert das Audit.
+| |
+| AK6.9 |
+(Zahlungseingang manuelles Audit)
+Angenommen die Rechnung eines manuellen Audits wechselt in INVOICE PAID,
+dann wird im Audit die Zahlungsinfo aktualisiert (AK5.8). Der Auditstatus ändert sich nicht.
+| |
+| AK6.11 |
+(Übersicht offene Rechnungsentwürfe)
+Angenommen Mitarbeitende EMK öffnen billing,
+dann können sie die Rechnungsliste nach Status INVOICE DRAFT und Quelle (Gesuch, Audit) filtern und sehen nur Entwürfe ihrer EMK Group.
+| |
+| AK6.12 |
+(GP-Sicht Rechnung)
+Angenommen ein GP betrachtet seine Rechnungen,
+dann sieht er Rechnungen ab INVOICE SENT mit Bezug (Gesuch- bzw. Audit-ID) und Fälligkeitsdatum
+---
+Entwürfe sind für GP nicht sichtbar.
+| |
+| AK6.13 |
+(Berechtigungen Rechnung)
+| Aktion | dbgr_emk_experte | NE_emk_admin | dbgr_emk_fachadmin
+| Rechnungen zu Vereinbarungen/Audits einsehen | BAZG | NE | BOTH
+| Rechnungsentwurf ergänzen und freigeben | BAZG | NE | BAZG
+| Manuelle Rechnung erzeugen | BAZG | NE | BAZG
+| |
+| 6.14 |
+(Fakturierung NE - Statuswechsel Zahlungseingang)
+Angenommen Mitarbeitende NE laden eine Rechnung im input-scs hoch,
+dann wird der Zahlungseingang für das zugehörige Vereinbarungsgesuch verarbeitet.
+| |
+Nicht-funktionale Akzeptanzkriterien*
+| Id | Nicht-funktionales Akzeptanzkriterium | Ergebnis Testing | Bemerkungen (z.B. Link zu BUC, Anforderungen usw.)
+| Themenbereich A
+|
+|
+| (Bemerkung oder Link zu Story) |
+|
+|
+| (Bemerkung oder Link zu Story) |
+| Themenbereich B
+|
+|
+| (Bemerkung oder Link zu Story) |
+|
+|
+| (Bemerkung oder Link zu Story) |
+| Themenbereich n
+|
+|
+| (Bemerkung oder Link zu Story) |
+|
+|
+| (Bemerkung oder Link zu Story) |
+* Es sind nur feature-spezifische nicht-funktionale Akzeptanzkriterien aufzuführen!
+art_fragen
+Offene Fragen / Tasks
+1
+incomplete
+Geben Sie Ihre Aufgabe hier ein, verwenden Sie "@", um sie einem Benutzer zuzuweisen, und "//", um ein Fälligkeitsdatum auszuwählen

@@ -1,0 +1,49 @@
+{
+  "id": "661647943",
+  "type": "page",
+  "status": "current",
+  "title": "order - Domain Model",
+  "position": -1,
+  "body": {
+    "view": {
+      "value": "<p><span class=\"confluence-embedded-file-wrapper conf-macro output-inline\" style=\"\" data-hasbody=\"true\" data-macro-name=\"plantumlrender\"><img class=\"confluence-embedded-image\" src=\"https://confluence.bit.admin.ch/rest/plantuml/1.0/fd1b248228134776aace840865b8e2fd?type=image%2Fpng\" style=\"\"/></span><br/></p><h1 id=\"orderDomainModel-Entities\">Entities</h1><h3 id=\"orderDomainModel-AgreementReference\">AgreementReference</h3><div class=\"table-wrap\"><table class=\"wrapped confluenceTable\"><colgroup><col/><col/><col/><col/></colgroup><tbody><tr><th scope=\"col\" class=\"confluenceTh\">Field</th><th scope=\"col\" class=\"confluenceTh\">Type</th><th scope=\"col\" class=\"confluenceTh\">Description</th><th scope=\"col\" class=\"confluenceTh\">Introduced when?</th></tr><tr><td class=\"confluenceTd\">registrationId</td><td class=\"confluenceTd\">UUID</td><td class=\"confluenceTd\">Original ID from Register; no seperate generated ID</td><td class=\"confluenceTd\"><a href=\"https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen\" rel=\"nofollow\">DFEA-4758</a></td></tr><tr><td class=\"confluenceTd\">businessPartnerId</td><td class=\"confluenceTd\">String</td><td class=\"confluenceTd\">Agreement owner</td><td class=\"confluenceTd\"><a href=\"https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen\" rel=\"nofollow\">DFEA-4758</a></td></tr><tr><td class=\"confluenceTd\">agreementType</td><td class=\"confluenceTd\"><a href=\"https://github.com/BAZG-Prezius/prezius-common/blob/master/prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/register/AgreementType.java\" class=\"external-link\" rel=\"nofollow\">AgreementType</a></td><td class=\"confluenceTd\"><br/></td><td class=\"confluenceTd\"><a href=\"https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen\" rel=\"nofollow\">DFEA-4758</a></td></tr><tr><td class=\"confluenceTd\">expiresOn</td><td class=\"confluenceTd\">LocalDate</td><td class=\"confluenceTd\">Expiration</td><td class=\"confluenceTd\"><a href=\"https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen\" rel=\"nofollow\">DFEA-4758</a></td></tr><tr><td class=\"confluenceTd\"><span style=\"color:var(--ds-text,#172b4d);\">deletedOn</span></td><td class=\"confluenceTd\">LocalDate</td><td class=\"confluenceTd\">When was the agreement deleted? If null it means it is not deleted</td><td class=\"confluenceTd\"><a href=\"https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen\" rel=\"nofollow\">DFEA-4758</a></td></tr><tr><td class=\"highlight-#c1c7d0 confluenceTd\" data-highlight-colour=\"#c1c7d0\"><strong><span style=\"color:var(--ds-text,#172b4d);\" title=\"\">Methods</span></strong></td><td class=\"highlight-#c1c7d0 confluenceTd\" data-highlight-colour=\"#c1c7d0\"><br/></td><td class=\"highlight-#c1c7d0 confluenceTd\" data-highlight-colour=\"#c1c7d0\"><br/></td><td class=\"highlight-#c1c7d0 confluenceTd\" data-highlight-colour=\"#c1c7d0\"><br/></td></tr><tr><td class=\"confluenceTd\"><span style=\"color:var(--ds-text,#172b4d);\" title=\"\">isActive()</span></td><td class=\"confluenceTd\">boolean</td><td class=\"confluenceTd\"><p>is true if <strong>all </strong>match</p><ul><li data-uuid=\"08ca5900-bf6e-4ca1-b9e4-c8e4e2f7837f\">deletedOn is null</li><li data-uuid=\"269d9b13-baed-4dfc-9cfd-c0d09bc9c135\">expiresOn is null OR expiresOn is greater than today</li></ul></td><td class=\"confluenceTd\"><a href=\"https://confluence.bit.admin.ch/spaces/EMK/pages/1651654809/DFEA-4758+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen\" rel=\"nofollow\">DFEA-4758</a></td></tr></tbody></table></div>",
+      "representation": "storage",
+      "_expandable": {
+        "webresource": "",
+        "content": "/rest/api/content/661647943"
+      }
+    },
+    "_expandable": {
+      "editor": "",
+      "export_view": "",
+      "styled_view": "",
+      "storage": "",
+      "anonymous_export_view": ""
+    }
+  },
+  "extensions": {
+    "position": "none"
+  },
+  "_links": {
+    "webui": "/spaces/VSESYS1/pages/661647943/order+-+Domain+Model",
+    "edit": "/pages/resumedraft.action?draftId=661647943",
+    "tinyui": "/x/R-JvJw",
+    "collection": "/rest/api/content",
+    "base": "https://confluence.bit.admin.ch",
+    "context": "",
+    "self": "https://confluence.bit.admin.ch/rest/api/content/661647943"
+  },
+  "_expandable": {
+    "container": "/rest/api/space/VSESYS1",
+    "metadata": "",
+    "operations": "",
+    "children": "/rest/api/content/661647943/child",
+    "restrictions": "/rest/api/content/661647943/restriction/byOperation",
+    "history": "/rest/api/content/661647943/history",
+    "ancestors": "",
+    "version": "",
+    "descendants": "/rest/api/content/661647943/descendant",
+    "space": "/rest/api/space/VSESYS1",
+    "relevantViewRestrictions": "/rest/api/content/661647943/restriction/relevantViewRestrictions"
+  }
+}

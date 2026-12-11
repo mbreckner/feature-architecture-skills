@@ -1,0 +1,63 @@
+{
+  "feature_key": "DFEA-4758",
+  "version": 2,
+  "lifecycle_basis": "Colors describe the complete published feature architecture; unchanged v2 subsections retain their original feature-level changed state.",
+  "components": [
+    {"id":"1","name":"prezius-common","state":"changed","kind":"shared-types"},
+    {"id":"2","name":"prezius-application-service","state":"changed","persistent":true},
+    {"id":"3","name":"prezius-application-ui","state":"changed","kind":"ui"},
+    {"id":"4a","name":"prezius-register-service","state":"changed","persistent":true},
+    {"id":"4b","name":"prezius-register-ui","state":"changed","kind":"ui"},
+    {"id":"5","name":"prezius-audit-service","state":"changed","persistent":true},
+    {"id":"6","name":"prezius-audit-ui","state":"changed","kind":"ui"},
+    {"id":"7a","name":"prezius-billing-service","state":"changed","persistent":true},
+    {"id":"7b","name":"prezius-billing-ui","state":"changed","kind":"ui"},
+    {"id":"8","name":"prezius-input-service","state":"changed","persistent":true},
+    {"id":"9","name":"prezius-input-ui","state":"changed","kind":"ui"},
+    {"id":"10","name":"prezius-document-service","state":"changed","persistent":false},
+    {"id":"11","name":"prezius-order-service","state":"changed","persistent":true},
+    {"id":"12","name":"autorisaziun-permit-service","state":"changed"},
+    {"id":"14","name":"PAMS profiles","state":"changed","kind":"external-profiles"}
+  ],
+  "changed_events": [
+    {"name":"PreziusApplicationCreatedEvent","version":"1.5.0","producer":"2","consumers":["8"],"marker":"13"},
+    {"name":"PreziusApplicationSubmittedEvent","version":"1.1.0","producer":"2","consumers":["8"],"marker":"13"},
+    {"name":"PreziusApplicationAcceptedEvent","version":"1.4.0","producer":"2","consumers":["5","7a","8"],"marker":"13"},
+    {"name":"PreziusApplicationDeletedEvent","version":"1.1.0","producer":"2","consumers":["8"],"marker":"13"},
+    {"name":"PreziusApplicationDocumentsRejectedEvent","version":"1.3.0","producer":"2","consumers":["8"],"marker":"13"},
+    {"name":"PreziusApplicationReadyForApprovalEvent","version":"1.1.0","producer":"2","consumers":["8"],"marker":"13"},
+    {"name":"PreziusDraftApplicationRequiredDocumentsChangedEvent","version":"1.1.0","producer":"2","consumers":["8"],"marker":"13"},
+    {"name":"PreziusRegistrationCreatedEvent","version":"1.5.0","producer":"4a","consumers":["2","8","10","11","12"],"marker":"13"},
+    {"name":"PreziusRegistrationUpdatedEvent","version":"1.3.0","producer":"4a","consumers":["2","8","10","11","12"],"marker":"13","new_consumer":"8","condition":"agreement/application-based RENEWAL"},
+    {"name":"PreziusRegistrationDocumentOutdatedEvent","version":"1.1.0","producer":"4a","consumers":["10"],"marker":"13"}
+  ],
+  "unchanged_context_events": [
+    {"name":"PreziusApplicationApprovedEvent","producer":"2","consumers":["4a","8"],"state":"existing","note":"Existing registration/confirmation flow; no schema change."},
+    {"name":"PreziusFileUploadedEvent","producer":"8","consumers":["10"],"state":"existing","note":"Reuse source, copied-file identity and publication flag; adapt existing consumer mapping, not the message schema."}
+  ],
+  "apis": [
+    {"provider":"2","kind":"ui-api","state":"changed","scope":"Existing StartOptions response and published Application UI APIs"},
+    {"provider":"2","kind":"public-api","state":"changed","scope":"Existing GET /public-api/applications/{applicationId}"},
+    {"provider":"4a","kind":"ui-api","state":"new","scope":"Published merged GET /ui-api/registrations/{id}"},
+    {"provider":"4a","kind":"public-api","state":"changed","scope":"Existing GET /public-api/registrations/{id}"},
+    {"provider":"5","kind":"ui-api","state":"changed","scope":"Published audit authorization/lookup scope"},
+    {"provider":"7a","kind":"ui-api","state":"changed","scope":"Published invoice-search response/filter scope"},
+    {"provider":"8","kind":"ui-api","state":"changed","scope":"Published contract document-type support"},
+    {"provider":"Datahub","kind":"businesspartner-api","state":"existing","scope":"Existing EMK-role data"},
+    {"provider":"Chartera Output","kind":"file-publication-api","state":"existing","scope":"Existing external-file publication"}
+  ],
+  "release_markers": [
+    {"component":"3","label":"DFEA-4758","coverage":"C/D only, unchanged"},
+    {"component":"4b","label":"DFEA-4758","coverage":"Published Register UI scope, unchanged"},
+    {"component":"11","label":"DFEA-4758","coverage":"Published contract-source/certificate scope, unchanged"}
+  ],
+  "external_context": ["Datahub","Chartera Output","Autorisaziun","PAMS"],
+  "diagram_corrections": [
+    "Replace ambiguous native N:N fan-out with explicit event-to-consumer routes based on the unchanged FA component descriptions.",
+    "Do not route registration-document-outdated to Application or unrelated application events to Billing.",
+    "Keep PAMS outside Prezius; use a database glyph only on persistent backends.",
+    "Keep all 10 changed event names visible, plus the existing approval/file-upload context.",
+    "Preserve the stable table marker set and existing release coverage; no legend or new release policy."
+  ],
+  "publication": "Locally render the updated native XML; do not infer an uploaded attachment revision from local v2."
+}

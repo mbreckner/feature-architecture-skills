@@ -1,0 +1,1007 @@
+[
+  {
+    "area": "architecture",
+    "label": "DFEA-3319",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/679357212"
+  },
+  {
+    "area": "architecture",
+    "label": "DaziT Architecture DoR",
+    "url": "https://confluence.bit.admin.ch/display/EZVARCH/Feature+-+Anforderungen+DoR+Architektur"
+  },
+  {
+    "area": "architecture",
+    "label": "Prezius Kafka messaging",
+    "url": "https://confluence.bit.admin.ch/display/EMK/Kafka+messaging"
+  },
+  {
+    "area": "architecture",
+    "label": "see here",
+    "url": "https://github.com/BAZG-Prezius/prezius-common/blob/master/prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/register/AgreementType.java"
+  },
+  {
+    "area": "architecture",
+    "label": "domain model",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069428283/application+Domain+Model"
+  },
+  {
+    "area": "architecture",
+    "label": "see here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982865385/Status+Transition+Diagrams"
+  },
+  {
+    "area": "architecture",
+    "label": "documentation here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application"
+  },
+  {
+    "area": "architecture",
+    "label": "controlOffice values",
+    "url": "https://github.com/BAZG-Prezius/prezius-common/blob/master/prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/order/ControlOffice.java"
+  },
+  {
+    "area": "architecture",
+    "label": "DetermineApplicationStartOptionsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982867752/Determine+application+start+options"
+  },
+  {
+    "area": "architecture",
+    "label": "\"Start conditions based on type and set requiredRegistrationId\"",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application"
+  },
+  {
+    "area": "architecture",
+    "label": "here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982867752/Determine+application+start+options"
+  },
+  {
+    "area": "architecture",
+    "label": "diagram here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application"
+  },
+  {
+    "area": "architecture",
+    "label": "Audit Settings",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application"
+  },
+  {
+    "area": "architecture",
+    "label": "AcceptApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422888/3+Accept+application"
+  },
+  {
+    "area": "architecture",
+    "label": "ApproveApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422913/6+Approve+application"
+  },
+  {
+    "area": "architecture",
+    "label": "CancelApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422844/Cancel+application"
+  },
+  {
+    "area": "architecture",
+    "label": "RequestCustomerRevisionUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422882/2b+Request+customer+revision+for+application"
+  },
+  {
+    "area": "architecture",
+    "label": "CompleteCustomerActionsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422894/5+Complete+Customer+Actions"
+  },
+  {
+    "area": "architecture",
+    "label": "AcceptApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422888/3+Accept+application"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationReadyForApprovalEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-ready-for-approval-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationUpdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-updated-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram"
+  },
+  {
+    "area": "architecture",
+    "label": "controlOffice values",
+    "url": "https://github.com/BAZG-Prezius/prezius-common/blob/master/prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/order/ControlOffice.java"
+  },
+  {
+    "area": "architecture",
+    "label": "here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1351341815/Registration+lifecycle"
+  },
+  {
+    "area": "architecture",
+    "label": "domain model",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/887580020/register+Domain+Model"
+  },
+  {
+    "area": "architecture",
+    "label": "CreateRegistrationsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1071073775/1+Create+registrations"
+  },
+  {
+    "area": "architecture",
+    "label": "RenewRegistrationsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1351341750/2+Renew+registrations"
+  },
+  {
+    "area": "architecture",
+    "label": "DeleteRegistrationsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1351341870/3a+Delete+registrations"
+  },
+  {
+    "area": "architecture",
+    "label": "documentation here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1541962413/BP+Notifications"
+  },
+  {
+    "area": "architecture",
+    "label": "CreateRegistrationsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1071073775/1+Create+registrations"
+  },
+  {
+    "area": "architecture",
+    "label": "Can a registration be deleted or renewed?",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1526897491/Available+Buttons"
+  },
+  {
+    "area": "architecture",
+    "label": "Who can see it",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1526897491/Available+Buttons"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationAcceptedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-accepted-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationAcceptedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-accepted-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "CreateInvoiceItemForApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786624554/Create+invoice+item+for+application"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationSubmittedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-submitted-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationAcceptedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-accepted-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationDocumentsRejectedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-documents-rejected-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationReadyForApprovalEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-ready-for-approval-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationDeletedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-deleted-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "AddDocumentsForExistingContexUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1260600134/Add+documents+for+existing+context"
+  },
+  {
+    "area": "architecture",
+    "label": "LockAndAddDocumentsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1996099737/Lock+and+add+documents"
+  },
+  {
+    "area": "architecture",
+    "label": "LockDocumentsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1260599953/Lock+documents"
+  },
+  {
+    "area": "architecture",
+    "label": "AddDocumentsForExistingContexUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1260600134/Add+documents+for+existing+context"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "CreateContextAndDocumentsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/824685331/Create+context+and+documents"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusDraftApplicationRequiredDocumentsChangedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-draft-application-required-documents-changed-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationUpdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-updated-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationDocumentOutdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-document-outdated-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "domain model here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/661647943/order+-+Domain+Model"
+  },
+  {
+    "area": "architecture",
+    "label": "see here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration"
+  },
+  {
+    "area": "architecture",
+    "label": "documentation here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/751542270/Random+generator+for+certificate+check"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationUpdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-updated-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusDraftApplicationRequiredDocumentsChangedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-draft-application-required-documents-changed-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationSubmittedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-submitted-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationAcceptedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-accepted-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationDeletedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-deleted-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationDocumentsRejectedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-documents-rejected-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusApplicationReadyForApprovalEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-ready-for-approval-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationUpdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-updated-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "PreziusRegistrationDocumentOutdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-document-outdated-event/"
+  },
+  {
+    "area": "architecture",
+    "label": "Benutzerprofile \"dbgr_emk_basis\"",
+    "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/506773518/Benutzerprofil+dbgr_emk_basis"
+  },
+  {
+    "area": "architecture",
+    "label": "Benutzerprofil \"dbgr_emk_experte\"",
+    "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/282018622/Benutzerprofil+dbgr_emk_experte"
+  },
+  {
+    "area": "architecture",
+    "label": "Benutzerprofil \"dbgr_emk_fachadmin\"",
+    "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/1005379499/Benutzerprofil+dbgr_emk_fachadmin"
+  },
+  {
+    "area": "architecture",
+    "label": "Benutzerprofil \"NE_emk_admin\"",
+    "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/503562989/Benutzerprofil+NE_emk_admin"
+  },
+  {
+    "area": "architecture",
+    "label": "GreenDONE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "architecture",
+    "label": "RedDESCRIBE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "architecture",
+    "label": "RedDESCRIBE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "architecture",
+    "label": "GreenDONE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "architecture",
+    "label": "BlueDONE BUT AK NEEDS REWORK",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "architecture",
+    "label": "YellowOFFENE KOMMENTARE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "architecture",
+    "label": "GreenDONE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "feature",
+    "label": "DFEA-3319",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/679357212"
+  },
+  {
+    "area": "feature",
+    "label": "DaziT Architecture DoR",
+    "url": "https://confluence.bit.admin.ch/display/EZVARCH/Feature+-+Anforderungen+DoR+Architektur"
+  },
+  {
+    "area": "feature",
+    "label": "Prezius Kafka messaging",
+    "url": "https://confluence.bit.admin.ch/display/EMK/Kafka+messaging"
+  },
+  {
+    "area": "feature",
+    "label": "see here",
+    "url": "https://github.com/BAZG-Prezius/prezius-common/blob/master/prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/register/AgreementType.java"
+  },
+  {
+    "area": "feature",
+    "label": "domain model",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069428283/application+Domain+Model"
+  },
+  {
+    "area": "feature",
+    "label": "see here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982865385/Status+Transition+Diagrams"
+  },
+  {
+    "area": "feature",
+    "label": "documentation here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application"
+  },
+  {
+    "area": "feature",
+    "label": "controlOffice values",
+    "url": "https://github.com/BAZG-Prezius/prezius-common/blob/master/prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/order/ControlOffice.java"
+  },
+  {
+    "area": "feature",
+    "label": "DetermineApplicationStartOptionsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982867752/Determine+application+start+options"
+  },
+  {
+    "area": "feature",
+    "label": "\"Start conditions based on type and set requiredRegistrationId\"",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application"
+  },
+  {
+    "area": "feature",
+    "label": "here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/982867752/Determine+application+start+options"
+  },
+  {
+    "area": "feature",
+    "label": "diagram here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application"
+  },
+  {
+    "area": "feature",
+    "label": "Audit Settings",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987333711/1+Create+Application"
+  },
+  {
+    "area": "feature",
+    "label": "AcceptApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422888/3+Accept+application"
+  },
+  {
+    "area": "feature",
+    "label": "ApproveApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422913/6+Approve+application"
+  },
+  {
+    "area": "feature",
+    "label": "CancelApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422844/Cancel+application"
+  },
+  {
+    "area": "feature",
+    "label": "RequestCustomerRevisionUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422882/2b+Request+customer+revision+for+application"
+  },
+  {
+    "area": "feature",
+    "label": "CompleteCustomerActionsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422894/5+Complete+Customer+Actions"
+  },
+  {
+    "area": "feature",
+    "label": "AcceptApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422888/3+Accept+application"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationReadyForApprovalEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-ready-for-approval-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationUpdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-updated-event/"
+  },
+  {
+    "area": "feature",
+    "label": "here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1346272290/FULL+-+Transition+Diagram"
+  },
+  {
+    "area": "feature",
+    "label": "controlOffice values",
+    "url": "https://github.com/BAZG-Prezius/prezius-common/blob/master/prezius-common-core/src/main/java/ch/admin/bazg/prezius/common/domain/order/ControlOffice.java"
+  },
+  {
+    "area": "feature",
+    "label": "here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1351341815/Registration+lifecycle"
+  },
+  {
+    "area": "feature",
+    "label": "domain model",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/887580020/register+Domain+Model"
+  },
+  {
+    "area": "feature",
+    "label": "CreateRegistrationsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1071073775/1+Create+registrations"
+  },
+  {
+    "area": "feature",
+    "label": "RenewRegistrationsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1351341750/2+Renew+registrations"
+  },
+  {
+    "area": "feature",
+    "label": "DeleteRegistrationsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1351341870/3a+Delete+registrations"
+  },
+  {
+    "area": "feature",
+    "label": "documentation here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1541962413/BP+Notifications"
+  },
+  {
+    "area": "feature",
+    "label": "CreateRegistrationsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1071073775/1+Create+registrations"
+  },
+  {
+    "area": "feature",
+    "label": "Can a registration be deleted or renewed?",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1526897491/Available+Buttons"
+  },
+  {
+    "area": "feature",
+    "label": "Who can see it",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1526897491/Available+Buttons"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationAcceptedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-accepted-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationAcceptedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-accepted-event/"
+  },
+  {
+    "area": "feature",
+    "label": "CreateInvoiceItemForApplicationUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/786624554/Create+invoice+item+for+application"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationSubmittedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-submitted-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationAcceptedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-accepted-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationDocumentsRejectedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-documents-rejected-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationReadyForApprovalEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-ready-for-approval-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationDeletedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-deleted-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "AddDocumentsForExistingContexUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1260600134/Add+documents+for+existing+context"
+  },
+  {
+    "area": "feature",
+    "label": "LockAndAddDocumentsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1996099737/Lock+and+add+documents"
+  },
+  {
+    "area": "feature",
+    "label": "LockDocumentsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1260599953/Lock+documents"
+  },
+  {
+    "area": "feature",
+    "label": "AddDocumentsForExistingContexUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1260600134/Add+documents+for+existing+context"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "CreateContextAndDocumentsUseCase",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/824685331/Create+context+and+documents"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusDraftApplicationRequiredDocumentsChangedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-draft-application-required-documents-changed-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationUpdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-updated-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationDocumentOutdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-document-outdated-event/"
+  },
+  {
+    "area": "feature",
+    "label": "domain model here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/661647943/order+-+Domain+Model"
+  },
+  {
+    "area": "feature",
+    "label": "see here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/2006438430/Synchronize+single+agreement+registration"
+  },
+  {
+    "area": "feature",
+    "label": "documentation here",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/751542270/Random+generator+for+certificate+check"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationUpdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-updated-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusDraftApplicationRequiredDocumentsChangedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-draft-application-required-documents-changed-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationSubmittedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-submitted-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationAcceptedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-accepted-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationDeletedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-deleted-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationDocumentsRejectedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-documents-rejected-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusApplicationReadyForApprovalEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-application-ready-for-approval-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationCreatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-created-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationUpdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-updated-event/"
+  },
+  {
+    "area": "feature",
+    "label": "PreziusRegistrationDocumentOutdatedEvent",
+    "url": "https://applicationplatform.ingress.nivel.bazg.admin.ch/docs/systems/prezius/system-architecture/building-block-view/events/prezius-registration-document-outdated-event/"
+  },
+  {
+    "area": "feature",
+    "label": "Benutzerprofile \"dbgr_emk_basis\"",
+    "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/506773518/Benutzerprofil+dbgr_emk_basis"
+  },
+  {
+    "area": "feature",
+    "label": "Benutzerprofil \"dbgr_emk_experte\"",
+    "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/282018622/Benutzerprofil+dbgr_emk_experte"
+  },
+  {
+    "area": "feature",
+    "label": "Benutzerprofil \"dbgr_emk_fachadmin\"",
+    "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/1005379499/Benutzerprofil+dbgr_emk_fachadmin"
+  },
+  {
+    "area": "feature",
+    "label": "Benutzerprofil \"NE_emk_admin\"",
+    "url": "https://confluence.bit.admin.ch/spaces/DPORTPAMS/pages/503562989/Benutzerprofil+NE_emk_admin"
+  },
+  {
+    "area": "feature",
+    "label": "GreenDONE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "feature",
+    "label": "RedDESCRIBE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "feature",
+    "label": "RedDESCRIBE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "feature",
+    "label": "GreenDONE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "feature",
+    "label": "BlueDONE BUT AK NEEDS REWORK",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "feature",
+    "label": "YellowOFFENE KOMMENTARE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "feature",
+    "label": "GreenDONE",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1779610968/DFEA-4857+EMK+-+Marken+Bewilligungen+%E2%80%93+erg%C3%A4nzte+Funktionalit%C3%A4t+f%C3%BCr+Verrechnung+und+Korrekturen+2.+Paket"
+  },
+  {
+    "area": "feature",
+    "label": "architektur@bazg.admin.ch",
+    "url": "mailto:architektur@bazg.admin.ch"
+  },
+  {
+    "area": "feature",
+    "label": "--> Figma Vereinbarungen",
+    "url": "https://www.figma.com/proto/8rHUJHbVcDGwGPzQS2eF1W/branch/EFExIo4Db31QXXVmlzCLeN/Prezius-Prototype---Ankaufsbewilligung-etc.?node-id=227-7735&t=hP79ILpEub5BbVQX-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=227%3A7735&show-proto-sidebar=1"
+  },
+  {
+    "area": "feature",
+    "label": "https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_1",
+    "url": "https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_1"
+  },
+  {
+    "area": "feature",
+    "label": "https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_1",
+    "url": "https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_1"
+  },
+  {
+    "area": "feature",
+    "label": "https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_2",
+    "url": "https://www.fedlex.admin.ch/eli/cc/2019/684/de#annex_u1/lvl_2"
+  },
+  {
+    "area": "feature",
+    "label": "DFEA-3389 EMK - Amtliche Punzierung, Zertifikate-Prüfung Management implementieren - VS E - Service Edelmetallkontrolle - Confluence",
+    "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/707197816/DFEA-3389+EMK+-+Amtliche+Punzierung+Zertifikate-Pr%C3%BCfung+Management+implementieren"
+  },
+  {
+    "area": "feature",
+    "label": "Ablaufwarnung Registrierung",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1346808547/Notify+about+upcoming+registration+expiration"
+  },
+  {
+    "area": "feature",
+    "label": "Webseite des BAZG",
+    "url": "https://www.bazg.admin.ch/bazg/de/home/themen/edelmetallkontrolle/amtliche-pruefung-und-stempelung/zertifiziertes-ausgangsmaterial.html"
+  },
+  {
+    "area": "feature",
+    "label": "Richtlinie",
+    "url": "https://www.bazg.admin.ch/bazg/de/home/dokumentation/richtlinien/r-248_rahmenbedingungen_amtliche_pruefung_stempelung.html"
+  },
+  {
+    "area": "feature",
+    "label": "Amtliche Prüfung und Stempelung",
+    "url": "https://www.bazg.admin.ch/de/edelmetallkontrolle-pruefung-stempelung-uhrgehaeuse"
+  },
+  {
+    "area": "feature",
+    "label": "Contrôle et poinçonnement officiel",
+    "url": "https://www.bazg.admin.ch/fr/controle-metaux-precieux-horlogerie"
+  },
+  {
+    "area": "feature",
+    "label": "Controllo e marchiatura ufficiale",
+    "url": "https://www.bazg.admin.ch/it/controllo-metalli-preziosi-orologi-svizzera"
+  },
+  {
+    "area": "feature",
+    "label": "Official controlling and hallmarking",
+    "url": "https://www.bazg.admin.ch/en/precious-metal-control-watch-cases"
+  },
+  {
+    "area": "feature",
+    "label": "R-248 Richtlinie über die Rahmenbedingungen der Vereinbarungen über die amtliche Prüfung und Stempelung",
+    "url": "https://www.bazg.admin.ch/de/r-248-richtlinie-amtliche-pruefung-stempelung"
+  },
+  {
+    "area": "feature",
+    "label": "R-248 Règlement sur les conditions-cadres des contrats portant sur le contrôle et le poinçonnement officiel",
+    "url": "https://www.bazg.admin.ch/fr/r-248-reglement-controle-et-poinconnage-officiel"
+  },
+  {
+    "area": "feature",
+    "label": "R-248 Regolamento sulle condizioni quadro dei contratti relativi al controllo e alla marchiatura ufficiale",
+    "url": "https://www.bazg.admin.ch/it/r-248-regolamento-controllo-e-marchiatura-ufficiale"
+  },
+  {
+    "area": "feature",
+    "label": "R-248 Regulation on the framework conditions for contracts for official testing and hallmarking",
+    "url": "https://www.bazg.admin.ch/en/r-248-regulation-official-testing-hallmarking"
+  },
+  {
+    "area": "feature",
+    "label": "EMK-OrderID - BAZG Architektur - Confluence",
+    "url": "https://confluence.bit.admin.ch/spaces/EZVARCH/pages/456953407/EMK-OrderID"
+  },
+  {
+    "area": "feature",
+    "label": "EMK-OrderID - BAZG Architektur - Confluence",
+    "url": "https://confluence.bit.admin.ch/spaces/EZVARCH/pages/456953407/EMK-OrderID"
+  },
+  {
+    "area": "feature",
+    "label": "DELETION - Transition Diagram",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1346272686/DELETION+-+Transition+Diagram"
+  },
+  {
+    "area": "feature",
+    "label": "Verrechnungsprinzipien (Automatische Rechnungen) - System Prezius - Confluence",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/987799383/Verrechnungsprinzipien+Automatische+Rechnungen"
+  },
+  {
+    "area": "feature",
+    "label": "https://www.bazg.admin.ch/dam/de/sd-web/dcffiqmTa7vC/gesuch_vereinbarungen.docx",
+    "url": "https://www.bazg.admin.ch/dam/de/sd-web/dcffiqmTa7vC/gesuch_vereinbarungen.docx"
+  },
+  {
+    "area": "feature",
+    "label": "https://www.bazg.admin.ch/dam/fr/sd-web/dcffiqmTa7vC/demande_contrats.docx",
+    "url": "https://www.bazg.admin.ch/dam/fr/sd-web/dcffiqmTa7vC/demande_contrats.docx"
+  },
+  {
+    "area": "feature",
+    "label": "https://www.bazg.admin.ch/dam/it/sd-web/dcffiqmTa7vC/domanda_contratto.docx",
+    "url": "https://www.bazg.admin.ch/dam/it/sd-web/dcffiqmTa7vC/domanda_contratto.docx"
+  },
+  {
+    "area": "feature",
+    "label": "https://www.bazg.admin.ch/dam/de/sd-web/2yIfdR9iEa-K/application_contracts.docx",
+    "url": "https://www.bazg.admin.ch/dam/de/sd-web/2yIfdR9iEa-K/application_contracts.docx"
+  },
+  {
+    "area": "feature",
+    "label": "Registrierung erstellt",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1071073775/1+Create+registrations"
+  },
+  {
+    "area": "feature",
+    "label": "Registrierung erneuert",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1351341750/2+Renew+registrations"
+  },
+  {
+    "area": "feature",
+    "label": "Registrierung deaktiviert (Löschung)",
+    "url": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1351341870/3a+Delete+registrations"
+  },
+  {
+    "area": "feature",
+    "label": "EMK-AutorizationID - BAZG Architektur - Confluence",
+    "url": "https://confluence.bit.admin.ch/spaces/EZVARCH/pages/887557666/EMK-AutorizationID"
+  },
+  {
+    "area": "feature",
+    "label": "EMK-AutorizationID - BAZG Architektur - Confluence",
+    "url": "https://confluence.bit.admin.ch/spaces/EZVARCH/pages/887557666/EMK-AutorizationID"
+  },
+  {
+    "area": "feature",
+    "page_reference": {
+      "space-key": "EZVARCH",
+      "content-title": "Feature - Anforderungen DoR Architektur"
+    }
+  },
+  {
+    "area": "feature",
+    "page_reference": {
+      "space-key": "EZVARCH",
+      "content-title": "Style Guide Prozessartefakte"
+    }
+  },
+  {
+    "area": "feature",
+    "page_reference": {
+      "space-key": "DAZUIC",
+      "content-title": "Anforderungen Wizard"
+    }
+  },
+  {
+    "area": "feature",
+    "page_reference": {
+      "space-key": "EMK",
+      "content-title": "DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung"
+    }
+  },
+  {
+    "area": "feature",
+    "page_reference": {
+      "space-key": "EMK",
+      "content-title": "DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung"
+    }
+  }
+]

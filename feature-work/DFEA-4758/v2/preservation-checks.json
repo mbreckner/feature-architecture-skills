@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "baseline_revision": 440,
+  "existing_rows": 16,
+  "existing_sections": 44,
+  "current_sections": 47,
+  "verbatim_unchanged_sections": 36,
+  "component_and_number_cells": "verbatim",
+  "all_existing_paragraphs_in_changed_sections": "verbatim except the approved #1B source-list token",
+  "row_9": "append-only description"
+}

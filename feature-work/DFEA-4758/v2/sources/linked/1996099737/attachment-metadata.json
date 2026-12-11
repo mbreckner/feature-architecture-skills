@@ -1,0 +1,179 @@
+{
+  "results": [
+    {
+      "id": "1996099729",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-input-usecase-lock-documents.png",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T12:38:11.904+01:00",
+        "message": "prezius-input-usecase-lock-documents exported to image",
+        "number": 8,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1996099729/version/8"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1996099729"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "comment": "prezius-input-usecase-lock-documents exported to image",
+        "mediaType": "image/png",
+        "labels": {
+          "results": [],
+          "start": 0,
+          "limit": 200,
+          "size": 0,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1996099729/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "image/png",
+        "fileSize": 109512,
+        "comment": "prezius-input-usecase-lock-documents exported to image"
+      },
+      "_links": {
+        "download": "/download/attachments/1996099737/prezius-input-usecase-lock-documents.png?version=8&modificationDate=1795174691904&api=v2",
+        "thumbnail": "/download/thumbnails/1996099737/prezius-input-usecase-lock-documents.png?api=v2",
+        "webui": "/spaces/VSESYS1/pages/1996099737/Lock+and+add+documents?preview=%2F1996099737%2F1996099729%2Fprezius-input-usecase-lock-documents.png",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1996099729"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1996099737",
+        "operations": "",
+        "children": "/rest/api/content/1996099729/child",
+        "restrictions": "/rest/api/content/1996099729/restriction/byOperation",
+        "history": "/rest/api/content/1996099729/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1996099729/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1996099729/restriction/relevantViewRestrictions"
+      }
+    },
+    {
+      "id": "1996099730",
+      "type": "attachment",
+      "status": "current",
+      "title": "prezius-input-usecase-lock-documents",
+      "version": {
+        "by": {
+          "type": "known",
+          "username": "x60035423",
+          "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+          "profilePicture": {
+            "path": "/download/attachments/430152890/user-avatar",
+            "width": 48,
+            "height": 48,
+            "isDefault": false
+          },
+          "displayName": "Breckner Markus BIT",
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+          },
+          "_expandable": {
+            "status": ""
+          }
+        },
+        "when": "2026-11-20T12:38:11.832+01:00",
+        "message": "",
+        "number": 8,
+        "minorEdit": false,
+        "hidden": false,
+        "_links": {
+          "self": "https://confluence.bit.admin.ch/rest/experimental/content/1996099730/version/8"
+        },
+        "_expandable": {
+          "content": "/rest/api/content/1996099730"
+        }
+      },
+      "position": -1,
+      "metadata": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "labels": {
+          "results": [
+            {
+              "prefix": "global",
+              "name": "drawio",
+              "id": "333447216",
+              "label": "drawio"
+            }
+          ],
+          "start": 0,
+          "limit": 200,
+          "size": 1,
+          "_links": {
+            "self": "https://confluence.bit.admin.ch/rest/api/content/1996099730/label"
+          }
+        },
+        "_expandable": {
+          "currentuser": "",
+          "reactionsCount": "",
+          "properties": "",
+          "frontend": "",
+          "editorHtml": ""
+        }
+      },
+      "extensions": {
+        "mediaType": "application/vnd.jgraph.mxfile",
+        "fileSize": 7147,
+        "comment": ""
+      },
+      "_links": {
+        "download": "/download/attachments/1996099737/prezius-input-usecase-lock-documents?version=8&modificationDate=1795174691832&api=v2",
+        "webui": "/spaces/VSESYS1/pages/1996099737/Lock+and+add+documents?preview=%2F1996099737%2F1996099730%2Fprezius-input-usecase-lock-documents",
+        "self": "https://confluence.bit.admin.ch/rest/api/content/1996099730"
+      },
+      "_expandable": {
+        "container": "/rest/api/content/1996099737",
+        "operations": "",
+        "children": "/rest/api/content/1996099730/child",
+        "restrictions": "/rest/api/content/1996099730/restriction/byOperation",
+        "history": "/rest/api/content/1996099730/history",
+        "ancestors": "",
+        "body": "",
+        "descendants": "/rest/api/content/1996099730/descendant",
+        "space": "/rest/api/space/VSESYS1",
+        "relevantViewRestrictions": "/rest/api/content/1996099730/restriction/relevantViewRestrictions"
+      }
+    }
+  ],
+  "start": 0,
+  "limit": 100,
+  "size": 2,
+  "_links": {
+    "self": "https://confluence.bit.admin.ch/rest/api/content/1996099737/child/attachment?expand=version",
+    "base": "https://confluence.bit.admin.ch",
+    "context": ""
+  }
+}

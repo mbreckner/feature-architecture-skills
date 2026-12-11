@@ -1,0 +1,63 @@
+{
+  "id": "887580020",
+  "type": "page",
+  "status": "current",
+  "title": "register Domain Model",
+  "version": {
+    "by": {
+      "type": "known",
+      "username": "x60035423",
+      "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+      "profilePicture": {
+        "path": "/download/attachments/430152890/user-avatar",
+        "width": 48,
+        "height": 48,
+        "isDefault": false
+      },
+      "displayName": "Breckner Markus BIT",
+      "_links": {
+        "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+      },
+      "_expandable": {
+        "status": ""
+      }
+    },
+    "when": "2026-11-16T16:04:44.808+01:00",
+    "message": "",
+    "number": 176,
+    "minorEdit": false,
+    "hidden": false,
+    "_links": {
+      "self": "https://confluence.bit.admin.ch/rest/experimental/content/887580020/version/176"
+    },
+    "_expandable": {
+      "content": "/rest/api/content/887580020"
+    }
+  },
+  "position": -1,
+  "extensions": {
+    "position": "none"
+  },
+  "_links": {
+    "webui": "/spaces/VSESYS1/pages/887580020/register+Domain+Model",
+    "edit": "/pages/resumedraft.action?draftId=887580020",
+    "tinyui": "/x/dGXnN",
+    "collection": "/rest/api/content",
+    "base": "https://confluence.bit.admin.ch",
+    "context": "",
+    "self": "https://confluence.bit.admin.ch/rest/api/content/887580020"
+  },
+  "_expandable": {
+    "container": "/rest/api/space/VSESYS1",
+    "metadata": "",
+    "operations": "",
+    "children": "/rest/api/content/887580020/child",
+    "restrictions": "/rest/api/content/887580020/restriction/byOperation",
+    "history": "/rest/api/content/887580020/history",
+    "ancestors": "",
+    "body": "",
+    "descendants": "/rest/api/content/887580020/descendant",
+    "space": "/rest/api/space/VSESYS1",
+    "relevantViewRestrictions": "/rest/api/content/887580020/restriction/relevantViewRestrictions"
+  }
+}

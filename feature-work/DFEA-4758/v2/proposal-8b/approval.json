@@ -1,0 +1,27 @@
+{
+  "record_role": "proposal_approval",
+  "feature_key": "DFEA-4758",
+  "user_response": {
+    "approval": "approve",
+    "placement": "keep-8d"
+  },
+  "source_manifest": "sources/manifest.json",
+  "published_architecture_revision": 455,
+  "copy_section": "#8D",
+  "preserved_sections": ["#8B", "#9", "#10C"],
+  "approved_scope": [
+    "Briefly describe CopyApplicationContractToRegistrationUseCase in #8D and link page 2067509048.",
+    "Route registration-created events through the new use case, preserving context creation for all registrations and copying only application-based agreement contracts.",
+    "Route agreement renewal updates with changeType=RENEWAL and updatedByApplicationId through the new use case.",
+    "Update #8A event routing and #8C registration controlOffice forwarding without changing event versions or application-created handling.",
+    "Remove the direct registration-created trigger from the Create context and documents diagram and replace its REGISTRATION table trigger with the new use-case call.",
+    "Correct the copy diagram's document types, renewal trigger, conditional application ID, retained source/publication identity, retry safety and existing file-upload event.",
+    "Replace the new copy page's generic trigger overview with its two registration-event triggers."
+  ],
+  "execution": {
+    "existing_architecture_modified": false,
+    "application_code_modified": false,
+    "confluence_modified": false,
+    "new_architecture_version_requested": false
+  }
+}

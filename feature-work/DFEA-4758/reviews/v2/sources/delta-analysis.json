@@ -1,0 +1,58 @@
+{
+  "feature_key": "DFEA-4758",
+  "review": "v2",
+  "scope": ["AK2.2", "AK3.4"],
+  "wording_baseline": {
+    "kind": "published",
+    "page_id": "1651654809",
+    "revision": 440,
+    "path": "revision-440/confluence-1651654809.storage.html",
+    "sha256": "4767bf3ebb2706650964d5c0feb53732c6d013e86f859cc3165616402fc7c656",
+    "section_index": "fa-baseline-index.json",
+    "note": "The index is copied verbatim from the session; resolve its source against the active review capture, not its original absolute session path."
+  },
+  "existing_changed_points": ["#1B", "#2A", "#2B", "#2F", "#3E", "#3F", "#4bB", "#8A", "#9"],
+  "added_points": ["#2I", "#8D", "#10C"],
+  "unchanged_existing_sections": ["#1A", "#2C", "#2D", "#2E", "#2G", "#2H", "#3A", "#3B", "#3C", "#3D", "#4aA", "#4aB", "#4aC", "#4aD", "#4aE", "#4aF", "#4bA", "#5A", "#5B", "#5C", "#5D", "#6A", "#7aA", "#7aB", "#7aC", "#7aD", "#7bA", "#8B", "#8C", "#10A", "#10B", "#11A", "#11B", "#11C", "#13A", "#13B"],
+  "functionally_unchanged_rows": ["#4a", "#5", "#6", "#7a", "#7b", "#11", "#12", "#13", "#14"],
+  "preservation_contract": {
+    "row_9": "append-only description",
+    "existing_changed_sections": "Keep all accurate existing paragraphs verbatim; only #1B has a token replacement, and the other changes are scoped insertions.",
+    "other_descriptions": "byte-identical",
+    "links_review_markers_headings": "preserved",
+    "metadata_exception": "Explicitly approved FF? capitalization in all 16 rows and #3 coverage-annotation relocation. Normalized full rows are not classified as byte-unchanged."
+  },
+  "decisions": [
+    {"id": "D17", "status": "agreed", "scope": "Local ControlOfficeGroup projection, UI enum filtering, backend validation, own-GP StartOptions response; no ControlOffice endpoint and no BP-list opening."},
+    {"id": "D18", "status": "agreed", "scope": "Approved registration contract snapshot instead of a cross-context application reference; originals, prior snapshots and classification preserved."}
+  ],
+  "business_clarifications": [
+    {"id": "B7", "status": "agreed", "scope": "Other/missing EMK-group codes map to BOTH; existing EMK-role eligibility stays unchanged."},
+    {"id": "B8", "status": "agreed", "scope": "Intern/extern remains; only external registration contract files go to GP Output."}
+  ],
+  "historical_inputs": {
+    "v1": "Preserve all v1/initial files. The incomplete Draft is superseded through the helper, not corrected in place.",
+    "decision_ids": "Historical v1 used D1-D16; retain current root entries and assign new decisions D17/D18 instead of reusing removed historical IDs.",
+    "baseline_difference": "Published revision 440, including the architect's current 4a/4b and 7a/7b numbering, is the explicitly selected wording baseline. Comparison against older local v1 is not misreported as the AK2.2/AK3.4 delta."
+  },
+  "material_code_evidence": [
+    {"component": "Application", "facts": "BusinessPartner has no controlOfficeGroup; roles DTO lacks emkGroup; existing single/all synchronization can populate it. BusinessPartner-list API is employee-only. Authorized GP already reads an extensible StartOptions response."},
+    {"component": "Order/Common", "facts": "Order has a service-local group enum and F/N/other mapping. Common ControlOffice.tenant gives tenant classification; the existing canDoContractProcess flag is not this feature's eligible-office list."},
+    {"component": "Input", "facts": "Registration-created creates only additional registration documents; no registration-updated listener/copy use case. File belongs to one Document and does not persist the emitted publication flag. Context/file ports are reusable."},
+    {"component": "Register", "facts": "Existing created/updated references carry originating application IDs; updated reference has changeType. Existing document actions distinguish EMK Input from GP Output grouped by registration business ID."},
+    {"component": "Input UI", "facts": "Registration resolver/view is limited to additional registration documents and MARK/LICENCE return navigation; explicit contract display is required."},
+    {"component": "Document", "facts": "Inspected checkout supports invoice/test-report upload publication. Current use-case documentation describes generic registration publication; prerequisite work must be distinguished from implemented code."}
+  ],
+  "new_integration_inventory": {
+    "new_input_consumer": "PreziusRegistrationUpdatedEvent 1.3.0, agreement/application-based RENEWAL only",
+    "existing_input_trigger_extended": "PreziusRegistrationCreatedEvent 1.5.0, agreement/application-based creation",
+    "existing_api_response_changed": "GET /ui-api/application-start-options adds own-GP controlOfficeGroup",
+    "existing_file_event_reused": "PreziusFileUploadedEvent, REGISTRATION correlation and retained publishForBusinessPartner",
+    "existing_public_api_reused": "GET /public-api/registrations/{registrationId} for Output registration metadata/grouping",
+    "schema_changes_beyond_baseline": "none",
+    "new_services_or_release_policy": "none"
+  },
+  "approval_provenance": "execution-authorization.md",
+  "content_blocks": "fa-section-additions.json",
+  "scope_limitations": "Partial source manifest contains scoped nonblocking migration/unrelated-page omissions; local code baselines are not asserted to be latest master or production. No application implementation or Confluence publication."
+}

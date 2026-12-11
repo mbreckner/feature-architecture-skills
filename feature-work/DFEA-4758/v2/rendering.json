@@ -1,0 +1,64 @@
+{
+  "status": "ready",
+  "source_sha256": "ac7496a085654c256b8e66addb98119d2e815d263ffbd730b38ccf1af0dd10a7",
+  "model_bounds": {
+    "x": 19.5,
+    "y": 19.5,
+    "width": 3001,
+    "height": 1501
+  },
+  "screenshot": {
+    "width": 3041,
+    "height": 1541,
+    "padding": 20
+  },
+  "required_shapes": [
+    "delay",
+    "document",
+    "ellipse",
+    "hexagon",
+    "mxgraph.arrows2.arrow",
+    "mxgraph.flowchart.database",
+    "rect"
+  ],
+  "missing_rendered_cells": [],
+  "database_stencil_registered": true,
+  "database_cells": [
+    {
+      "id": "14",
+      "stencil": true
+    },
+    {
+      "id": "21",
+      "stencil": true
+    },
+    {
+      "id": "28",
+      "stencil": true
+    },
+    {
+      "id": "35",
+      "stencil": true
+    },
+    {
+      "id": "42",
+      "stencil": true
+    },
+    {
+      "id": "51",
+      "stencil": true
+    }
+  ],
+  "errors": [],
+  "renderer": "mxGraph 4.2.2 with official draw.io shapes/arrows and flowchart stencils",
+  "png_sha256": "22237d9432bcc02dc5501d80029dc2f4b0bd2e6d2ee70c93686856c61ad12b94",
+  "library_sha256": {
+    "mxClient.min.js": "776997760826fa8352f3935ebe5a7be90337bc33972861530f160f47948ea43f",
+    "Shapes.js": "1b826d9457cc0f500c859dbd91d973ac136c73448972f33986c97c2d9fccff39",
+    "mxArrows.js": "7a6231fe9ae7e0be22418a69671a2d428d81553b34a49dc482b8d247fc1a26d3",
+    "flowchart.xml": "115a5652f35ccc5def4ac8e3a47a13389e35e92971c9c77bf98a95abceb1d3c0"
+  },
+  "browser": "Google Chrome 156.0.8078.47",
+  "network": "Feature data stayed local; CSP connect-src none, fresh task-owned profile and disabled host resolution/background networking.",
+  "no_sandbox_flag": false
+}
