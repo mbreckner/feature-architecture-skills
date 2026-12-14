@@ -14,16 +14,36 @@ Local versions are independent of Confluence attachment revisions.
 
 ## V3 partial-update index
 
-Baseline: the registered edited v2. Changed: **#1C, #3E, #5A, #5F, #5G,
-#6C, #8B, #9A, #9B**. Removed: **#3H, #10B**. No added lettered section.
-Component labels #3/#5/#10 and affected lookup dependencies/open points/AK
+Baseline: the registered edited v2. Changed: **#1A, #1C, #3C, #3E, #4B, #4C, #5A, #5F, #5G,
+#6C, #7aB, #8B, #8C, #8D, #9A, #9B, #11A**. Removed: **#3H, #10A, #10B**;
+the complete #10 row is omitted. No added lettered section.
+Component labels #3/#5 and affected lookup dependencies/open points/AK
 references also change. Exact replacement blocks: [v3/changed-sections.md](v3/changed-sections.md).
 
-Verbatim lettered sections: **#1A, #1B, #2A, #3A, #3B, #3C, #3D, #3F,
-#3G, #4A, #4B, #4C, #5B, #5C, #5D, #5E, #6A, #6B, #7aA, #7aB,
-#7bA, #8A, #8C, #8D, #10A, #11A**. Complete rows **#2, #4, #7a,
-#7b, #11** are unchanged.
+Verbatim lettered sections: **#1B, #2A, #3A, #3B, #3D, #3F,
+#3G, #4A, #5B, #5C, #5D, #5E, #6A, #6B, #7aA,
+#7bA, #8A**. Complete rows **#2, #7b** are unchanged.
+
+Post-draft corrections include the agreed automatic/UI cancellation handling
+(#3E), concise invoice consumers (#5F), expandable invoice rows and source-detail
+links (#4C), and shorter contract-only compatibility wording (#7aB/#8D).
+Input's MANUAL-only document-creation logic stays unchanged.
+The previous correction replaces read with update only in #3C's two role bullets,
+adds matching endpoint-role bullets in #4B, and omits #10A/profile scope.
+The previous wording-only correction clarifies #1A as finding the referenced
+application and recording its invoice release time, and shortens #11A to an
+event-version update and ignoring AUDIT. No other HTML wording changes.
+The previous correction further shortens #1A's three bullets only, without
+changing its scope or heading.
+The previous correction adds #5F's existing error-handling-service retry rule for
+an expected audit that does not yet exist and removes the resolved early-event
+open point. The pending EMKG/GWG invoicing question is unchanged.
+The latest correction specifies the business-time mapping in #5F/#8C:
+identity.created for release/direct-REQUESTED creation, payload.paidAt for
+payment. The timestamp question and already-validated contract/rollout
+question are removed; the business question stays untouched.
 
 Diagram regeneration is explicitly deferred. V3 provides the current HTML
 and copy-ready delta, with a visible retained-diagram notice; it is not marked
 as a fully diagram-synchronized Ready bundle.
+The retained drawing's #10 marker now has no table row.
