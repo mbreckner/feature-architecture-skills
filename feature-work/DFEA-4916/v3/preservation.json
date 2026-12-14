@@ -2,38 +2,77 @@
   "baseline": "/home/markusbreckner/development/projects/others/prezius-feature-work-mb/feature-work/DFEA-4916/v2/DFEA-4916-architecture.html",
   "baseline_sha256": "5504c30f65a589c9a62e599b17083b563ddca7040502652850977688991bb456",
   "current": "DFEA-4916-architecture.html",
-  "current_sha256": "d3d867ce3aa3f8338410f77c21a9a3a5ee89d8ccdfe493bcf48164a711cfb6cf",
+  "current_sha256": "36eaec01d59490c8934de07007dc0f88143f9932bb639ba1e28b39b3239bf3fd",
+  "latest_correction": {
+    "previous_html_sha256": "8fec53d34f097bd5e9d643ccac65bac3e4486c52e95729779e04633729295601",
+    "sections": ["#5F", "#8C"],
+    "classification": "user-requested event timestamp mapping",
+    "closed_technical_points": ["Milestone timestamp mapping (#5A/#5F)", "Event contracts and rollout (#8A-D, #9)"],
+    "all_other_html_bytes_preserved": true
+  },
+  "previous_retry_correction": {
+    "previous_html_sha256": "d982efe5133d0215c6fed53d7e5884a1e1b29705df98bdbad0dc4c0c60a9141c",
+    "sections": ["#5F"],
+    "classification": "user-approved retry clarification",
+    "removed_open_point": "Early-event delivery (#5F)",
+    "all_other_html_bytes_preserved": true
+  },
+  "previous_1A_shortening": {
+    "previous_html_sha256": "c6b574c465dd4d6804c9e74d6c2149b5016253408c04347170d7c7c447d0b548",
+    "sections": ["#1A"],
+    "classification": "user-requested wording-only shortening",
+    "section_1A_heading_preserved": true,
+    "all_other_html_bytes_preserved": true
+  },
+  "previous_consumer_wording_correction": {
+    "previous_html_sha256": "20df6adb524a4b8dbe4272b153e8a1e615fcc4b2f05edc1493c313d657de4b45",
+    "sections": ["#1A", "#11A"],
+    "classification": "user-requested wording-only clarification",
+    "section_1A_only_changes_first_bullet": true,
+    "all_other_html_bytes_preserved": true
+  },
+  "previous_permission_correction": {
+    "previous_html_sha256": "9753282b00ed3e34fc8e83ee9fd3ec7e057276145ab91ec986cd8a17f97d0bb0",
+    "sections": ["#3C", "#4B", "#9B"],
+    "removed_rows": ["#10"],
+    "mapping_rows": ["AK6.2 / AK6.3", "AK6.13"],
+    "section_3C_only_replaces_read_with_update": true,
+    "all_other_html_bytes_preserved": true
+  },
   "changed_sections": [
+    "#1A",
     "#1C",
+    "#3C",
     "#3E",
+    "#4B",
+    "#4C",
     "#5A",
     "#5F",
     "#5G",
     "#6C",
+    "#7aB",
     "#8B",
+    "#8C",
+    "#8D",
     "#9A",
-    "#9B"
+    "#9B",
+    "#11A"
   ],
   "removed_sections": [
+    "#10A",
     "#10B",
     "#3H"
   ],
   "added_sections": [],
   "verbatim_sections": [
-    "#10A",
-    "#11A",
-    "#1A",
     "#1B",
     "#2A",
     "#3A",
     "#3B",
-    "#3C",
     "#3D",
     "#3F",
     "#3G",
     "#4A",
-    "#4B",
-    "#4C",
     "#5B",
     "#5C",
     "#5D",
@@ -41,21 +80,14 @@
     "#6A",
     "#6B",
     "#7aA",
-    "#7aB",
     "#7bA",
-    "#8A",
-    "#8C",
-    "#8D"
+    "#8A"
   ],
   "verbatim_rows": [
-    "#11",
     "#2",
-    "#4",
-    "#7a",
     "#7b"
   ],
   "changed_component_metadata": [
-    "#10",
     "#3",
     "#5"
   ],
@@ -64,13 +96,73 @@
     "Dependencies and documentation",
     "Open technical architecture points"
   ],
-  "wording_only_adjustments": [
+  "post_draft_scope_adjustments": [
     {
-      "section": "#3E/#9B",
-      "note": "User-requested plain-language clarification; functional scope unchanged."
+      "section": "#3E",
+      "note": "User explicitly requested applying already-CANCELED handling to both automatic and UI/invoice-ID cancellation requests."
+    },
+    {
+      "section": "#4C",
+      "note": "User approved expandable APPLICATION/AUDIT invoice rows and links to the corresponding application/audit detail view."
     }
   ],
+  "post_draft_wording_adjustments": [
+    {
+      "section": "#5F",
+      "note": "User-requested concise structure; duplicate-event handling and business-partner privacy retained. Timestamp mapping is specified in #5F/#8C; early-event delivery uses the existing error-handling-service retry."
+    },
+    {
+      "section": "#7aB/#8D",
+      "note": "User approved concise contract-compatibility wording. Input's MANUAL-only check and use case remain unchanged; the event enum/dependency update is retained."
+    },
+    {
+      "section": "#3C/#4B",
+      "note": "User approved replacing read by update only in #3C's two authorization bullets and adding equivalent per-endpoint role bullets in #4B."
+    },
+    {
+      "section": "#1A/#11A",
+      "note": "User requested clearer invoice-created handling and shorter document-service wording. Only #1A's first bullet and #11A's paragraph change; all other HTML remains exact."
+    },
+    {
+      "section": "#1A",
+      "note": "User subsequently requested shorter, cleaner #1A wording. Shorten its three bullets only; preserve the heading and all functional rules."
+    },
+    {
+      "section": "#5F",
+      "note": "User requested the existing error-handling-service retry rule as a bullet in v3. Remove the resolved early-event open point; introduce no sequential inbox and leave pending business scope unchanged."
+    },
+    {
+      "section": "#5F/#8C",
+      "note": "User requested timestamp mapping in the relevant sections. Reuse identity.created for release/direct-REQUESTED time and payload.paidAt for payment; preserve business time on retry/replay. Remove the resolved timestamp point and the contract/rollout point previously confirmed as validated."
+    }
+  ],
+  "post_draft_removals": [
+    {
+      "section": "#10A",
+      "note": "User requested omitting profile scope. The complete #10 row and directly obsolete release/mapping references are removed."
+    }
+  ],
+  "removed_rows": ["#10"],
   "unchanged_macro_count": 4,
   "review_markers_preserved": true,
-  "diagram_update_deferred": true
+  "review_marker_additions": [
+    {
+      "section": "#5F",
+      "marker": "warning",
+      "authorization": "Included in the user's supplied replacement structure."
+    }
+  ],
+  "diagram_update_deferred": true,
+  "expected_marker_mismatch": {
+    "diagram_only_ids": ["10"],
+    "reason": "Profile row removed at user request; diagram update remains deferred.",
+    "verified": true,
+    "checker_exit_code": 1
+  },
+  "preview_status": {
+    "status": "pre-existing empty v3 PNG; unchanged by this correction",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline_commit": "9f7f6535ff9e75da8ddbad5926e63e26fdbda5be"
+  }
 }

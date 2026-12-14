@@ -4,13 +4,27 @@ Baseline: the user's registered edited v2. Replace only the named
 subsections below; do not copy this Markdown wrapper into Confluence.
 Unlisted sections remain verbatim. Existing draw.io/PNG are not updated.
 
-Delete **#3H** (public lookup) and **#10B** (technical lookup client).
-Do not renumber the remaining subsections.
+Delete **#3H** (public lookup) and the complete **#10** row (#10A profiles and
+#10B technical lookup client). Do not renumber the remaining rows/subsections.
 
 ## Add immediately before the component table
 
 ```html
 <p><em>Diagram update deferred: the existing draw.io/PNG is retained from v2 at the user's request. The table below defines v3; the drawing still shows the superseded billing lookup.</em></p>
+```
+
+## Replace #1A
+
+The three bullets are shortened without changing scope; the heading stays
+verbatim.
+
+```html
+<p><strong>A) Consume <code>PreziusInvoiceCreatedEvent</code></strong> (AK6.6) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069428283" rel="nofollow">Application domain model</a></p>
+          <ul>
+            <li>New <code>MarkApplicationInvoiceAsRequestedUseCase</code>: set <code>invoiceReleasedAt</code> from the event for APPLICATION references (<code>billableId = applicationId</code>).</li>
+            <li>Add nullable <code>Application.invoiceReleasedAt</code> to application details; no historical default.</li>
+            <li>Use it for business-partner invoice links in draft-capable agreement applications (#2). Immediately released flows keep existing visibility without backfill.</li>
+          </ul>
 ```
 
 ## Replace #1C
@@ -23,10 +37,57 @@ Do not renumber the remaining subsections.
           </ul>
 ```
 
+## Replace only the authorization bullets in #3C
+
+Only replace `billing/read` with `billing/update` in these two bullets.
+Keep all other #3C wording and markup unchanged.
+
+```html
+<li data-uuid="acff9961-f3a9-4e17-ab5a-e06da813042f">only MA with role billing/update is authorized</li>
+<li data-uuid="fa10b4eb-d7a5-4db2-b517-6c1dd9bb26a1">only MA with role billing/update is authorized</li>
+```
+
 ## Replace #3E
 
 ```html
-<p><strong>E) Adapt cancellation on <code>PreziusApplicationCanceledEvent</code> </strong> (AK6.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089" rel="nofollow">Cancel one invoice</a></p><ul><li data-uuid="a17317e4-3763-42b4-8f75-cd8153e9b21d">see <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089/Cancel+one+invoice">changes here</a></li><li data-uuid="d1dcaba2-46ca-4a79-9e12-28ab49642291">DRAFT → delete (#3A)</li><li>If Billing receives an automatic cancellation request and the related invoice is already CANCELED, log the request and finish successfully. Do not change or save the invoice, or create or publish another correction. Keep cancellation by invoice ID in the UI unchanged; repeating it there still returns an error.</li></ul>
+<p><strong>E) Adapt cancellation on <code>PreziusApplicationCanceledEvent</code> </strong> (AK6.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089" rel="nofollow">Cancel one invoice</a></p><ul><li data-uuid="a17317e4-3763-42b4-8f75-cd8153e9b21d">see <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1245098089/Cancel+one+invoice">changes here</a></li><li data-uuid="d1dcaba2-46ca-4a79-9e12-28ab49642291">DRAFT → delete (#3A)</li><li>If an invoice is already CANCELED when Billing receives a cancellation request, whether by invoice ID from the UI or automatically from another service, log the request and finish successfully. Do not change or save the invoice, or create or publish another correction. Missing invoices, other invalid states, authorization failures and concurrency errors still return errors.</li></ul>
+```
+
+## Replace #4B
+
+```html
+<p>
+            <strong>B) Edit and release through the 3-dot menu</strong> (AK6.2, AK6.3)</p>
+          <ul>
+            <li>Actions only for DRAFT invoices and roles per AK6.13; there is no invoice detail view for agreement invoices</li>
+            <li>"Rechnung bearbeiten":<ul>
+              <li data-uuid="4da54227-79ee-4ee0-aa25-d5581cf5679d">opens the dialog "Rechnungspositionen korrigieren" in an edit-draft mode - single position with read-only fee rubric, editable amount, VAT and total recalculated, adding/removing positions hidden;</li>
+              <li data-uuid="c63a7449-2775-4b14-8c80-214112e4bc82">saves via endpoint <code>PUT /ui-api/invoices/{invoiceId}/draft-positions</code> (#3C)<ul>
+                <li>only MA with role billing/update is authorized</li>
+              </ul>
+              </li>
+            </ul>
+            </li>
+            <li>"Rechnung freigeben" (working label): confirmation dialog (existing confirmation dialog pattern with new texts)<ul>
+              <li data-uuid="b36c1eb7-2319-48dd-a7e8-e46718f07c41">releases the invoice via endpoint <code>POST /ui-api/invoices/{invoiceId}/release-transition</code> (#3C, DRAFT → REQUESTED)<ul>
+                <li>only MA with role billing/update is authorized</li>
+              </ul>
+              </li>
+            </ul>
+            </li>
+            <li>No manual "Entwurf löschen": drafts are only deleted on application cancellation or manual audit deletion/cancellation</li>
+          </ul>
+```
+
+## Replace #4C
+
+```html
+<p><strong>C) Expand invoices and link to their source</strong> (AK6.6)</p>
+          <ul>
+            <li>Allow APPLICATION and AUDIT invoice rows to expand.</li>
+            <li>In the expanded row, link the business reference to the application or audit detail view using <code>billableId</code>.</li>
+            <li>Keep the invoice-document link separate; no new invoice detail view.</li>
+          </ul>
 ```
 
 ## Replace #5A
@@ -40,13 +101,13 @@ Do not renumber the remaining subsections.
 ## Replace #5F
 
 ```html
-<p><strong>F) Consume invoice-created and invoice-paid events</strong> (AK5.3, AK5.8, AK6.9)</p>
+<p><strong><strong><ac:emoticon ac:name="warning"/>  </strong>F) Consume <code>PreziusInvoiceCreatedEvent</code> and <code>PreziusInvoicePaidEvent</code> </strong> (AK5.3, AK6.9)</p>
           <ul>
-            <li><strong>Use cases need to be defined</strong> for idempotent milestone updates from the new versions of <code>PreziusInvoiceCreatedEvent</code> and <code>PreziusInvoicePaidEvent</code> (#8B/#8C).</li>
-            <li>Match AUDIT references by <code>auditCaseId</code> and APPLICATION references by <code>applicationId</code>; set <code>invoiceReleasedAt</code> / <code>invoicePaidAt</code> from the corresponding event time. Late release or duplicate events must not downgrade a paid display.</li>
-            <li>Define reliable correlation/retry/replay when a relevant application invoice event precedes audit creation. Do not silently lose that update or create audits for unrelated application references. Final release-time mapping remains a technical preparation point.</li>
-            <li>Keep the core audit details usable independently of the invoice-information read. Do not call billing for BP-only banner/progress reads, and do not expose financial draft data through their responses.</li>
-            <li>Add no invoice-expired, invoice-canceled or draft-created reader in audit. Manual invoice expiry keeps the last milestone; application expiry propagates through the existing application-canceled consumer (#1C). Existing audit lifecycle events and consumers remain.</li>
+            <li>New consumers (new event versions, #8B/C); repeated events must not change the result.</li>
+            <li><code>billableKind</code> AUDIT: match <code>billableId</code> to <code>auditCaseId</code> (manual audits).</li>
+            <li><code>billableKind</code> APPLICATION: match related audit cases by <code>applicationId</code>.</li>
+            <li>If the expected audit case does not yet exist, throw an exception and use the existing error-handling-service retry.</li>
+            <li>Set <code>invoiceReleasedAt</code> from <code>identity.created</code> (#8C) and <code>invoicePaidAt</code> from <code>payload.paidAt</code>. Use business event time, not processing time; audit status does not change, and do not expose these fields in business-partner responses.</li>
           </ul>
 ```
 
@@ -72,11 +133,40 @@ Do not renumber the remaining subsections.
           </ul>
 ```
 
+## Replace #7aB
+
+```html
+<p><strong>B) Consume AUDIT billing-created messages</strong></p><p>Update the billing-created event dependency to the version supporting AUDIT (#8D). Keep the existing MANUAL-only check unchanged; AUDIT creates no document context.</p>
+```
+
 ## Replace #8B
 
 ```html
 <p><strong>B) Add AUDIT to invoice billable-kind contracts</strong></p>
           <p>Use the next registered versions of <code>PreziusInvoicePaidEvent</code>, <code>PreziusInvoiceExpiredEvent</code> and <code>PreziusInvoiceDocumentUploadedEvent</code>. Application-scs updates its existing consumers; audit-scs adds an invoice-paid reader (#5F), but no invoice-expired or invoice-document-uploaded reader. Preserve the planned BACKWARD compatibility stage and update consumers before AUDIT publication.</p>
+```
+
+## Replace #8C
+
+Only the release-time bullet is added; the existing heading and bullets stay
+verbatim.
+
+```html
+<p>
+            <strong>C) Extend <code>PreziusInvoiceCreatedEvent</code> 1.x</strong>
+          </p>
+          <ul>
+            <li>Add <code>billableReferences</code> (<code>billableId</code>, <code>billableKind</code> incl. AUDIT), same structure as <code>PreziusInvoicePaidEvent</code>; for DRAFT invoices published on release (#3 C)</li>
+            <li>Use <code>identity.created</code> as the release time: set it when the invoice changes from DRAFT to REQUESTED or is created directly in REQUESTED, not when the draft was created. Application (#1A) and Audit (#5F) use this timestamp unchanged on retry/replay.</li>
+            <li>compatibilityMode FORWARD (new field, as in 1.3.0/1.5.0): billing updates first, then the existing consumer input-scs (#7a); application-scs (#1 A) and audit-scs (#5 F) start directly with 1.x</li>
+          </ul>
+```
+
+## Replace #8D
+
+```html
+<p><strong>D) Carry BillingType.AUDIT in <code>PreziusBillingCreatedEvent</code></strong></p>
+          <p>Add AUDIT to <code>BillingType</code> in a new version of <code>PreziusBillingCreatedEvent</code>. Update existing readers before publishing AUDIT messages, including at draft creation.</p>
 ```
 
 ## Replace #9A
@@ -95,7 +185,13 @@ Do not renumber the remaining subsections.
 
 ```html
 <p><strong>B) Deployment dependencies</strong></p>
-          <p>Deploy the new invoice-created producer contract before its new/updated readers, then complete every invoice and billing-created consumer update before enabling AUDIT publication (#8). In particular, billing-created is sent at draft creation, not release. Deploy Billing's handling of automatic cancellation requests for already CANCELED invoices before the application publishes cancellation on invoice expiry (#1C/#3E). Apply the PAMS scope correction before enabling draft mutations for affected users. No retroactive billing of old audit cases is implied by activation.</p>
+          <p>Deploy the new invoice-created producer contract before its new/updated readers, then complete every invoice and billing-created consumer update before enabling AUDIT publication (#8). In particular, billing-created is sent at draft creation, not release. Deploy Billing's handling of automatic cancellation requests for already CANCELED invoices before the application publishes cancellation on invoice expiry (#1C/#3E). No retroactive billing of old audit cases is implied by activation.</p>
+```
+
+## Replace #11A
+
+```html
+<p><strong>A) Consume AUDIT billing-created messages</strong></p><p>Update to the new <code>PreziusBillingCreatedEvent</code> version and ignore messages with <code>billingType = AUDIT</code>.</p>
 ```
 
 ## Component-cell replacements
@@ -110,12 +206,6 @@ Do not renumber the remaining subsections.
 
 ```html
 <td><code>prezius-audit-service</code><br />Domain / use cases</td>
-```
-
-### #10: replace only the Component cell
-
-```html
-<td>PAMS / authorization</td>
 ```
 
 ## Replace detail section: Dependencies and documentation
@@ -133,11 +223,7 @@ Do not renumber the remaining subsections.
 
 ```html
 <h3>Open technical architecture points</h3>
-  <ul>
-    <li><strong>Milestone timestamp mapping (#5A/#5F):</strong> finalize the invoice-created release-time field/metadata mapping and timestamp conventions. Use business event time, not processing time; the paid event already carries paidAt.</li>
-    <li><strong>Early-event delivery (#5F):</strong> define reliable correlation/retry/replay when an application invoice event arrives before its audit. Do not silently drop relevant milestones or create audits for unrelated application references.</li>
-    <li><strong>Event contracts and rollout (#8A-D, #9):</strong> complete and verify final Avro schemas/defaults, existing-message compatibility and consumer rollout. AUDIT billing-created is emitted at draft creation, so input/document readers must be ready before creation is enabled. This is technical validation, not another business decision.</li>
-  </ul>
+  <p>No open technical architecture points.</p>
 ```
 
 ## Replace only these AK mapping rows
@@ -147,4 +233,6 @@ Do not renumber the remaining subsections.
 <tr><td>AK5.8</td><td>#6C (optimistic source-reference link across legal bases)</td></tr>
 <tr><td>AK6.4 / AK6.5</td><td>#1B/#1C, #3A/#3C</td></tr>
 <tr><td>AK6.9</td><td>#5A/#5F/#5G</td></tr>
+<tr><td>AK6.2 / AK6.3</td><td>#3A/#3C, #4B</td></tr>
+<tr><td>AK6.13</td><td>#3C/#3G, #4B</td></tr>
 ```
