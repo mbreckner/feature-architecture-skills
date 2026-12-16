@@ -883,12 +883,14 @@ def approve(feature, state, note):
 
 
 def correct_version(feature, state, note, update_decisions=False, adopt_current_snapshot=None):
-    require_phase(state, "ready", "review")
+    require_phase(state, "ready", "version-approved", "review")
     if not note.strip():
         raise ValueError("Record the explicit user's authorization for an in-place correction")
     version = state["versions"][-1]
-    if version["status"] != "Ready":
-        raise ValueError("Only the latest Ready version can be corrected in place")
+    if version["status"] not in {"Ready", "Approved"}:
+        raise ValueError("Only the latest Ready or Approved version can be corrected in place")
+    if version["status"] == "Approved" and update_decisions:
+        raise ValueError("Diagram-deferred output corrections must preserve approved inputs and decisions")
     snapshot = inside(feature, f"v{version['number']}")
     if adopt_current_snapshot is None:
         verify_ready_versions(feature, state)
@@ -935,7 +937,8 @@ def correct_version(feature, state, note, update_decisions=False, adopt_current_
             raise ValueError("The pending review has changes; preserve and resolve them first")
     correction = {
         "started_at": timestamp(), "authorization": note,
-        "previous_snapshot_sha256": version["snapshot_sha256"], "status": "Draft",
+        "previous_snapshot_sha256": version["snapshot_sha256"],
+        "previous_status": version["status"], "status": "Draft",
     }
     if adopt_current_snapshot is not None:
         correction["adopted_snapshot_sha256"] = adopt_current_snapshot
@@ -1013,7 +1016,12 @@ def approve_version(repo, feature, state, note, defer_diagram=False, diagram_fro
     verify_ready_versions(feature, state)
     version = inside(feature, f"v{state['latest_version']}")
     current = state["versions"][-1]
-    if any(correction["status"] == "Draft" for correction in current.get("corrections", [])):
+    corrections = current.get("corrections", [])
+    active_correction = corrections[-1] if corrections and corrections[-1]["status"] == "Draft" else None
+    if active_correction and (
+        active_correction.get("previous_status") != "Approved"
+        or active_correction.get("update_decisions")
+    ):
         raise ValueError("In-place corrections must complete normal Ready validation")
     expected = state["approval"]["input_sha256"]
     if (
@@ -1079,8 +1087,13 @@ def approve_version(repo, feature, state, note, defer_diagram=False, diagram_fro
         write_atomic(version / "changes.md", detail_text(state, state["latest_version"], record))
     write_atomic(records / "output-approval.json", json_text(approval))
     write_atomic(validation_path, validation)
+    snapshot_sha256 = digest_files(directory_files(version))
+    if active_correction:
+        active_correction.update(
+            status="Approved", completed_at=timestamp(), snapshot_sha256=snapshot_sha256,
+        )
     current.update(
-        status="Approved", snapshot_sha256=digest_files(directory_files(version)),
+        status="Approved", snapshot_sha256=snapshot_sha256,
         output_approval=approval,
     )
     state["phase"] = "version-approved"

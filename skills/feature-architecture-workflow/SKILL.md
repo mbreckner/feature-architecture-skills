@@ -70,6 +70,11 @@ the retained source and its hash without claiming it matches the description.
 This must not be used to finish an in-place Ready correction or bypass a
 changed-input approval gate. Approved snapshots are immutable, and `review`
 can start the next version from them without calling them Superseded Draft.
+For an explicitly requested output-only correction of the current Approved
+version, use `correct` before editing, preserve all approved inputs/decisions,
+then repeat `approve-version --defer-diagram` after validation. The helper
+records both snapshot hashes and retains the same version/deferral. A Ready
+correction still requires normal Ready validation; this is not a downgrade path.
 
 Use `create-feature-architecture` for evidence and change analysis,
 `dazit-feature-architecture-html` for the HTML and
