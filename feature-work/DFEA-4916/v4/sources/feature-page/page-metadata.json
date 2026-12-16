@@ -1,0 +1,89 @@
+{
+  "pageId": "1836665196",
+  "url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196",
+  "title": "DFEA-4916 EMK - Marken / Bewilligungen – Gesuche für Vereinbarungen: Audit + Fakturierung",
+  "type": "page",
+  "status": "current",
+  "space": {
+    "key": "EMK",
+    "name": "VS E - Service Edelmetallkontrolle"
+  },
+  "version": {
+    "by": {
+      "type": "known",
+      "username": "x60035423",
+      "userKey": "8a5f47ff84ab09ef0184e1b38925004f",
+      "profilePicture": {
+        "path": "/download/attachments/430152890/user-avatar",
+        "width": 48,
+        "height": 48,
+        "isDefault": false
+      },
+      "displayName": "Breckner Markus BIT",
+      "_links": {
+        "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a5f47ff84ab09ef0184e1b38925004f"
+      },
+      "_expandable": {
+        "status": ""
+      }
+    },
+    "when": "2026-12-15T16:17:15.783+01:00",
+    "message": "",
+    "number": 141,
+    "minorEdit": false,
+    "hidden": false,
+    "_links": {
+      "self": "https://confluence.bit.admin.ch/rest/experimental/content/1836665196/version/141"
+    },
+    "_expandable": {
+      "content": "/rest/api/content/1836665196"
+    }
+  },
+  "history": {
+    "latest": true,
+    "createdBy": {
+      "type": "known",
+      "username": "x60042479",
+      "userKey": "8a3be0b18e27d9b3018e611ec40400ef",
+      "profilePicture": {
+        "path": "/images/icons/profilepics/default.svg",
+        "width": 48,
+        "height": 48,
+        "isDefault": true
+      },
+      "displayName": "Terörde Frederic BAZG",
+      "_links": {
+        "self": "https://confluence.bit.admin.ch/rest/api/user?key=8a3be0b18e27d9b3018e611ec40400ef"
+      },
+      "_expandable": {
+        "status": ""
+      }
+    },
+    "createdDate": "2026-10-08T16:11:27.576+02:00",
+    "_links": {
+      "self": "https://confluence.bit.admin.ch/rest/api/content/1836665196/history"
+    },
+    "_expandable": {
+      "lastUpdated": "",
+      "previousVersion": "",
+      "contributors": "",
+      "nextVersion": ""
+    }
+  },
+  "body": {
+    "representation": "storage",
+    "localFile": "page.storage.html",
+    "sha256": "8c66d339ecda6cb4e463f1e6354054d05c28004496fcb3d50b011335a553e7fc"
+  },
+  "_links": {
+    "webui": "/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
+    "edit": "/pages/resumedraft.action?draftId=1836665196",
+    "tinyui": "/x/bEl5bQ",
+    "collection": "/rest/api/content",
+    "base": "https://confluence.bit.admin.ch",
+    "context": "",
+    "self": "https://confluence.bit.admin.ch/rest/api/content/1836665196"
+  },
+  "retrievedAt": "2026-12-16T10:39:20+01:00",
+  "retrieval": "GET /rest/api/content/1836665196?expand=body.storage,version,history,space (HTTP 200) using configured fallback token; token not stored"
+}

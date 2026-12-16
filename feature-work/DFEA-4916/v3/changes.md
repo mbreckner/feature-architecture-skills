@@ -120,7 +120,8 @@ Draw.io and rendering.json remain byte-identical to v2; the drawing still
 depicts the superseded lookup. The current v3 PNG is a pre-existing empty file.
 No diagram artifact was modified under the user's no-regeneration instruction.
 The retained diagram still has marker #10, which no longer has an HTML row.
-The HTML carries the existing diagram-deferral notice. The version remains **Draft** rather than
-claiming a fully diagram-synchronized Ready bundle; the requested HTML and
-copy-ready delta are complete. No rendering, application implementation,
+The HTML carries the existing diagram-deferral notice. The user approved the
+architecture on 2026-12-16 as **Approved (diagram deferred)**, not a fully
+diagram-synchronized Ready bundle; the requested HTML and copy-ready delta
+are complete. No rendering, application implementation,
 publication, registry change, skill deployment, staging or commit is performed.

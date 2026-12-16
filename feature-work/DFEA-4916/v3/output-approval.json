@@ -1,0 +1,12 @@
+{
+  "note": "User on 2026-12-16 requested: \"make v3 approved, not draft anymore. And create a v4.\" The confirmation explicitly selected v3_status=approved-diagram-deferred: approve the existing v3 architecture with diagram validation deferred, not a fully validated Ready bundle. User separately authorized restoring only original cached PNG/XLSX inputs from v2; both restored input fingerprints exactly match the original approval. Preserve v3 HTML, draw.io and PNG; record approval without rendering or publication. B20 changes belong in the separate v4.",
+  "recorded_at": "2026-12-16T13:30:21+01:00",
+  "input_sha256": "c8d17a224ea56660c7eb3e48433756a5647358f162eefb90458efd2084741535",
+  "html_sha256": "51cc65e081034662c9cebfda6c98b7b1536d6fd333ed3595dcc093454c0063de",
+  "diagram_deferred": true,
+  "diagram_source": {
+    "path": "v3/DFEA-4916-architecture.drawio",
+    "sha256": "e9892940bbc6bb475670da998fd3e3abdd545bcdf40cb463c1e074fe37d50a96",
+    "status": "retained; diagram and preview validation deferred"
+  }
+}

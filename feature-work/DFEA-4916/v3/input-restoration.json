@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-16",
+  "authorization": "User explicitly confirmed restore_original_v3_inputs=true before v3 approval.",
+  "source": "v2/sources",
+  "scope": "Restore existing cached PNG/XLSX inputs only; preserve all other source bytes and every architecture HTML, draw.io and preview PNG output.",
+  "previous_snapshot_input_sha256": "fca6292762e7f975f93a4d39c7ba5c36f90a2ecc89e49fdd514e66f8e4fb5dfc",
+  "previous_review_input_sha256": "a28c2fc5e3999108ce3381ca67de11661a629dd7eb5ab17e777e4e367941af8d",
+  "restored_snapshot_files": 58,
+  "restored_review_files": 56,
+  "verified_snapshot_and_review_input_sha256": "c8d17a224ea56660c7eb3e48433756a5647358f162eefb90458efd2084741535",
+  "matches_original_recorded_approval": true,
+  "protected_v1_snapshot_sha256": "bb23f62fb53d897892f9f3e663872a709afd41de398a75e01252c37b04ca71b6",
+  "protected_v2_snapshot_sha256": "dfe103729d314651188141b37d729c612a175d6f630dfdd243472d58f0b054a7"
+}

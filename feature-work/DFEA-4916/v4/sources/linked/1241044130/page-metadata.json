@@ -1,0 +1,26 @@
+{
+  "id": "1241044130",
+  "title": "InvoiceItem & cost calculation",
+  "version": {
+    "number": 1,
+    "when": "2025-11-20T11:03:23.111+01:00"
+  },
+  "children": [
+    {
+      "id": "786624554",
+      "title": "Create invoice item for application"
+    },
+    {
+      "id": "800563193",
+      "title": "Create invoice item for order"
+    },
+    {
+      "id": "1484350091",
+      "title": "Create invoice item for registration"
+    },
+    {
+      "id": "1390351205",
+      "title": "Create manual invoice item"
+    }
+  ]
+}

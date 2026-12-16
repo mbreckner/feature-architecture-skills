@@ -1,3 +1,24 @@
+# DFEA-4916 - Architecture approval of v3
+
+**Approved (diagram deferred)**, not a fully validated Ready bundle or Confluence publication.
+
+Recorded: 2026-12-16T13:30:21+01:00
+
+Approval: User on 2026-12-16 requested: "make v3 approved, not draft anymore. And create a v4." The confirmation explicitly selected v3_status=approved-diagram-deferred: approve the existing v3 architecture with diagram validation deferred, not a fully validated Ready bundle. User separately authorized restoring only original cached PNG/XLSX inputs from v2; both restored input fingerprints exactly match the original approval. Preserve v3 HTML, draw.io and PNG; record approval without rendering or publication. B20 changes belong in the separate v4.
+
+## HTML validation
+
+```text
+/home/markusbreckner/development/projects/others/prezius-feature-work-mb/feature-work/DFEA-4916/v3/DFEA-4916-architecture.html: 2 tables, 11 numbered change rows, 4 macros (code, drawio)
+OK - no findings
+```
+
+Diagram, marker synchronization and preview validation remain explicitly deferred. No draw.io source or PNG is generated, copied or changed by this operation.
+
+Retained source: `v3/DFEA-4916-architecture.drawio` (SHA-256 `e9892940bbc6bb475670da998fd3e3abdd545bcdf40cb463c1e074fe37d50a96`).
+
+## Earlier validation records
+
 # DFEA-4916 - Validation of v3
 
 The requested HTML delta is complete and validated. The version remains

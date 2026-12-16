@@ -2,13 +2,13 @@
   "schema_version": 1,
   "feature_key": "DFEA-4916",
   "feature_url": "https://confluence.bit.admin.ch/spaces/EMK/pages/1836665196/DFEA-4916+EMK+-+Marken+Bewilligungen+%E2%80%93+Gesuche+f%C3%BCr+Vereinbarungen+Audit+Fakturierung",
-  "phase": "draft",
-  "latest_version": 3,
-  "review_dir": "reviews/v3",
+  "phase": "version-approved",
+  "latest_version": 4,
+  "review_dir": "v4",
   "approval": {
-    "note": "User explicitly requested executing the saved plan and creating a new v3 on 2026-12-10, preserving all functionally unchanged subsections verbatim and showing exact partial-update blocks. D5 optimistic created/paid milestones and generic links, B4 all legal bases/origins with accepted empty/historical links, and D10 expiry cancellation publication with event-path-only billing no-op were explicitly selected. B20 remains deferred with its per-basis activation block. User separately authorized edited-v2 baseline adoption and the two-tag-only XHTML repair; that baseline is now registered. Latest request: create v3, no need to regenerate draw.io; XML/PNG update is deferred and no fully synchronized Ready bundle is claimed. No application edits, commits, deployment or publication.",
-    "recorded_at": "2026-12-10T12:46:13+01:00",
-    "input_sha256": "c8d17a224ea56660c7eb3e48433756a5647358f162eefb90458efd2084741535"
+    "note": "Explicit output-only correction: User 2026-12-16 explicitly requests correction of the current v4 outputs: mirror the previously shown #3A/#9A removals of legacy-AUDIT reconciliation wording in changed-sections.md and v4/documentation-updates.md, and remove the entire Open technical architecture points, Resolved business clarification and documentation, and Acceptance-criteria mapping sections from the architecture HTML and mirrored blocks. User confirmed there will be no existing AUDIT invoices. Preserve all other HTML, normal release validation, APPLICATION compatibility, approved assessment/sources/decisions, previous versions, and all diagrams/PNG. This is a same-v4 output-only correction, not a new numbered version; retain the explicit Approved-with-diagram-deferred status after validation.",
+    "recorded_at": "2026-12-16T15:57:36+01:00",
+    "input_sha256": "f211b2a25fb7a684ce598d1c92be8e9b55647864fc11581f85517409e6f8dcd7"
   },
   "versions": [
     {
@@ -84,8 +84,53 @@
       "changes": "D5/B4: replace audit billing lookup with nullable event-based invoice milestones and optimistic employee links; D10: publish application cancellation on invoice expiry with event-only idempotent billing feedback. Remove #3H/#10B; change only #1C/#3E/#5A/F/G/#6C/#8B/#9A/B and dependent metadata/references. All 26 unaffected lettered sections remain verbatim. Existing draw.io/PNG retained; semantic diagram update deferred by user request.",
       "input_sha256": "c8d17a224ea56660c7eb3e48433756a5647358f162eefb90458efd2084741535",
       "approval": "User explicitly requested executing the saved plan and creating a new v3 on 2026-12-10, preserving all functionally unchanged subsections verbatim and showing exact partial-update blocks. D5 optimistic created/paid milestones and generic links, B4 all legal bases/origins with accepted empty/historical links, and D10 expiry cancellation publication with event-path-only billing no-op were explicitly selected. B20 remains deferred with its per-basis activation block. User separately authorized edited-v2 baseline adoption and the two-tag-only XHTML repair; that baseline is now registered. Latest request: create v3, no need to regenerate draw.io; XML/PNG update is deferred and no fully synchronized Ready bundle is claimed. No application edits, commits, deployment or publication.",
-      "status": "Draft"
+      "status": "Approved",
+      "snapshot_sha256": "47343dd12788944e6bec368f45e4d157e841a84a99bdafa6fc32f03c55e5d588",
+      "output_approval": {
+        "note": "User on 2026-12-16 requested: \"make v3 approved, not draft anymore. And create a v4.\" The confirmation explicitly selected v3_status=approved-diagram-deferred: approve the existing v3 architecture with diagram validation deferred, not a fully validated Ready bundle. User separately authorized restoring only original cached PNG/XLSX inputs from v2; both restored input fingerprints exactly match the original approval. Preserve v3 HTML, draw.io and PNG; record approval without rendering or publication. B20 changes belong in the separate v4.",
+        "recorded_at": "2026-12-16T13:30:21+01:00",
+        "input_sha256": "c8d17a224ea56660c7eb3e48433756a5647358f162eefb90458efd2084741535",
+        "html_sha256": "51cc65e081034662c9cebfda6c98b7b1536d6fd333ed3595dcc093454c0063de",
+        "diagram_deferred": true,
+        "diagram_source": {
+          "path": "v3/DFEA-4916-architecture.drawio",
+          "sha256": "e9892940bbc6bb475670da998fd3e3abdd545bcdf40cb463c1e074fe37d50a96",
+          "status": "retained; diagram and preview validation deferred"
+        }
+      }
+    },
+    {
+      "number": 4,
+      "created_at": "2026-12-16T13:48:36+01:00",
+      "changes": "B20 resolved: MA selects the audit fee rubric in the existing cost dialog before release; retain legalBasis in AuditBilling (D8), EMKG four choices, GWG BANK_TRADE_FEES only, AGREEMENT HALLMARKING only. Change #3A/#3C/#3D/#4B/#5A/#9A and dependent OpenAPI/configuration/business text; preserve all other v3 sections verbatim. HTML and documents only; no new draw.io or PNG, with diagram validation explicitly deferred.",
+      "input_sha256": "f211b2a25fb7a684ce598d1c92be8e9b55647864fc11581f85517409e6f8dcd7",
+      "approval": "User on 2026-12-16 explicitly requested creation of v4 after the B20 section-impact discussion. The confirmation selected v4_outputs=html-and-documents (no new draw.io/PNG), audit_context=persist-legal-basis and agreement_options=hallmarking-only, plus approved-diagram-deferred for v3. The approved scope resolves B20: employee fee selection in the existing cost-edit dialog before release; EMKG four AK6.8 rubrics, GWG BANK_TRADE_FEES only, AGREEMENT HALLMARKING only. Update D6/D8 and only #3A/#3C/#3D/#4B/#5A/#9A with dependent OpenAPI/configuration/business text; preserve all unaffected v3 markup. Sources include cached current revision 141 and inherited linked evidence with explicit partial/deferred limitations. No diagram generation, application implementation, publication, registry change or personal-skill deployment.",
+      "status": "Approved",
+      "snapshot_sha256": "b8d55b30c8e5b13baef198c995dcbf6f7ba65e4ebc568396222047fe2058544c",
+      "output_approval": {
+        "note": "User 2026-12-16 explicitly requested these current-v4 output corrections: mirror the previously agreed #3A/#9A deletion of legacy-AUDIT reconciliation wording in changed-sections.md and documentation-updates.md, and remove the entire Open technical architecture points, Resolved business clarification and documentation, and Acceptance-criteria mapping sections from the HTML and mirrors. The user confirmed no existing AUDIT invoices. Whole-file verification permits only those two bullet replacements and the requested detail-section deletions; all other HTML bytes, four macros, review markers, approved inputs/decisions and previous versions remain unchanged. All 11 mirrored HTML blocks, documentation updates, preservation records, scoped whitespace checks, HTML validation and 74 tests pass. Re-approve the same v4 under the existing explicit diagram deferral; no new version, draw.io, PNG, application change, publication, commit or personal deployment.",
+        "recorded_at": "2026-12-16T16:01:45+01:00",
+        "input_sha256": "f211b2a25fb7a684ce598d1c92be8e9b55647864fc11581f85517409e6f8dcd7",
+        "html_sha256": "f9d3c956af4cfc8100da6b86c2cc2be4eda8c7b4bf71f305b4eed53145bd8509",
+        "diagram_deferred": true,
+        "diagram_source": {
+          "path": "v3/DFEA-4916-architecture.drawio",
+          "sha256": "e9892940bbc6bb475670da998fd3e3abdd545bcdf40cb463c1e074fe37d50a96",
+          "status": "retained; diagram and preview validation deferred"
+        }
+      },
+      "corrections": [
+        {
+          "started_at": "2026-12-16T15:57:36+01:00",
+          "authorization": "User 2026-12-16 explicitly requests correction of the current v4 outputs: mirror the previously shown #3A/#9A removals of legacy-AUDIT reconciliation wording in changed-sections.md and v4/documentation-updates.md, and remove the entire Open technical architecture points, Resolved business clarification and documentation, and Acceptance-criteria mapping sections from the architecture HTML and mirrored blocks. User confirmed there will be no existing AUDIT invoices. Preserve all other HTML, normal release validation, APPLICATION compatibility, approved assessment/sources/decisions, previous versions, and all diagrams/PNG. This is a same-v4 output-only correction, not a new numbered version; retain the explicit Approved-with-diagram-deferred status after validation.",
+          "previous_snapshot_sha256": "c56d27269e3e8db2222765857539191b5d818725112aaef644397b1b5cb99759",
+          "previous_status": "Approved",
+          "status": "Approved",
+          "completed_at": "2026-12-16T16:01:45+01:00",
+          "snapshot_sha256": "b8d55b30c8e5b13baef198c995dcbf6f7ba65e4ebc568396222047fe2058544c"
+        }
+      ]
     }
   ],
-  "review_seed_sha256": "30d737fc6dafc4f69d5f7691a29496b8148816c0cb45d1a74a9ef715c03573cf"
+  "review_seed_sha256": "eef98ca83b4a58a292eec826e9f2eb17f0ded201a788c8bacea5c0af0f2b7047"
 }

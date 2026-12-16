@@ -1,0 +1,12 @@
+{
+  "note": "User 2026-12-16 explicitly requested these current-v4 output corrections: mirror the previously agreed #3A/#9A deletion of legacy-AUDIT reconciliation wording in changed-sections.md and documentation-updates.md, and remove the entire Open technical architecture points, Resolved business clarification and documentation, and Acceptance-criteria mapping sections from the HTML and mirrors. The user confirmed no existing AUDIT invoices. Whole-file verification permits only those two bullet replacements and the requested detail-section deletions; all other HTML bytes, four macros, review markers, approved inputs/decisions and previous versions remain unchanged. All 11 mirrored HTML blocks, documentation updates, preservation records, scoped whitespace checks, HTML validation and 74 tests pass. Re-approve the same v4 under the existing explicit diagram deferral; no new version, draw.io, PNG, application change, publication, commit or personal deployment.",
+  "recorded_at": "2026-12-16T16:01:45+01:00",
+  "input_sha256": "f211b2a25fb7a684ce598d1c92be8e9b55647864fc11581f85517409e6f8dcd7",
+  "html_sha256": "f9d3c956af4cfc8100da6b86c2cc2be4eda8c7b4bf71f305b4eed53145bd8509",
+  "diagram_deferred": true,
+  "diagram_source": {
+    "path": "v3/DFEA-4916-architecture.drawio",
+    "sha256": "e9892940bbc6bb475670da998fd3e3abdd545bcdf40cb463c1e074fe37d50a96",
+    "status": "retained; diagram and preview validation deferred"
+  }
+}

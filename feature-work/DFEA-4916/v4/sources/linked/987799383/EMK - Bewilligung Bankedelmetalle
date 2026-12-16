@@ -1,0 +1,98 @@
+<mxfile host="confluence.bit.admin.ch" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0" version="29.2.6">
+  <diagram id="wDwGchvOtC1JDg1YzaO7" name="Seite-1">
+    <mxGraphModel dx="1604" dy="749" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="oCkWco_tie6vy-_TAcMM-1" parent="1" style="swimlane;html=1;startSize=50;fontStyle=1;collapsible=0;horizontal=0;swimlaneLine=1;swimlaneFillColor=#ffffff;strokeWidth=2;whiteSpace=wrap;fontSize=17;" value="Rechnung Registrierung" vertex="1">
+          <mxGeometry height="260" width="980" x="-50" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-2" edge="1" parent="oCkWco_tie6vy-_TAcMM-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="139.75" as="sourcePoint" />
+            <mxPoint x="730" y="140.25" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-3" connectable="0" parent="oCkWco_tie6vy-_TAcMM-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontStyle=1;fontSize=14;" value="Customer payment arrives" vertex="1">
+          <mxGeometry relative="1" x="0.224" y="1" as="geometry">
+            <mxPoint x="-19" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-4" parent="oCkWco_tie6vy-_TAcMM-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=15;" value="Open" vertex="1">
+          <mxGeometry height="80" width="120" x="380" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-5" parent="oCkWco_tie6vy-_TAcMM-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=15;" value="Paid" vertex="1">
+          <mxGeometry height="80" width="120" x="730" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-15" parent="oCkWco_tie6vy-_TAcMM-1" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;" value="N/A" vertex="1">
+          <mxGeometry height="80" width="120" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-23" edge="1" parent="oCkWco_tie6vy-_TAcMM-1" source="oCkWco_tie6vy-_TAcMM-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="oCkWco_tie6vy-_TAcMM-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="140" />
+            </Array>
+            <mxPoint x="380" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-24" connectable="0" parent="oCkWco_tie6vy-_TAcMM-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontStyle=1;fontSize=14;" value="Initiale&amp;nbsp;&lt;div&gt;Registrierung&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.8474" y="1" as="geometry">
+            <mxPoint x="56" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-6" parent="1" style="swimlane;html=1;startSize=50;fontStyle=1;collapsible=0;horizontal=0;swimlaneLine=1;swimlaneFillColor=#ffffff;strokeWidth=2;whiteSpace=wrap;fontSize=17;" value="Bewilligung Bankedelmetalle" vertex="1">
+          <mxGeometry height="260" width="980" x="-50" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-13" parent="oCkWco_tie6vy-_TAcMM-6" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=15;" value="Aktiv" vertex="1">
+          <mxGeometry height="80" width="120" x="380" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-16" edge="1" parent="1" source="oCkWco_tie6vy-_TAcMM-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="oCkWco_tie6vy-_TAcMM-13">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-17" connectable="0" parent="oCkWco_tie6vy-_TAcMM-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontStyle=1;fontSize=14;" value="Gebühr für Registrierung bezahlt" vertex="1">
+          <mxGeometry relative="1" x="0.8731" y="-3" as="geometry">
+            <mxPoint x="126" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-29" parent="1" style="swimlane;html=1;startSize=50;fontStyle=1;collapsible=0;horizontal=0;swimlaneLine=1;swimlaneFillColor=#ffffff;strokeWidth=2;whiteSpace=wrap;fontSize=17;" value="Grundabgaben" vertex="1">
+          <mxGeometry height="260" width="980" x="-50" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-30" edge="1" parent="oCkWco_tie6vy-_TAcMM-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="139.75" as="sourcePoint" />
+            <mxPoint x="740" y="140.25" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-31" connectable="0" parent="oCkWco_tie6vy-_TAcMM-30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontStyle=1;fontSize=14;" value="Customer payment arrives" vertex="1">
+          <mxGeometry relative="1" x="0.224" y="1" as="geometry">
+            <mxPoint x="-19" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-32" parent="oCkWco_tie6vy-_TAcMM-29" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=15;" value="Open" vertex="1">
+          <mxGeometry height="80" width="120" x="390" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-33" parent="oCkWco_tie6vy-_TAcMM-29" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=15;" value="Paid" vertex="1">
+          <mxGeometry height="80" width="120" x="740" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-34" edge="1" parent="oCkWco_tie6vy-_TAcMM-29" source="oCkWco_tie6vy-_TAcMM-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;" target="oCkWco_tie6vy-_TAcMM-32">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="80" />
+              <mxPoint x="330" y="80" />
+              <mxPoint x="330" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oCkWco_tie6vy-_TAcMM-35" connectable="0" parent="oCkWco_tie6vy-_TAcMM-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rounded=0;strokeColor=default;fontFamily=Helvetica;fontSize=14;fontColor=default;labelBackgroundColor=default;fontStyle=1" value="jährlich" vertex="1">
+          <mxGeometry relative="1" x="-0.1879" y="7" as="geometry">
+            <mxPoint x="26" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
