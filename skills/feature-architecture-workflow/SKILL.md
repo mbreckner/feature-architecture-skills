@@ -49,6 +49,8 @@ python3 <helper> ready DFEA-4758 --renderer '<actual local renderer>' \
 python3 <helper> review DFEA-4758
 python3 <helper> correct DFEA-4758 --note '<explicit request to correct the current version in place>'
 python3 <helper> reading-view DFEA-4758  # optional, legacy features only
+python3 <helper> approve-version DFEA-4758 --defer-diagram --diagram-from v1 \
+  --note '<explicit approval of the architecture with diagram validation deferred>'
 ```
 
 `approve` records a human decision; it does **not** obtain approval. Never call
@@ -58,6 +60,16 @@ it because a recommendation seems sensible or the user merely says "continue".
 `compare` / `sync-changes` apply only to new-format features. Legacy resumes keep
 their manual `changes.md` and original validation/history procedure; an optional
 `reading-view` export does not alter it.
+
+`approve-version` is an explicit exception for human-approved architecture
+whose diagram validation the user has deferred. It validates the HTML,
+completed change/documentation records and approved-input fingerprints, then
+records **Approved (diagram deferred)**, not Ready or published. It never
+generates, copies or modifies draw.io/PNG artifacts. `--diagram-from vN` records
+the retained source and its hash without claiming it matches the description.
+This must not be used to finish an in-place Ready correction or bypass a
+changed-input approval gate. Approved snapshots are immutable, and `review`
+can start the next version from them without calling them Superseded Draft.
 
 Use `create-feature-architecture` for evidence and change analysis,
 `dazit-feature-architecture-html` for the HTML and
@@ -277,6 +289,12 @@ Use **DFEA-4758's description style**, as captured in the HTML skill's
 case, endpoint or integration with concrete scope and linked documentation.
 Not a Java implementation walkthrough and not vague "adapt service" wording.
 Its open points and feature scope are not requirements for this feature.
+
+Link each changed use-case name in the relevant change bullet to its specific
+Confluence use-case/flow page so developers can open the affected diagram
+directly. A generic parent link in the section header alone is insufficient.
+Use supplied diagram anchors when available, never invented URLs; preserve
+unrelated unchanged sections.
 For an existing FA, this style applies only to new or necessarily changed
 parts; preserve all unaffected sections as specified above.
 

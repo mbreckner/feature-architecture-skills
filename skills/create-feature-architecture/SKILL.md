@@ -80,6 +80,11 @@ Prepare the content consumed by `dazit-feature-architecture-html` and
 - Link the affected domain-model and use-case pages directly in those sections.
   State which fields, config rows, input tables, diagram nodes, guards or
   transitions need manual documentation updates.
+- Link the actual use-case name in its change bullet to the specific
+  Confluence use-case/flow page, allowing developers to open the affected
+  diagram directly. A generic use-case parent link in the header alone does
+  not suffice. Reuse supplied links/anchors without inventing URLs; do not
+  retrofit otherwise unchanged sections.
 - Put those page/section changes in `documentation-updates.md`. For states,
   include from/to, actor, guard and affected flow; for the domain model, include
   agreed fields/types, enum values, relationships and migration implications.

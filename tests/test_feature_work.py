@@ -227,6 +227,145 @@ class FeatureWorkflowTest(WorkflowFixture, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Required version artifact"):
             WORK.mark_ready(self.repo, self.feature, self.state(), "fixture", "Gate test")
 
+    def test_explicit_diagram_deferral_approves_html_without_generating_a_preview(self):
+        version = self.draft()
+        self.artifacts(version)
+        drawio = version / f"{KEY}-architecture.drawio"
+        original = drawio.read_bytes()
+        (version / f"{KEY}-architecture.png").unlink()
+        state = self.state()
+        approved_input = state["approval"]["input_sha256"]
+
+        WORK.approve_version(
+            self.repo, self.feature, state,
+            "User approved the architecture and explicitly deferred diagram validation.",
+            defer_diagram=True, diagram_from="v1",
+        )
+
+        self.assertEqual(self.state()["versions"][0]["status"], "Approved")
+        self.assertEqual(self.state()["versions"][0]["input_sha256"], approved_input)
+        self.assertEqual(drawio.read_bytes(), original)
+        self.assertFalse((version / f"{KEY}-architecture.png").exists())
+        self.assertIn("Approved (diagram deferred)", (self.feature / "versions.md").read_text())
+        report = (self.records(version) / "validation.md").read_text()
+        self.assertIn("not a fully validated Ready", report)
+        snapshot = WORK.digest_files(WORK.directory_files(version))
+        WORK.start_review(self.feature, self.state())
+        self.assess()
+        WORK.approve(self.feature, self.state(), "User approved the next review.")
+        second = WORK.new_version(self.feature, self.state(), "Changed scope")
+        self.assertEqual(WORK.digest_files(WORK.directory_files(version)), snapshot)
+        self.artifacts(second)
+        for extension in ("drawio", "png"):
+            (second / f"{KEY}-architecture.{extension}").unlink()
+        WORK.approve_version(
+            self.repo, self.feature, self.state(), "User approved HTML only.",
+            defer_diagram=True, diagram_from="v1",
+        )
+        self.assertFalse((second / f"{KEY}-architecture.drawio").exists())
+        self.assertFalse((second / f"{KEY}-architecture.png").exists())
+        (version / "changes.md").write_text("Manual edit", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Approved v1 has changed"):
+            WORK.start_review(self.feature, self.state())
+        self.assertEqual((version / "changes.md").read_text(), "Manual edit")
+        self.assertFalse((self.feature / "reviews/v3").exists())
+
+    def test_diagram_deferral_cannot_bypass_approval_inputs_or_html_validation(self):
+        version = self.draft()
+        self.artifacts(version)
+        for note, deferred in (("User approved.", False), (" ", True)):
+            with self.subTest(note=note, deferred=deferred), self.assertRaisesRegex(ValueError, "explicit user"):
+                WORK.approve_version(self.repo, self.feature, self.state(), note, deferred)
+        for relative in (("ai/analysis.md",) if self.schema_version == 2 else ("assessment.md",)):
+            path = version / relative
+            original = path.read_bytes()
+            path.write_text("Unapproved input", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Approved inputs changed"):
+                WORK.approve_version(self.repo, self.feature, self.state(), "User approved.", True)
+            path.write_bytes(original)
+        self.artifacts(version, flag="Nein")
+        with self.assertRaisesRegex(ValueError, "FF\\? must be Yes, No or TBD"):
+            WORK.approve_version(self.repo, self.feature, self.state(), "User approved.", True)
+        self.assertEqual(self.state()["phase"], "draft")
+        self.assertFalse((self.records(version) / "output-approval.json").exists())
+        self.artifacts(version)
+        if self.schema_version == 2:
+            path = version / "ai/changes.json"
+            record = WORK.read_json(path)
+            record["status"] = "pending"
+            path.write_text(WORK.json_text(record), encoding="utf-8")
+        else:
+            (version / "changes.md").write_text("<!-- changes-pending -->", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            WORK.approve_version(self.repo, self.feature, self.state(), "User approved.", True)
+        self.assertEqual(self.state()["phase"], "draft")
+
+    def test_diagram_deferral_cannot_finish_an_in_place_ready_correction(self):
+        self.ready()
+        WORK.correct_version(self.feature, self.state(), "User requested an output-only correction.")
+        with self.assertRaisesRegex(ValueError, "normal Ready validation"):
+            WORK.approve_version(self.repo, self.feature, self.state(), "User approved.", True)
+
+    def test_explicit_approved_output_correction_retains_diagram_deferral_and_version(self):
+        version = self.draft()
+        self.artifacts(version)
+        drawio = version / f"{KEY}-architecture.drawio"
+        source = drawio.read_bytes()
+        (version / f"{KEY}-architecture.png").unlink()
+        WORK.approve_version(
+            self.repo, self.feature, self.state(), "User approved with diagrams deferred.",
+            defer_diagram=True, diagram_from="v1",
+        )
+        original = self.state()["versions"][0]
+        self.assertEqual(
+            WORK.correct_version(self.feature, self.state(), "User: correct v1 HTML in place."),
+            version,
+        )
+        html = version / f"{KEY}-architecture.html"
+        html.write_text(
+            html.read_text().replace("Modify application capability", "Clarify application capability"),
+            encoding="utf-8",
+        )
+        if self.schema_version == 2:
+            self.complete_changes(version, correction_summary="Correct the requested HTML wording.")
+        WORK.approve_version(
+            self.repo, self.feature, self.state(), "User approved the exact output-only correction.",
+            defer_diagram=True, diagram_from="v1",
+        )
+        state = self.state()
+        current = state["versions"][0]
+        correction = current["corrections"][-1]
+        self.assertEqual(state["phase"], "version-approved")
+        self.assertEqual(state["latest_version"], 1)
+        self.assertEqual(current["status"], "Approved")
+        self.assertEqual(current["input_sha256"], original["input_sha256"])
+        self.assertEqual(correction["previous_status"], "Approved")
+        self.assertEqual(correction["previous_snapshot_sha256"], original["snapshot_sha256"])
+        self.assertEqual(correction["status"], "Approved")
+        self.assertEqual(correction["snapshot_sha256"], current["snapshot_sha256"])
+        self.assertNotEqual(current["snapshot_sha256"], original["snapshot_sha256"])
+        self.assertEqual(drawio.read_bytes(), source)
+        self.assertFalse((version / f"{KEY}-architecture.png").exists())
+        self.assertFalse((self.feature / "v2").exists())
+        WORK.verify_ready_versions(self.feature, state)
+
+    def test_approved_output_correction_cannot_change_inputs_or_decisions(self):
+        version = self.draft()
+        self.artifacts(version)
+        WORK.approve_version(self.repo, self.feature, self.state(), "User approved.", True)
+        with self.assertRaisesRegex(ValueError, "preserve approved inputs and decisions"):
+            WORK.correct_version(
+                self.feature, self.state(), "User requested a correction.", update_decisions=True,
+            )
+        WORK.correct_version(self.feature, self.state(), "User: correct only the current output.")
+        for path in (version / "assessment.md", self.feature / "decisions.md"):
+            original = path.read_bytes()
+            path.write_text("Unapproved input change", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Approved inputs changed"):
+                WORK.approve_version(self.repo, self.feature, self.state(), "User approved.", True)
+            path.write_bytes(original)
+        self.assertEqual(self.state()["phase"], "draft")
+
     def test_ready_version_and_new_iteration_preserve_snapshots_and_manual_notes(self):
         history = self.feature / "versions.md"
         history.write_text(history.read_text(encoding="utf-8") + "\nManual publication note.\n", encoding="utf-8")

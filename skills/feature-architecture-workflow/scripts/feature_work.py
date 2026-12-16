@@ -609,7 +609,7 @@ def fa_lists(record):
 def history_entry(version, state, record, prefix=""):
     number = version["number"]
     lines = [
-        f"## [v{number}]({prefix}v{number}/) - {version['status']}",
+        f"## [v{number}]({prefix}v{number}/) - {version_status(version)}",
         "", f"Compared with {baseline_label(record, state)}.", "", record["summary"], "",
     ]
     if record["status"] != "complete":
@@ -618,10 +618,12 @@ def history_entry(version, state, record, prefix=""):
     lines.extend(fa_lists(record))
     for index, correction in enumerate(record["corrections"], 1):
         lines.append(f"- **Correction {index}:** {correction['summary'] or 'Pending detail.'}")
-    lines += [
-        "", f"[Detailed changes]({prefix}v{number}/changes.md) | "
-        f"[Architecture preview]({prefix}v{number}/{state['feature_key']}-architecture.png)", "",
-    ]
+    artifact = (
+        f"[Architecture HTML]({prefix}v{number}/{state['feature_key']}-architecture.html)"
+        if version["status"] == "Approved"
+        else f"[Architecture preview]({prefix}v{number}/{state['feature_key']}-architecture.png)"
+    )
+    lines += ["", f"[Detailed changes]({prefix}v{number}/changes.md) | {artifact}", ""]
     return "\n".join(lines)
 
 
@@ -683,6 +685,10 @@ def sync_changes(feature, state, complete=False):
     save_state(feature, state)
 
 
+def version_status(version):
+    return "Approved (diagram deferred)" if version["status"] == "Approved" else version["status"]
+
+
 def history_text(feature, state):
     path = feature / "versions.md"
     text = path.read_text(encoding="utf-8")
@@ -707,7 +713,7 @@ def history_text(feature, state):
             f"[{version['input_sha256'][:12]}](v{number}/sources/manifest.json)",
             changes,
             version["approval"],
-            version["status"],
+            version_status(version),
         )
         rows.append("| " + " | ".join(markdown(value) for value in values) + " |")
     return replace_marked(text, START, END, "\n".join(rows), "versions.md history")
@@ -724,7 +730,7 @@ def save_state(feature, state):
         )
         if state["versions"]:
             latest = state["versions"][-1]
-            status += f"\n\nLatest: [v{latest['number']}](v{latest['number']}/) - {latest['status']}."
+            status += f"\n\nLatest: [v{latest['number']}](v{latest['number']}/) - {version_status(latest)}."
         readme = replace_marked(
             (feature / "README.md").read_text(encoding="utf-8"),
             STATUS_START, STATUS_END, status, "README.md status",
@@ -818,18 +824,18 @@ def init_feature(repo, key, url):
 
 def verify_ready_versions(feature, state):
     for version in state["versions"]:
-        if version["status"] == "Ready":
+        if version["status"] in {"Ready", "Approved"}:
             snapshot = inside(feature, f"v{version['number']}")
             actual = digest_files(directory_files(snapshot))
             if actual != version["snapshot_sha256"]:
                 raise ValueError(
-                    f"Ready v{version['number']} has changed; inspect its Git diff "
+                    f"{version['status']} v{version['number']} has changed; inspect its Git diff "
                     "and establish the intended baseline without automatic restoration"
                 )
 
 
 def start_review(feature, state, supersede_draft=False):
-    require_phase(state, "ready", "draft")
+    require_phase(state, "ready", "version-approved", "draft")
     if state["phase"] == "draft" and not supersede_draft:
         raise ValueError("Finish the draft or explicitly use review --supersede-draft after user agreement")
     verify_ready_versions(feature, state)
@@ -998,6 +1004,87 @@ def new_version(feature, state, changes):
     state.update(phase="draft", latest_version=number)
     save_state(feature, state)
     return destination
+
+
+def approve_version(repo, feature, state, note, defer_diagram=False, diagram_from=None):
+    require_phase(state, "draft")
+    if not defer_diagram or not note.strip():
+        raise ValueError("Record explicit user approval and --defer-diagram; this is not Ready validation")
+    verify_ready_versions(feature, state)
+    version = inside(feature, f"v{state['latest_version']}")
+    current = state["versions"][-1]
+    if any(correction["status"] == "Draft" for correction in current.get("corrections", [])):
+        raise ValueError("In-place corrections must complete normal Ready validation")
+    expected = state["approval"]["input_sha256"]
+    if (
+        input_digest(version, version / "decisions.md", state) != expected
+        or input_digest(captured_review(feature, state), feature / "decisions.md", state) != expected
+    ):
+        raise ValueError("Approved inputs changed during drafting; stop and resolve the review baseline")
+    key = state["feature_key"]
+    html = version / f"{key}-architecture.html"
+    for path in (html, version / "documentation-updates.md", version / "changes.md"):
+        if path.is_symlink() or not path.is_file() or path.stat().st_size == 0:
+            raise ValueError(f"Required version artifact is missing, empty or a symlink: {path.name}")
+    pending_markers = [("documentation-updates.md", "<!-- documentation-pending -->")]
+    if state["schema_version"] == 1:
+        pending_markers.append(("changes.md", "<!-- changes-pending -->"))
+    for name, marker in pending_markers:
+        if marker in (version / name).read_text(encoding="utf-8"):
+            raise ValueError(f"Complete {name} before approving the version")
+    if state["schema_version"] == 2:
+        record = read_changes(change_path(feature, state["latest_version"]))
+        validate_changes(feature, state, state["latest_version"], record, complete=True)
+
+    source = None
+    if diagram_from is not None:
+        if not re.fullmatch(r"v[1-9][0-9]*", diagram_from) or int(diagram_from[1:]) > state["latest_version"]:
+            raise ValueError("Diagram source must name an existing current or earlier version")
+        drawio = inside(feature, f"{diagram_from}/{key}-architecture.drawio")
+        if drawio.is_symlink() or not drawio.is_file() or drawio.stat().st_size == 0:
+            raise ValueError("Referenced diagram source is missing, empty or a symlink")
+        source = {
+            "path": drawio.relative_to(feature).as_posix(),
+            "sha256": hashlib.sha256(drawio.read_bytes()).hexdigest(),
+            "status": "retained; diagram and preview validation deferred",
+        }
+    validator = repo / "skills/dazit-feature-architecture-html/scripts/validate_confluence_html.py"
+    result = subprocess.run(
+        [sys.executable, str(validator), str(html)], capture_output=True, text=True, check=False,
+    )
+    output = result.stdout + result.stderr
+    if result.returncode or "WARNING" in output:
+        raise ValueError(f"HTML validation failed; keep the version Draft:\n{output}")
+    approval = {
+        "note": note, "recorded_at": timestamp(), "input_sha256": expected,
+        "html_sha256": hashlib.sha256(html.read_bytes()).hexdigest(),
+        "diagram_deferred": True, "diagram_source": source,
+    }
+    records = technical(version, state)
+    validation_path = records / "validation.md"
+    previous = validation_path.read_text(encoding="utf-8") if validation_path.exists() else ""
+    validation = (
+        f"# {key} - Architecture approval of v{state['latest_version']}\n\n"
+        "**Approved (diagram deferred)**, not a fully validated Ready bundle or Confluence publication.\n\n"
+        f"Recorded: {approval['recorded_at']}\n\n"
+        f"Approval: {note}\n\n## HTML validation\n\n```text\n{output.rstrip()}\n```\n\n"
+        "Diagram, marker synchronization and preview validation remain explicitly deferred. "
+        "No draw.io source or PNG is generated, copied or changed by this operation.\n"
+    )
+    if source:
+        validation += f"\nRetained source: `{source['path']}` (SHA-256 `{source['sha256']}`).\n"
+    if previous:
+        validation += "\n## Earlier validation records\n\n" + previous
+    if state["schema_version"] == 2:
+        write_atomic(version / "changes.md", detail_text(state, state["latest_version"], record))
+    write_atomic(records / "output-approval.json", json_text(approval))
+    write_atomic(validation_path, validation)
+    current.update(
+        status="Approved", snapshot_sha256=digest_files(directory_files(version)),
+        output_approval=approval,
+    )
+    state["phase"] = "version-approved"
+    save_state(feature, state)
 
 
 def mark_ready(repo, feature, state, renderer, visual_review):
@@ -1202,7 +1289,7 @@ def main():
     parser.add_argument("--repo", help="Source workspace; installed skills use workspace-root")
     commands = parser.add_subparsers(dest="command", required=True)
     for name in (
-        "init", "review", "approve", "correct", "new-version", "compare",
+        "init", "review", "approve", "approve-version", "correct", "new-version", "compare",
         "sync-changes", "ready", "reading-view",
     ):
         command = commands.add_parser(name)
@@ -1219,6 +1306,10 @@ def main():
                     "--adopt-current-snapshot", metavar="SHA256",
                     help="Explicitly authorized adoption of edited outputs with this exact snapshot hash",
                 )
+        elif name == "approve-version":
+            command.add_argument("--note", required=True)
+            command.add_argument("--defer-diagram", action="store_true", required=True)
+            command.add_argument("--diagram-from", help="Retained source version, e.g. v3; no artifacts are copied")
         elif name == "new-version":
             command.add_argument("--changes", required=True)
         elif name == "compare":
@@ -1239,6 +1330,9 @@ def main():
         elif args.command == "approve":
             approve(feature, state, args.note)
             print(f"{args.feature}: approval recorded")
+        elif args.command == "approve-version":
+            approve_version(repo, feature, state, args.note, args.defer_diagram, args.diagram_from)
+            print(f"{args.feature}: v{state['latest_version']} Approved (diagram deferred; not Ready or published)")
         elif args.command == "correct":
             print(correct_version(
                 feature, state, args.note, args.update_decisions, args.adopt_current_snapshot,

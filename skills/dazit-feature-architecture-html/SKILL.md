@@ -159,6 +159,12 @@ feature-page fragment in place of that feature's own diagram.
   config, trigger or guard; group cases sharing a policy or lifecycle change.
   Mention agreed endpoint request/response changes under their own section
   where useful, without duplicating the complete OpenAPI specification.
+- **Link at the actual change.** Link each changed use-case name in the bullet
+  describing its change to the specific Confluence use-case/flow page, so
+  developers can open the affected diagram directly. A generic parent link
+  such as "Application use cases" in the section header is not sufficient.
+  Use a supplied diagram anchor when available; never invent one. Preserve
+  existing headers and do not retrofit links in unrelated unchanged sections.
 - **First bullet = concrete reference.** Start each lettered section with
   its most specific reference as the first bullet. Use the specific detail
   page ("See <a>use case documentation here</a>", "see <a>status transition
