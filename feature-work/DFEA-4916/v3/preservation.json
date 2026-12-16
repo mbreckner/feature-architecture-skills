@@ -2,8 +2,15 @@
   "baseline": "/home/markusbreckner/development/projects/others/prezius-feature-work-mb/feature-work/DFEA-4916/v2/DFEA-4916-architecture.html",
   "baseline_sha256": "5504c30f65a589c9a62e599b17083b563ddca7040502652850977688991bb456",
   "current": "DFEA-4916-architecture.html",
-  "current_sha256": "36eaec01d59490c8934de07007dc0f88143f9932bb639ba1e28b39b3239bf3fd",
+  "current_sha256": "51cc65e081034662c9cebfda6c98b7b1536d6fd333ed3595dcc093454c0063de",
   "latest_correction": {
+    "previous_html_sha256": "36eaec01d59490c8934de07007dc0f88143f9932bb639ba1e28b39b3239bf3fd",
+    "sections": ["#1C"],
+    "classification": "architect-provided link-only correction",
+    "link": "https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422844/Cancel+application",
+    "all_other_html_bytes_preserved": true
+  },
+  "previous_timestamp_correction": {
     "previous_html_sha256": "8fec53d34f097bd5e9d643ccac65bac3e4486c52e95729779e04633729295601",
     "sections": ["#5F", "#8C"],
     "classification": "user-requested event timestamp mapping",
@@ -134,6 +141,10 @@
     {
       "section": "#5F/#8C",
       "note": "User requested timestamp mapping in the relevant sections. Reuse identity.created for release/direct-REQUESTED time and payload.paidAt for payment; preserve business time on retry/replay. Remove the resolved timestamp point and the contract/rollout point previously confirmed as validated."
+    },
+    {
+      "section": "#1C",
+      "note": "Mirror the architect's Confluence edit: wrap CancelApplicationUseCase in its second bullet with the exact supplied use-case link; preserve all other HTML bytes."
     }
   ],
   "post_draft_removals": [

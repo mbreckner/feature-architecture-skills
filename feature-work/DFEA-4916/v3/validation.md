@@ -70,13 +70,16 @@ normalized text, were compared.
 - The previous correction adds the expected-audit-missing exception/retry bullet
   to #5F and removes its resolved early-event open point. All other HTML,
   including the pending EMKG/GWG business question, remains byte-identical.
-- The latest correction updates only #5F's timestamp rule, adds #8C's
+- The previous correction updates only #5F's timestamp rule, adds #8C's
   identity.created release-time semantics, and closes the resolved timestamp
   and previously user-validated contract/rollout points. Every other HTML byte,
   including #1A and the business question, is unchanged.
+- The latest architect-provided correction adds only the CancelApplicationUseCase
+  link to #1C's second bullet. Its wording and header stay unchanged, as does
+  every other HTML byte. The full copy-ready block matches the current HTML.
 
 Current HTML SHA-256:
-`36eaec01d59490c8934de07007dc0f88143f9932bb639ba1e28b39b3239bf3fd`.
+`51cc65e081034662c9cebfda6c98b7b1536d6fd333ed3595dcc093454c0063de`.
 Registered edited-v2 HTML SHA-256:
 `5504c30f65a589c9a62e599b17083b563ddca7040502652850977688991bb456`.
 
@@ -174,7 +177,7 @@ HTML. The validator reports 11 numbered rows, four macros and no findings;
 scoped whitespace checks pass. Diagram hashes and row IDs are unchanged,
 so the already recorded deferred marker #10 finding is unaffected.
 
-The latest whole-file comparison allows only #5F's exact timestamp-bullet
+The previous whole-file comparison allows only #5F's exact timestamp-bullet
 replacement, #8C's added release-time bullet and the replacement of the resolved
 technical points by "No open technical architecture points." Every other HTML
 byte matches the preceding v3 (SHA-256
@@ -183,6 +186,17 @@ All 16 full copy-ready subsections and the technical-points block match the
 current HTML. Validation reports 11 numbered rows, four macros and no findings;
 scoped whitespace checks pass. The unchanged diagram hashes and row IDs leave
 the recorded deferred marker #10 finding unaffected.
+
+The latest whole-file comparison verifies exactly one link wrapper added in
+#1C's second bullet; all other bytes match the preceding v3 HTML (SHA-256
+`36eaec01d59490c8934de07007dc0f88143f9932bb639ba1e28b39b3239bf3fd`).
+The user supplied the specific page URL after editing Confluence; this is not
+a claim of a full-page synchronization or a new Confluence revision capture.
+All 16 full copy-ready subsections match. The HTML validator reports 11
+numbered rows, four macros and no findings. Scoped whitespace checks cover the
+feature artifacts and three edited skill sources and pass. Source skill diffs
+were reviewed: they add only the direct-use-case-link convention, without
+retroactive changes to unrelated FA sections. Personal skills were not deployed.
 
 ## Local evidence for timestamp mapping
 

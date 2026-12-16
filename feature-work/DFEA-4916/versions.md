@@ -38,10 +38,14 @@ changing its scope or heading.
 The previous correction adds #5F's existing error-handling-service retry rule for
 an expected audit that does not yet exist and removes the resolved early-event
 open point. The pending EMKG/GWG invoicing question is unchanged.
-The latest correction specifies the business-time mapping in #5F/#8C:
+The previous correction specifies the business-time mapping in #5F/#8C:
 identity.created for release/direct-REQUESTED creation, payload.paidAt for
 payment. The timestamp question and already-validated contract/rollout
 question are removed; the business question stays untouched.
+The latest correction mirrors the architect's specific CancelApplicationUseCase
+link in #1C's second bullet only. Repository skill sources now require direct
+use-case/diagram links in the affected bullets rather than generic header
+links alone. Other FA content and diagram artifacts stay unchanged.
 
 Diagram regeneration is explicitly deferred. V3 provides the current HTML
 and copy-ready delta, with a visible retained-diagram notice; it is not marked

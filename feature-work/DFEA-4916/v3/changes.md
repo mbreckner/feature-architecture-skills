@@ -15,7 +15,7 @@ complete #10 row; keep the remaining identifiers stable.
 | FA point | Status | Before -> after |
 |---|---|---|
 | #1A | Authorized wording clarification | State the concrete work: find each referenced application by billableId and store invoiceReleasedAt from the event. This records release; it does not create or request an invoice. |
-| #1C | Changed | Expiry suppresses application-canceled publication -> publish the real cancellation and retain terminal guards. |
+| #1C | Changed | Expiry suppresses application-canceled publication -> publish the real cancellation and retain terminal guards. Mirror the architect's direct CancelApplicationUseCase page link in its changed bullet. |
 | #3C | Authorized correction | Replace billing/read by billing/update in the two mutation authorization bullets only; all other wording and markup stay exact. |
 | #3E | Changed | If an automatic or UI/invoice-ID cancellation request finds the invoice already CANCELED, finish successfully without changing it or issuing another correction; genuine errors remain errors. |
 | #3H | Removed | Withdraw the new audit source-reference public billing lookup. |
@@ -62,11 +62,17 @@ The previous correction adds the agreed retry bullet to #5F and removes only
 the resolved early-event delivery question from the open technical points.
 No sequential inbox or change to the pending EMKG/GWG billing scope is added.
 
-The latest correction maps release to identity.created and payment to
+The previous correction maps release to identity.created and payment to
 payload.paidAt in #5F, and specifies the release-time semantics in #8C.
 Remove the resolved timestamp question and the contract/rollout question
 already confirmed as validated by the user. No technical architecture question
 remains; the pending business question is untouched.
+
+The latest correction mirrors the architect's Confluence edit: add only the
+specific CancelApplicationUseCase link in #1C's second bullet. Its wording,
+header and all other HTML stay verbatim. The repository skill sources now
+require direct use-case/diagram references in changed bullets, not merely
+generic parent links in headers; no personal-skill deployment was performed.
 
 ## Verbatim-preserved sections
 

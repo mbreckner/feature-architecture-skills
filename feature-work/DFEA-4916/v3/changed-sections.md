@@ -32,7 +32,7 @@ verbatim.
 ```html
 <p><strong>C) Cancellation: publish on invoice expiry</strong> (AK6.1, AK6.4, AK6.7) - <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1107593812" rel="nofollow">Application use cases</a></p>
           <ul><li><code>PreziusApplicationAcceptedEvent</code> and <code>PreziusApplicationCanceledEvent</code> are already published; billing creates the draft or deletes/cancels the invoice (#3B, #3E)</li>
-            <li>In <code>CancelApplicationUseCase</code>, publish the existing <code>PreziusApplicationCanceledEvent</code> also after invoice expiry causes the transition to CANCELLED; remove the expiry-specific publication suppression.</li>
+            <li>In <a href="https://confluence.bit.admin.ch/spaces/VSESYS1/pages/1069422844/Cancel+application" rel="nofollow"><code>CancelApplicationUseCase</code></a>, publish the existing <code>PreziusApplicationCanceledEvent</code> also after invoice expiry causes the transition to CANCELLED; remove the expiry-specific publication suppression.</li>
             <li>Keep the existing no-op for a system cancellation of an already CANCELLED application. The existing audit consumer cancels its audit case; billing handles the already-canceled invoice without another correction (#3E). No new cancellation event or audit invoice-expired consumer.</li>
           </ul>
 ```
